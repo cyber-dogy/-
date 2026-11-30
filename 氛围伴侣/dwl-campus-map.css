@@ -1,0 +1,34 @@
+/* Scoped only to DWL campus provider. CORE three maps retain existing CSS. */
+.screen.dwl-campus-map-active .scene-map{max-height:none}
+.dwl-campus-map-active .campus-toolbar{gap:0;justify-content:space-between;padding:0}
+.dwl-campus-map-active .campus-toolbar button{font-size:12px!important;min-height:44px!important;min-width:44px!important;padding:4px 6px!important}
+.dwl-campus-map-active .dwl-campus-art{overflow:hidden}
+.dwl-campus-map-active .scene-map-paper{filter:saturate(.75) brightness(.9)}
+.dwl-campus-map-active .scene-map-links{stroke:#dad3ad;stroke-width:5;opacity:.75}
+.dwl-campus-map-active .scene-map .campus-hotspot{width:var(--campus-hit-width,56px);height:var(--campus-hit-height,44px);min-width:44px;min-height:44px;align-items:center;padding:3px;border:0;border-radius:50%;background:transparent;outline:0}
+.dwl-campus-map-active .scene-map .campus-hotspot.is-set-aside{opacity:.55;border:0}
+.dwl-campus-map-active .scene-map .campus-hotspot.is-interior{border:0}
+.dwl-campus-map-active .scene-map .campus-hotspot:hover,.dwl-campus-map-active .scene-map .campus-hotspot:focus-visible,.dwl-campus-map-active .scene-map .campus-hotspot.is-current{border:0;outline:0;background:radial-gradient(ellipse,#0d17156b,transparent 72%)}
+.dwl-campus-map-active .scene-map .campus-hotspot:focus-visible .scene-map-label{text-decoration:underline;text-underline-offset:3px}
+.dwl-campus-map-active .campus-hotspot .scene-map-label{font-size:var(--campus-label-size,14px)!important;line-height:1.15;white-space:normal;text-shadow:0 1px 3px #000;color:#eee5cc;opacity:1}
+.dwl-campus-map-active .scene-map-hotspot.is-unrevealed::after{inset:0;border-radius:50%;filter:blur(3px);background:radial-gradient(ellipse,#a8b19e4a,#8b95841f 48%,transparent 74%);z-index:-1}
+.dwl-campus-map-active .scene-map-hotspot.is-current{outline:0}
+.dwl-campus-map-active .scene-map-hotspot.is-current .scene-map-label{color:#ffe8a0}
+.dwl-campus-map-active .scene-map-hint{display:block;font-size:12px;line-height:1.4;padding:4px}
+.dwl-campus-map-active .scene-map-message{font-size:12px!important;line-height:1.4;text-align:center;padding:4px}
+.dwl-campus-map-active .scene-map-dwl-choice{top:84px;max-height:calc(100% - 88px);font-size:12px!important}
+.dwl-campus-map-active .scene-map-dwl-choice .scene-map-choice-title,.dwl-campus-map-active .scene-map-dwl-choice .scene-map-setup-note,.dwl-campus-map-active .scene-map-dwl-choice .scene-map-setup-label{font-size:12px!important}
+.dwl-campus-map-active .scene-map-dwl-choice button,.dwl-campus-map-active .scene-map-dwl-choice select{font-size:12px!important;min-height:44px!important}
+.dwl-campus-map-active .campus-setup-row{display:grid;grid-template-columns:1fr auto auto;gap:5px;align-items:center;border-bottom:1px solid #887b5a33;padding:3px 0}
+.dwl-campus-map-active .campus-setup-row label{display:flex;align-items:center;min-height:44px;margin:0;gap:2px}
+.dwl-campus-map-active .scene-map-setup-label input{width:20px;height:20px;accent-color:#655b2d}
+.screen.dwl-campus-map-active.dwl-campus-map-flow{aspect-ratio:auto}
+.screen.dwl-campus-map-active.dwl-campus-map-flow>canvas{height:auto;aspect-ratio:16/9}
+.screen.dwl-campus-map-flow .scene-map{position:relative;top:auto;right:auto;width:100%;max-height:none;margin:8px 0 0;padding:0 6px 6px;box-sizing:border-box}
+.screen.dwl-campus-map-flow .scene-map-body{max-height:none;overflow:visible}
+.screen.dwl-campus-map-flow .scene-map-art{width:min(var(--campus-flow-width,220px),100%);margin-inline:auto}
+.screen.dwl-campus-map-flow .scene-map-toolbar,.screen.dwl-campus-map-flow .scene-map-hint,.screen.dwl-campus-map-flow .scene-map-message{width:min(var(--campus-flow-width,220px),100%);margin-inline:auto}
+.screen.dwl-campus-map-flow .scene-map-dwl-choice{left:50%;right:auto;transform:translateX(-50%);width:min(300px,calc(100% - 12px));max-height:360px;top:84px}
+.screen.dwl-campus-map-flow:fullscreen{display:block;overflow:auto}
+.screen.dwl-campus-map-flow:fullscreen>canvas{height:auto;aspect-ratio:16/9;object-fit:contain}
+.screen.dwl-campus-map-flow:fullscreen .immersive-dock{position:relative;left:auto;right:auto;top:auto;bottom:auto;height:auto;min-height:62px;max-height:none;overflow:visible;padding:6px 5px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:10px}

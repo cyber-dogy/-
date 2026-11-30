@@ -1,0 +1,5 @@
+.dwl-campus-map-active .campus-original-art .scene-map-paper{filter:saturate(.65) contrast(1.06)}
+.dwl-campus-map-active .campus-original-art .scene-map-label{color:#211e16;text-shadow:0 1px 2px #f0e7cd,0 -1px 2px #f0e7cd;opacity:.84}
+.dwl-campus-map-active .campus-original-art .campus-hotspot.is-current .scene-map-label{color:#5a3217}
+.dwl-campus-map-active .campus-original-art .campus-hotspot:hover .scene-map-label,.dwl-campus-map-active .campus-original-art .campus-hotspot:focus-visible .scene-map-label{opacity:1}
+.dwl-campus-map-active .campus-original-art .scene-map-hotspot.is-unrevealed::after{background:radial-gradient(ellipse,#8c806343,#8c80631f 48%,transparent 74%)}

@@ -1,0 +1,24 @@
+/* Match the existing transparent action controls; protect subtitles and map. */
+.screen .session-cast-rail{width:44px}
+.screen .session-cast-toggle,.screen .session-cast[data-compact=true] .session-cast-toggle{display:grid;place-items:center;flex:0 0 auto;min-width:44px;min-height:44px;padding:6px 3px;background:transparent;border:0;font-size:var(--immersive-label-size,16px);line-height:1;color:#d8d4c7;text-shadow:0 1px 4px #000,0 0 8px #0008;opacity:.77;touch-action:manipulation}
+.screen .session-cast-toggle>span{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.12em}
+.screen .session-cast-toggle:hover,.screen .session-cast-toggle:focus-visible{opacity:1;background:#c5b38726}
+.screen .session-cast[data-compact=true] .session-cast-investigator-icons,.screen .session-cast[data-compact=true] .session-cast-monster-icons{display:none}
+.session-cast-team-setup{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.session-cast-team-setup>summary{grid-column:1/-1}
+.session-cast-team-setup:not([open])>.session-cast-team-option{display:none}
+.session-cast-team-option{position:relative;display:flex;align-items:center;justify-content:flex-start;gap:6px;min-width:44px;min-height:44px;margin:0!important;padding:4px!important;border:1px solid transparent;border-radius:4px;cursor:pointer;opacity:.7}
+.session-cast-team-option>input{position:absolute;opacity:0;width:1px!important;height:1px;pointer-events:none}
+.session-cast-team-option:has(input:checked){border-color:#c5b38799;background:#c5b38726;opacity:1}
+.session-cast-team-option:focus-within{outline:2px solid #d8c99e;outline-offset:1px}
+.session-cast-panel .session-cast-team-option>.cast-role-icon{width:28px;height:28px;margin:0}
+.session-cast-team-option>span{display:block;font-size:13px;line-height:1.35}
+.story-skip-slot{position:absolute;left:50%;transform:translateX(-50%);z-index:7;max-width:90%;display:flex;justify-content:center}
+.story-skip-slot[hidden]{display:none!important}
+.story-skip-slot.is-flow{position:relative;left:auto;transform:none;max-width:100%;min-height:46px;margin:0}
+.story-skip{min-height:44px;min-width:96px;padding:6px 12px;border:0;border-radius:4px;background:transparent;color:#d8d4c7;font:var(--immersive-label-size,16px)/1.25 'Microsoft YaHei',sans-serif;text-shadow:0 1px 4px #000,0 0 8px #0008;opacity:.7;cursor:pointer;touch-action:manipulation}
+.story-skip:hover,.story-skip:focus-visible{opacity:1;background:#c5b38726;outline-offset:-2px}
+
+/* Restore visible names at user request, with a compact intrinsic drawer. */
+.screen .session-cast-panel{height:auto;max-height:var(--cast-height,32%);container-type:inline-size}
+@container(min-width:260px){.session-cast-team-setup{grid-template-columns:repeat(2,minmax(0,1fr))}}

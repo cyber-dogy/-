@@ -1,0 +1,9 @@
+/* On very narrow screens keep all map targets in their own flow area. */
+@media(max-width:640px){
+ .screen{aspect-ratio:auto}.screen>canvas{height:auto;aspect-ratio:16/9}
+ .screen .scene-map{position:relative;top:auto;right:auto;width:100%;max-height:none;margin:8px 0 0;padding:0 6px 6px;box-sizing:border-box}
+ .screen .scene-map-body{max-height:none;overflow:visible}.screen .scene-map-art{width:min(220px,100%);margin-inline:auto}
+ .screen .scene-map-header{justify-content:flex-end}.screen .card-effect-hint{width:calc(var(--scene-picture-width,100%) - 24px)}
+ .screen:fullscreen{display:block;overflow:auto}.screen:fullscreen>canvas{height:auto;aspect-ratio:16/9;object-fit:contain}
+ .screen:fullscreen .immersive-dock{position:relative;left:auto;right:auto;top:auto;bottom:auto;height:auto;min-height:62px;max-height:none;overflow:visible;padding:6px 5px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:10px}
+}

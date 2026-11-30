@@ -1,0 +1,5 @@
+/* Delivery copy only: retain the player and show pack readiness in Assets. */
+.release-pack-status{border-top:1px solid #b7aa8b26;padding-top:.8rem;margin-top:.8rem;color:#aebcb8;font-size:.9rem}
+.release-pack-status h3{font-size:1rem;font-weight:500;color:#d3bd8a;margin:.2rem 0 .6rem}
+.release-pack-status ul{padding-left:1.2rem;line-height:1.6}.release-pack-status button{background:transparent;color:#d3bd8a;border:1px solid #b7aa8b38;padding:.45rem .7rem}
+.screen.release-unavailable-view #sceneMap,.screen.release-unavailable-view .core-scene-footer,.screen.release-unavailable-view .immersive-transport,.screen.release-unavailable-view .card-effect-hint{display:none!important;pointer-events:none!important}

@@ -1,0 +1,9 @@
+@font-face{font-family:"AH Great Vibes";src:url("title-assets/fonts/GreatVibes-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+/* Shared menu-only authorship; explicitly packaged font also works offline. */
+.ah-title>.ah-title-credit{position:absolute;left:calc(5.6vw + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));margin:0;z-index:1;display:flex;flex-direction:column;gap:2px;color:#ddca90;opacity:.9;text-shadow:0 1px 4px #000;pointer-events:none;user-select:none}
+.ah-title-credit .ah-credit-name{font:400 clamp(20px,1.6vw,26px)/1.2 "AH Great Vibes",cursive;letter-spacing:.015em}
+.ah-title-credit .ah-credit-version{font:12px/1.3 Georgia,"Times New Roman",serif;letter-spacing:.1em;color:#c6b98f}
+@media(max-height:450px){.ah-title>.ah-title-credit{bottom:calc(7px + env(safe-area-inset-bottom,0px));gap:0}.ah-title-credit .ah-credit-name{font-size:20px}.ah-title-credit .ah-credit-version{font-size:10px}}
+
+@font-face{font-family:"AH Dancing Script";src:url("title-assets/fonts/DancingScript.ttf") format("truetype");font-weight:400 700;font-style:normal;font-display:swap}
+.ah-title-credit .ah-credit-name .ah-credit-initials{font-family:"AH Dancing Script",cursive;font-weight:600;letter-spacing:.025em;font-size:1em}

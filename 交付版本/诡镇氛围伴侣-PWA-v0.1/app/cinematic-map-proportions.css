@@ -1,0 +1,32 @@
+/* One map-size owner. All units follow the measured canvas picture, not viewport floors. */
+.screen.core-navigation-active.map-proportional{--map-u:calc(var(--scene-picture-width,100cqw) / 1280);--map-width:calc(var(--scene-picture-width,100cqw) * .24);--map-gap:calc(var(--map-u) * 24);--map-font:calc(var(--map-u) * 26)}
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map{position:absolute!important;top:calc(var(--scene-picture-top,0px) + var(--map-u) * 8)!important;right:calc(var(--scene-picture-right,0px) + var(--map-u) * 8)!important;width:var(--map-width)!important;min-width:0!important;max-width:none!important;max-height:calc(var(--scene-picture-height,100%) - var(--core-footer-height,0px) - var(--core-caption-reserve,0px) - var(--map-u) * 20)!important;display:flex;flex-direction:column;overflow:hidden!important;margin:0!important;padding:0!important;box-sizing:border-box;font-size:var(--map-font)!important}
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map[hidden]{display:none!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-body{flex:0 1 auto!important;min-height:0!important;max-height:none!important;overflow:auto!important;scrollbar-width:none;padding:0!important;margin:0!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-body::-webkit-scrollbar{width:0;height:0}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-body[hidden]{display:none!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-art{width:100%!important;min-width:0!important;max-width:none!important;flex-shrink:0!important;margin:0!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-header{min-height:calc(var(--map-u) * 44)!important;flex-shrink:0}
+.screen.core-navigation-active.map-proportional #sceneMap button,.screen.core-navigation-active.map-proportional #sceneMap select{font-size:var(--map-font)!important;min-height:calc(var(--map-u) * 44)!important;min-width:0!important;line-height:1.25!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-toggle{gap:calc(var(--map-u) * 10)!important;padding:calc(var(--map-u) * 7) calc(var(--map-u) * 10)!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-toggle svg{width:var(--map-font)!important;height:var(--map-font)!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-chapter,.screen.core-navigation-active.map-proportional #sceneMap .scene-map-label{font-size:var(--map-font)!important;line-height:1.15!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-toolbar{padding:calc(var(--map-u) * 3) calc(var(--map-u) * 7)!important;gap:calc(var(--map-u) * 5)!important;width:100%!important;box-sizing:border-box}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-faces{gap:calc(var(--map-u) * 4)!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-face,.screen.core-navigation-active.map-proportional #sceneMap .scene-map-setup-toggle{min-width:calc(var(--map-u) * 44)!important;padding:calc(var(--map-u) * 4) calc(var(--map-u) * 8)!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-hotspot{min-width:0!important;min-height:0!important;padding:0 calc(var(--map-u) * 1) calc(var(--map-u) * 1)!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-choice{top:calc(var(--map-u) * 92)!important;left:calc(var(--map-u) * 3)!important;right:calc(var(--map-u) * 3)!important;max-height:calc(100% - var(--map-u) * 96)!important;overflow:auto!important;padding:calc(var(--map-u) * 10)!important;font-size:var(--map-font)!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-choice-title,.screen.core-navigation-active.map-proportional #sceneMap .scene-map-setup-label,.screen.core-navigation-active.map-proportional #sceneMap .scene-map-setup-note,.screen.core-navigation-active.map-proportional #sceneMap .scene-map-message,.screen.core-navigation-active.map-proportional #sceneMap .scene-map-list-item,.screen.core-navigation-active.map-proportional #sceneMap .scene-map-empty{font-size:var(--map-font)!important;line-height:1.35!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-choice-option,.screen.core-navigation-active.map-proportional #sceneMap .scene-map-choice-cancel,.screen.core-navigation-active.map-proportional #sceneMap .scene-map-list-item{padding:calc(var(--map-u) * 7) calc(var(--map-u) * 4)!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-setup-select{padding:calc(var(--map-u) * 4)!important}
+/* Move the original transport only when its native rectangle would hit the map. */
+.screen.core-navigation-active.map-proportional.map-transport-detour .immersive-transport{right:calc(var(--scene-picture-right,0px) + var(--map-width) + var(--map-gap))!important}
+
+.screen.core-navigation-active.map-proportional #sceneMap .campus-hotspot{width:calc(var(--map-u) * 84)!important;height:calc(var(--map-u) * 60)!important;min-width:0!important;min-height:0!important}
+
+/* Original Pause / Stop / fullscreen controls use the same measured-picture unit. */
+.screen.core-navigation-active.map-proportional .immersive-transport{right:calc(var(--scene-picture-right,0px) + var(--map-u) * 8)!important;bottom:calc(var(--scene-picture-bottom,0px) + var(--core-footer-height,0px) + var(--map-u) * 8)!important;gap:calc(var(--map-u) * 4)!important;padding:0!important}
+.screen.core-navigation-active.map-proportional .immersive-transport button{font-size:calc(var(--map-u) * 24)!important;min-width:calc(var(--map-u) * 32)!important;min-height:calc(var(--map-u) * 36)!important;width:calc(var(--map-u) * 32)!important;height:calc(var(--map-u) * 36)!important;padding:calc(var(--map-u) * 3)!important;border-width:calc(var(--map-u) * 1)!important;border-radius:calc(var(--map-u) * 4)!important;box-sizing:border-box!important;line-height:1!important}
+.screen.core-navigation-active.map-proportional.map-transport-detour .immersive-transport{right:calc(var(--scene-picture-right,0px) + var(--map-width) + var(--map-gap))!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-visible-connector{stroke-width:calc(var(--map-u) * 1.8)!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-direction-layer{filter:drop-shadow(0 0 calc(var(--map-u) * .7) rgba(237,215,164,.28))!important}

@@ -1,0 +1,1 @@
+(()=>{const m=document.getElementById('settingsMenu');if(!m)return;const b=document.createElement('button');b.id='storyGraphOpen';b.textContent='剧情推进图谱 ↗';b.onclick=()=>window.open('剧情推进图谱/剧情推进审阅.html','_blank','noopener');m.append(b)})();

@@ -1,0 +1,2 @@
+# Preserve exact release bytes; Git must not invalidate runtime SHA by EOL conversion.
+* -text

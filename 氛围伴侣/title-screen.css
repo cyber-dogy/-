@@ -1,0 +1,57 @@
+/* Shared start screen. Only this layer owns its geometry. No resize loop. */
+.ah-title{--ah-gold:#c6ae72;position:fixed;inset:0;z-index:300;background:#051015 url("title-assets/title-background-v1.png") center/cover no-repeat;color:#dfd3ae;font-family:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;isolation:isolate;overflow:hidden;text-shadow:0 2px 5px #000b}
+.ah-title[hidden],.ah-title [hidden]{display:none!important}
+.ah-title::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#0009 0%,#010b0b40 34%,transparent 58%),linear-gradient(0deg,#0006,transparent 18%)}
+.ah-title-brand{position:absolute;top:12.3%;left:5.6%;width:40%;text-align:center}
+.ah-title h1{margin:0;white-space:nowrap;font-weight:700;font-size:clamp(42px,7.25vw,184px);line-height:1.22;letter-spacing:.045em;background:linear-gradient(120deg,#c5a25c 3%,#e9cd82 24%,#b28b40 44%,#e4c77d 65%,#ad833c 96%);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(1px 3px 2px #0009);text-shadow:none}
+.ah-title-subtitle{margin:1.5vh 0 0;font-size:clamp(14px,1.85vw,38px);letter-spacing:.5em;color:#d8cc9d;padding-left:.5em}
+.ah-title-divider{display:flex;align-items:center;gap:12px;width:80%;margin:3.6vh auto 0;color:#ae9458;font-size:14px;opacity:.68}
+.ah-title-divider::before,.ah-title-divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#ae9458)}
+.ah-title-divider::after{transform:scaleX(-1)}
+.ah-title-menu{position:absolute;top:43%;left:8.6%;width:32%;display:flex;flex-direction:column;gap:1.4vh}
+.ah-title button,.ah-title a{font-family:inherit;-webkit-tap-highlight-color:transparent}
+.ah-title .ah-menu-button{position:relative;width:100%;height:8.1vh;min-height:35px;padding:0 13%;display:flex;align-items:center;justify-content:center;border:0;border-radius:0;background:#00120d77;color:#d4cba9;font-size:clamp(16px,2.35vw,48px);line-height:1.1;letter-spacing:.12em;text-shadow:0 2px 4px #000;box-shadow:none;cursor:pointer;transition:color .2s,background .2s}
+.ah-menu-button::before{content:"";position:absolute;inset:0;background:url("title-menu-frame.svg") center/100% 100% no-repeat;opacity:.7;pointer-events:none;transition:opacity .2s,filter .2s}
+.ah-title .ah-menu-button:first-child{color:#f1e6be;background:#03170db8}
+.ah-title .ah-menu-button:first-child::before{opacity:1;filter:drop-shadow(0 0 2px #c5a65e66)}
+.ah-title .ah-menu-button:hover:enabled,.ah-title .ah-menu-button:focus-visible{color:#fff1bc;background:#10261bd4;outline:none}
+.ah-menu-button:hover:enabled::before,.ah-menu-button:focus-visible::before{opacity:1;filter:drop-shadow(0 0 3px #d5bb7288)}
+.ah-title .ah-menu-button:disabled{opacity:.5;cursor:wait}
+.ah-title .ah-menu-quit{background:transparent;font-size:clamp(15px,1.9vw,38px);height:6.2vh;margin-top:.7vh;color:#bdb99e}
+.ah-menu-quit::before{background:none;border-top:1px solid #ad985c66;left:21%;right:21%;top:50%;z-index:-1}
+.ah-menu-quit span{background:#061011b0;padding:0 1em}
+.ah-title-tools{position:absolute;bottom:3.7%;right:3%;display:flex;gap:12px}
+.ah-title .ah-guide-button{border:1px solid #a48b52;border-radius:0;background:#0b110ddc;box-shadow:inset 0 0 0 3px #17170b,inset 0 0 0 4px #a48b5255;padding:.35em .7em;color:#d2c59e;display:flex;gap:.5em;align-items:center;font-size:clamp(14px,1.65vw,32px);line-height:1.3;text-decoration:none;cursor:pointer}
+.ah-guide-button svg{width:1.1em;height:1.1em;fill:currentColor}
+.ah-title .ah-guide-button:hover,.ah-title .ah-guide-button:focus-visible{color:#fff1c0;border-color:#e3cb8e;outline:1px solid #e3cb8e;outline-offset:3px}
+.ah-title-notice{position:absolute;left:7%;right:52%;bottom:3%;font-family:system-ui,sans-serif;font-size:clamp(11px,1vw,18px);color:#d9cba1;line-height:1.6;margin:0}
+body.ah-title-open{overflow:hidden}
+.ah-title-dialog{font-family:"Songti SC","STSong","SimSun",serif;color:#dfd2ae;background:linear-gradient(135deg,#13211f,#091412);border:1px solid #a38b56;box-shadow:0 12px 70px #000b,inset 0 0 0 4px #091410,inset 0 0 0 5px #967e464d;max-height:82dvh;width:min(680px,86vw);padding:clamp(20px,3vw,42px);border-radius:2px;font-size:clamp(15px,1.35vw,21px)}
+.ah-title-dialog::backdrop{background:#0009}
+.ah-title-dialog h2{font-weight:400;font-size:1.5em;letter-spacing:.16em;color:#e4cc91;margin:0 40px 1em 0}
+.ah-title-dialog p{font-family:system-ui,sans-serif;line-height:1.7;color:#bfbca9;font-size:.85em}
+.ah-title-dialog button,.ah-title-dialog a{font:inherit;color:#d8c99e;background:#081511;border:1px solid #7e7149;border-radius:0;padding:.7em 1em;text-decoration:none;cursor:pointer}
+.ah-title-dialog button:hover:enabled,.ah-title-dialog a:hover{background:#253329;color:#fff0c7;border-color:#d3b975}
+.ah-title-dialog .ah-close{position:absolute;right:14px;top:10px;border:0;background:transparent;font-family:system-ui,sans-serif;font-size:24px;padding:6px 10px}
+.ah-campaign-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-height:49dvh;overflow:auto;padding:2px}
+.ah-campaign-list button{text-align:left;display:flex;flex-direction:column;gap:6px;min-height:65px}
+.ah-campaign-list button:disabled{opacity:.48;cursor:default}
+.ah-campaign-list small{font-family:system-ui,sans-serif;font-size:.65em;opacity:.78}
+.ah-campaign-list [aria-pressed="true"]{border-color:#e3c782;background:#26372a}
+.ah-rule-links{display:grid;gap:14px;margin:24px 0 12px}
+.ah-rule-links a{display:flex;justify-content:space-between;gap:16px;align-items:center}
+.ah-rule-links small{font-family:system-ui,sans-serif;font-size:.7em;color:#b2b09c}
+.ah-title-open .restart-title-start{visibility:hidden!important;pointer-events:none!important}
+@media(max-aspect-ratio:4/3){.ah-title{background-position:66% center}.ah-title-brand{left:4%;width:49%;top:13%}.ah-title h1{font-size:8.7vw}.ah-title-menu{left:8%;width:39%;top:42%;gap:1.8vh}.ah-title .ah-menu-button{font-size:3vw;height:7.8vh}.ah-title .ah-menu-quit{font-size:2.5vw}.ah-title-subtitle{font-size:2.4vw}.ah-title-notice{right:47%}}
+@media(max-aspect-ratio:3/4){.ah-title{background-position:63% center}.ah-title::before{background:linear-gradient(90deg,#0009,#0003),linear-gradient(0deg,#0009,transparent)}.ah-title-brand{top:12%;left:5%;width:90%}.ah-title h1{font-size:15vw}.ah-title-subtitle{font-size:4.5vw}.ah-title-menu{top:37%;left:13%;width:74%;gap:2vh}.ah-title .ah-menu-button{height:7.8vh;font-size:6vw}.ah-title .ah-menu-quit{font-size:5vw}.ah-title-tools{right:6%;bottom:5%}.ah-title .ah-guide-button{font-size:4vw}.ah-title-notice{left:8%;right:8%;bottom:14%}.ah-campaign-list{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ah-title button,.ah-menu-button::before{transition:none}}
+
+body.ah-title-open #settingsDialog{color:#dfd2ae;background:linear-gradient(135deg,#13211f,#091412);border:1px solid #a38b56;border-radius:2px;box-shadow:0 12px 70px #000b,inset 0 0 0 4px #091410,inset 0 0 0 5px #967e464d}
+body.ah-title-open #settingsDialog button,body.ah-title-open #settingsDialog .filebutton{color:#d8c99e;background:#0a1813;border-color:#887348;border-radius:1px}
+body.ah-title-open #settingsDialog button:hover{background:#253329;color:#fff0c7;border-color:#d3b975}
+
+header h1 .ah-brand-subtitle{font:12px "Songti SC","STSong","SimSun",serif;letter-spacing:.18em;margin-left:.55em;color:#bda879;white-space:nowrap}
+
+/* Keep the source announcement on its own flow row, outside prose line boxes. */
+.ah-title-dialog .ah-guide-source{display:block;clear:both;margin:10px 0 0;line-height:1.5;overflow-wrap:anywhere}
+.ah-title-dialog .ah-guide-source>a{display:block;margin:0;width:fit-content;max-width:100%;box-sizing:border-box;white-space:normal;line-height:1.5}
