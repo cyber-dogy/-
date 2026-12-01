@@ -236,3 +236,6 @@
 /开发工作区/未见者纯文字后继迁移-v1/*
 !/开发工作区/未见者纯文字后继迁移-v1/*.js
 !/开发工作区/未见者纯文字后继迁移-v1/*.cjs
+
+!/开发工作区/全库覆盖数字对账/review_shared_map_lifecycle.cjs
+!/开发工作区/全库覆盖数字对账/review_lost_approved_v2.py
