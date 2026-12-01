@@ -1,0 +1,14 @@
+from pathlib import Path
+import hashlib,json
+O=Path(__file__).resolve().parent;P=O.parent/'PTC试听传输稳定性修订-v1/ptc-material-preview.fixed.js';raw=P.read_bytes();assert hashlib.sha256(raw).hexdigest()=='4dd35914156df854a6d14f784403e6d2a6a296815519887527cadade8cf25498';s=raw.decode('utf-8')
+def replace(a,b):
+ global s
+ assert s.count(a)==1,a[:90];s=s.replace(a,b)
+replace('function sourceAtTime(){const m=M[sid];',"function sourceAtTime(){const timed=window.PTCSourceTiming?.sample(sid,M[sid],S[sid].units,voice.currentTime);if(timed?.available)return timed.head;const m=M[sid];")
+replace('function publishStatus(frame=motion.inspect()?.frame||null){if(playing&&!manual)follow();',"function publishStatus(frame=motion.inspect()?.frame||null){if(playing&&!manual)follow();if(!manual&&S[sid]){const timed=window.PTCSourceTiming?.sample(sid,M[sid],S[sid].units,voice.currentTime);if(timed?.available&&timed.caption)$('caption').textContent=timed.caption.textExact;}")
+a="const start=sp.startSeconds||0,end=sp.endSeconds||sp.durationSeconds,t=start+(b.sourceCharStartUTF16-sp.sourceCharStartUTF16)/(sp.sourceCharEndUTF16-sp.sourceCharStartUTF16)*(end-start),src=m.wholeMix?.src||sp.src;"
+b="const located=window.PTCSourceTiming?.locate(sid,m,S[sid].units,b.sourceUnitIndex,b.sourceCharStartUTF16);if(located?.available&&located.seconds===null){$('notice').textContent='此镜头入口尚无独立整词时点：只查看画面，未估算跳转音频。';publishStatus();return;}const start=sp.startSeconds||0,end=sp.endSeconds||sp.durationSeconds,t=located?.available?located.seconds:start+(b.sourceCharStartUTF16-sp.sourceCharStartUTF16)/(sp.sourceCharEndUTF16-sp.sourceCharStartUTF16)*(end-start),src=m.wholeMix?.src||sp.src;"
+replace(a,b)
+replace("$('notice').textContent='手动镜头定位：'+t.toFixed(2)+'s 为比例估计，非实测词边界。按完整播放可重新开始。';","$('notice').textContent=located?.available?'定位 '+t.toFixed(2)+'s：'+located.basis+'；词时点为估计，尚未人工听核。':'手动镜头定位：'+t.toFixed(2)+'s 为比例估计，非实测词边界。按完整播放可重新开始。';")
+# Optional adapter is scoped by exact whole-PCM SHA, source chain, source units and take spans.
+p=O/'ptc-material-preview.timed.js';p.write_bytes(s.encode('utf-8'));r={'baseViewerSHA256':hashlib.sha256(raw).hexdigest(),'derivedViewerSHA256':hashlib.sha256(p.read_bytes()).hexdigest(),'timingEngineSHA256':hashlib.sha256((O/'ptc-source-timing.js').read_bytes()).hexdigest(),'timingDataSHA256':hashlib.sha256((O/'ptc-source-timing-data.js').read_bytes()).hexdigest(),'exactlySixWholeTrackSources':True,'otherScenesExplicitLegacyProportionalEstimate':True,'oldFrozenFilesChanged':False,'mediaCopied':False};(O/'时点接入派生回执.json').write_text(json.dumps(r,ensure_ascii=False,indent=2),encoding='utf-8');print(json.dumps(r))

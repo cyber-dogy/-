@@ -1,0 +1,17 @@
+from pathlib import Path
+import json,hashlib
+O=Path(__file__).resolve().parent;D=O.parent;V=D/'PTC谢幕全章实际声音接续-v1';M=D/'Museum四整轨中文时点-v1';sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();source=V/'curtain-call-actual-media-source-contract.json';assert sha(source)=='8cda1ed3ac33e4cba2a25e1c9f4591061dfab48ab65fb5124bc47206c35bfd23';C=json.loads(source.read_text(encoding='utf-8-sig'));inputs=[]
+s16=lambda t,a,b:t.encode('utf-16-le')[2*a:2*b].decode('utf-16-le')
+for sid,s in C['scenes'].items():
+ clips=s.get('actualAudioClips',[])
+ if len(clips)!=1 or not clips[0].get('pcmSegments'):continue
+ clip=clips[0];assert sha(clip['actual']['path'])==clip['actual']['sha256'];assert clip['sampleRate']==24000;units=[{'sourceUnitIndex':u['unitIndex'],'textExact':u['textExact'],'sourceUnitTextSHA256':u['textSHA256']}for u in s['units']];timeline=[]
+ for p in clip['pcmSegments']:
+  if p['kind']=='inserted-silence':continue
+  a,b=p['sourceRangeUTF16'];u=next(x for x in units if x['sourceUnitIndex']==p['sourceUnitIndex']);assert sha(p['actualInputPath'])==p['actualInputWAVSHA256'];assert s16(u['textExact'],a,b)==p['textExact'];assert hashlib.sha256(u['textExact'].encode()).hexdigest()==u['sourceUnitTextSHA256'];timeline.append({'type':'actual-take','jobId':p['jobId'],'characterId':p['actorId'],'actualWAVSHA256':p['actualInputWAVSHA256'],'startFrame':p['startFrame'],'endFrame':p['endFrame'],'startSeconds':p['startFrame']/24000,'endSeconds':p['endFrame']/24000,'sourceSpans':[{'sourceUnitIndex':p['sourceUnitIndex'],'sourceCharStartUTF16':a,'sourceCharEndUTF16':b}]})
+ scene={'sceneId':sid,'audioKey':clip['audioKey'],'actualWAVSHA256':clip['actual']['sha256'],'sourceUnits':units,'timeline':timeline,'historicalIdentityEvidencePending':any(p.get('historicalIdentityEvidencePending')for p in clip['pcmSegments'])}
+ inputs.append({'audioId':clip['audioKey'],'actualWAVPath':clip['actual']['path'],'actualWAVSHA256':clip['actual']['sha256'],'expectedTextExact':''.join(u['textExact']for u in units),'durationSeconds':clip['durationSeconds'],'sceneBindings':[scene]})
+assert len(inputs)==6
+old=json.loads((M/'实际四整轨输入计划.json').read_text(encoding='utf-8'));plan={k:old[k]for k in ('modelDirectory','modelSourceMetadataSHA256','CPUThreads','GPUUsed','expectedPromptGivenToModel')};plan.update({'sourceContractPath':str(source),'sourceChainId':C['sourceChainId'],'sourceContractSHA256':sha(source),'baseFreezeSHA256':sha(V/'谢幕19场实际声音接续冻结.json'),'inputs':inputs,'totalAudioSeconds':sum(x['durationSeconds']for x in inputs),'mediaCopied':False});(O/'实际六整轨输入计划.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2),encoding='utf-8')
+for n in ('literal_token_helpers.py','map_whole_tokens.py'):(O/n).write_bytes((M/n).read_bytes())
+s=(M/'run_museum_cpu_dtw.py').read_text(encoding='utf-8').replace('实际四整轨输入计划.json','实际六整轨输入计划.json').replace("sha(D/'导演博物馆实际接续-v3-声景/museum-source-contract.json')","sha(P['sourceContractPath'])").replace("'total':4","'total':len(P['inputs'])").replace('len(results)==4',"len(results)==len(P['inputs'])").replace("'done':4","'done':len(P['inputs'])").replace('四整轨实际CPU盲识别.json','六整轨实际CPU盲识别.json').replace('四整轨literalTokens.json','六整轨literalTokens.json');assert 'total\':4'not in s;(O/'run_ptc_cpu_dtw.py').write_bytes(s.encode('utf-8'));print(json.dumps({'inputs':len(inputs),'seconds':plan['totalAudioSeconds'],'allSourceAndAudioSHAChecked':True,'mediaCopied':False}))

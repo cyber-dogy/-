@@ -153,3 +153,11 @@
 !/开发工作区/PTC试听传输稳定性修订-v1/*.py
 !/开发工作区/PTC试听传输稳定性修订-v1/*.js
 !/开发工作区/PTC试听传输稳定性修订-v1/*.cjs
+
+# PTC six-track timing code only. Original narrative/token payloads remain local.
+!/开发工作区/PTC六混合整轨中文时点-v1/
+/开发工作区/PTC六混合整轨中文时点-v1/*
+!/开发工作区/PTC六混合整轨中文时点-v1/*.py
+!/开发工作区/PTC六混合整轨中文时点-v1/ptc-source-timing.js
+!/开发工作区/PTC六混合整轨中文时点-v1/ptc-material-preview.timed.js
+!/开发工作区/PTC六混合整轨中文时点-v1/*.cjs
