@@ -129,3 +129,20 @@
 !/开发工作区/博物馆声景接入-v1/*.py
 !/开发工作区/博物馆声景接入-v1/*.css
 !/开发工作区/博物馆声景接入-v1/*.html
+
+# Museum visual director and CPU alignment implementation; exact narrative/timing catalogues stay local.
+!/开发工作区/博物馆融合分镜-v1/
+/开发工作区/博物馆融合分镜-v1/*
+!/开发工作区/博物馆融合分镜-v1/museum-visual-director.js
+!/开发工作区/博物馆融合分镜-v1/museum-visual-director.css
+!/开发工作区/博物馆融合分镜-v1/visual-preview.html
+!/开发工作区/博物馆融合分镜-v1/visual-preview.css
+!/开发工作区/博物馆融合分镜-v1/visual-preview.js
+!/开发工作区/博物馆融合分镜-v1/scene-visual-integration.js
+!/开发工作区/博物馆融合分镜-v1/serve_visual_preview.py
+!/开发工作区/博物馆融合分镜-v1/verify_visual_director.cjs
+!/开发工作区/博物馆融合分镜-v1/verify_visual_decode_races.cjs
+!/开发工作区/博物馆融合分镜-v1/verify_visual_captions.cjs
+!/开发工作区/Museum四整轨中文时点-v1/
+/开发工作区/Museum四整轨中文时点-v1/*
+!/开发工作区/Museum四整轨中文时点-v1/*.py
