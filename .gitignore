@@ -230,3 +230,9 @@
 !/开发工作区/全库覆盖数字对账/review_unseen_approved_v2.py
 !/开发工作区/全库覆盖数字对账/approve_lost_r2_translation.py
 !/开发工作区/全库覆盖数字对账/review_lost_map_candidate.cjs
+
+!/开发工作区/全库覆盖数字对账/review_house_same_run_storage.cjs
+!/开发工作区/未见者纯文字后继迁移-v1/
+/开发工作区/未见者纯文字后继迁移-v1/*
+!/开发工作区/未见者纯文字后继迁移-v1/*.js
+!/开发工作区/未见者纯文字后继迁移-v1/*.cjs
