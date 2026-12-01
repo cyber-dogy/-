@@ -146,3 +146,10 @@
 !/开发工作区/Museum四整轨中文时点-v1/
 /开发工作区/Museum四整轨中文时点-v1/*
 !/开发工作区/Museum四整轨中文时点-v1/*.py
+
+# PTC transport fix and regression code; frozen media/source catalogues stay local.
+!/开发工作区/PTC试听传输稳定性修订-v1/
+/开发工作区/PTC试听传输稳定性修订-v1/*
+!/开发工作区/PTC试听传输稳定性修订-v1/*.py
+!/开发工作区/PTC试听传输稳定性修订-v1/*.js
+!/开发工作区/PTC试听传输稳定性修订-v1/*.cjs
