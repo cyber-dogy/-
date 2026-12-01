@@ -1,0 +1,546 @@
+{
+  "schemaVersion": 1,
+  "sourceRegistrySHA256": "53f85da449cf45a96f1ca3b42dbe74d299c92696c3ac7b3ef808a43ecdf76b12",
+  "legacyBytesChanged": false,
+  "GPUUsed": false,
+  "torchImported": false,
+  "modelPins": {
+    "Qwen3-TTS-1.7B-CustomVoice": {
+      "directory": "G:\\诡镇奇谈\\自建过场\\语音工作室\\模型\\Qwen3-TTS-1.7B-CustomVoice",
+      "sourceManifestSHA256": "dcd0dfa6eb13cb39db865d078c35d7720aa4115f59b08a2fc050f2b6ee0209f0",
+      "files": [
+        {
+          "path": "config.json",
+          "revision": "ae999bce1d1356e93686274865bc72744daab1a5",
+          "expectedSHA256": "17a07f527a1c25ea30b4e023a184482a23d3e279d697b1dc81b1bde498d29cf9",
+          "bytes": 4908
+        },
+        {
+          "path": "generation_config.json",
+          "revision": "ae999bce1d1356e93686274865bc72744daab1a5",
+          "expectedSHA256": "f1b90b4513f3b34c62851049e2492d7b4c5940daf1276f89c82b8ef04127f3aa",
+          "bytes": 245
+        },
+        {
+          "path": "model.safetensors",
+          "revision": "ae999bce1d1356e93686274865bc72744daab1a5",
+          "expectedSHA256": "38b1d5971bdbd982b561cccec982669a53b0537c3cf5e9bd4778ed07bb2f5137",
+          "bytes": 3833402552
+        },
+        {
+          "path": "speech_tokenizer/config.json",
+          "revision": "ae999bce1d1356e93686274865bc72744daab1a5",
+          "expectedSHA256": "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167",
+          "bytes": 2336
+        },
+        {
+          "path": "speech_tokenizer/model.safetensors",
+          "revision": "ae999bce1d1356e93686274865bc72744daab1a5",
+          "expectedSHA256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258",
+          "bytes": 682293092
+        }
+      ]
+    },
+    "Qwen3-TTS-12Hz-1.7B-Base": {
+      "directory": "G:\\诡镇奇谈\\自建过场\\语音工作室\\模型\\Qwen3-TTS-12Hz-1.7B-Base",
+      "sourceManifestSHA256": "bb8194cf1a25ebde25e7115fdc93f6f3ea4bb585b4e607bccbf32adaa2322e07",
+      "files": [
+        {
+          "path": "config.json",
+          "revision": "53a097f58d6aa0d688ae0985b4c5e34cfdad2626",
+          "expectedSHA256": "b4f01752d15a488abde3e1ab44723ae4f4b9e68a4037257b098b3737893cc1f9",
+          "bytes": 4494
+        },
+        {
+          "path": "generation_config.json",
+          "revision": "53a097f58d6aa0d688ae0985b4c5e34cfdad2626",
+          "expectedSHA256": "f1b90b4513f3b34c62851049e2492d7b4c5940daf1276f89c82b8ef04127f3aa",
+          "bytes": 245
+        },
+        {
+          "path": "model.safetensors",
+          "revision": "53a097f58d6aa0d688ae0985b4c5e34cfdad2626",
+          "expectedSHA256": "38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c",
+          "bytes": 3857413744
+        },
+        {
+          "path": "speech_tokenizer/config.json",
+          "revision": "53a097f58d6aa0d688ae0985b4c5e34cfdad2626",
+          "expectedSHA256": "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167",
+          "bytes": 2336
+        },
+        {
+          "path": "speech_tokenizer/model.safetensors",
+          "revision": "53a097f58d6aa0d688ae0985b4c5e34cfdad2626",
+          "expectedSHA256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258",
+          "bytes": 682293092
+        }
+      ]
+    },
+    "Qwen3-TTS-12Hz-1.7B-VoiceDesign": {
+      "directory": "G:\\诡镇奇谈\\自建过场\\语音工作室\\模型\\Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "sourceManifestSHA256": "85e499a36c9dc40bc32351a84d49dc7bd35f2c7677807b2fc7ca1259556601df",
+      "files": [
+        {
+          "path": "config.json",
+          "revision": "98393ab8928e60376379ecb99a992b80b5926433",
+          "expectedSHA256": "aecd2cc4c1fe9edef1cb7ca7c401685a43879ad43f3f9e883f1c6760b61731e0",
+          "bytes": 4421
+        },
+        {
+          "path": "generation_config.json",
+          "revision": "98393ab8928e60376379ecb99a992b80b5926433",
+          "expectedSHA256": "f1b90b4513f3b34c62851049e2492d7b4c5940daf1276f89c82b8ef04127f3aa",
+          "bytes": 245
+        },
+        {
+          "path": "model.safetensors",
+          "revision": "98393ab8928e60376379ecb99a992b80b5926433",
+          "expectedSHA256": "391e8db219f292c515297cdceeb43e4eae67cdde35fa57e79a6a8a532fca0522",
+          "bytes": 3833402552
+        },
+        {
+          "path": "speech_tokenizer/config.json",
+          "revision": "98393ab8928e60376379ecb99a992b80b5926433",
+          "expectedSHA256": "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167",
+          "bytes": 2336
+        },
+        {
+          "path": "speech_tokenizer/model.safetensors",
+          "revision": "98393ab8928e60376379ecb99a992b80b5926433",
+          "expectedSHA256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258",
+          "bytes": 682293092
+        }
+      ]
+    }
+  },
+  "profiles": [
+    {
+      "characterId": "narrator",
+      "profileId": "narrator_uncle_fu_v1",
+      "profileVersion": 1,
+      "baseVoice": "男旁白，低沉、克制、清晰，陈述句尾自然收束。",
+      "globalTone": "所有角色整体沉着、低强度、低沉克制。紧张、恐惧、愤怒用气息、停顿、语速和轻微力度表达；避免突然激昂、抬高句尾或大喊。女性保留自然音色、年龄与音区，不全局降基频或挤压喉咙。角色身份声纹与情绪分开；同一角色跨场景不换voiceId、不随情绪重设计参考音。",
+      "speakerSeed": 582019,
+      "modelPin": "Qwen3-TTS-1.7B-CustomVoice",
+      "realPersonAudioUsed": false,
+      "artisticListeningPassed": false,
+      "publicationAllowed": false,
+      "emotionInstructSupported": true,
+      "sourceRoleRecordSHA256": "79de53dbde37efca3add3aa4994f992763fc2132d3428cdd59cb4183f3d0b6b3",
+      "method": "named-speaker",
+      "preset": "Uncle_Fu",
+      "reference": null,
+      "renderAllowed": true,
+      "sourceSelection": "user-selected narrator preset",
+      "immutableIdentitySHA256": "b67737b34e95a227b6abaeba820eff32297aed2fdb32bb2ad53c64d4add597be"
+    },
+    {
+      "characterId": "lita_chandler",
+      "profileId": "lita-serena-adult29-fixed-A-v2",
+      "profileVersion": 2,
+      "baseVoice": "始终是同一位28到30岁、接近29岁的成年女性，干练、清醒，清晰自然的普通话。使用Serena本来的女性中低音，发声位置始终一致，声音自然、清楚，不刻意压低喉咙。所有情绪都保持同一年龄、同一音色、同一音区；情绪变化只改变少量节奏和字头力度。不要少女甜腻、撒娇或尖细，不要中年般过低、沙哑，不要突然压嗓，不要男旁白的低沉模板。对话语速自然，句间有自然短停，不逐字拖慢。陈述句尾自然落下，不激情播音。只读给定文字。",
+      "globalTone": "所有角色整体沉着、低强度、低沉克制。紧张、恐惧、愤怒用气息、停顿、语速和轻微力度表达；避免突然激昂、抬高句尾或大喊。女性保留自然音色、年龄与音区，不全局降基频或挤压喉咙。角色身份声纹与情绪分开；同一角色跨场景不换voiceId、不随情绪重设计参考音。",
+      "speakerSeed": 292930,
+      "modelPin": "Qwen3-TTS-12Hz-1.7B-Base",
+      "realPersonAudioUsed": false,
+      "artisticListeningPassed": false,
+      "publicationAllowed": false,
+      "emotionInstructSupported": false,
+      "sourceRoleRecordSHA256": "9f602a25fbc0ebb8781432a143a829796dd8627ad0ac0a8b6234ffbeddaf4b49",
+      "method": "fixed-reference-ICL",
+      "reference": {
+        "path": "G:\\诡镇奇谈\\自建过场\\开发工作区\\丽塔固定A参考修复\\v1\\已选A-原始参考.mp3",
+        "sha256": "1fc013d586046880c38291ee81e6cba71df131c05d52a193d2ab56bb3aa27787",
+        "text": "别出声。门外的脚步停下了。先把灯熄掉，等我确认安全，再一起出去。",
+        "textSHA256": "fe422f28f1a1b802be29cb5ab519a706448733cc0e12b03b2ba5136243fe4497",
+        "cachedPrompt": null
+      },
+      "renderAllowed": true,
+      "sourceSelection": "same actual synthetic sample A selected by user, never redesign by emotion",
+      "creativeAgeBrief": [
+        28,
+        30
+      ],
+      "immutableIdentitySHA256": "bb0ef936fcc5588ef743f8bcb36dde542c8e6e66bede3412d094456e7e10fb0d"
+    },
+    {
+      "characterId": "henry_armitage",
+      "profileId": "dwl_armitage_original_v1",
+      "profileVersion": 1,
+      "baseVoice": "一位虚构的七十岁男性大学图书馆学者。中低音，音色略薄，带一点自然干沙感，精神清醒，温和礼貌，略显疲惫，忧虑克制，仍尽力有条理地说话。清晰自然的普通话，中慢语速，停连自然，像面对熟悉学生私下交谈。不是浑厚播音腔，不夸张苍老，不故意颤抖破音，不喘，不低吼，不模仿任何真实人物。",
+      "globalTone": "所有角色整体沉着、低强度、低沉克制。紧张、恐惧、愤怒用气息、停顿、语速和轻微力度表达；避免突然激昂、抬高句尾或大喊。女性保留自然音色、年龄与音区，不全局降基频或挤压喉咙。角色身份声纹与情绪分开；同一角色跨场景不换voiceId、不随情绪重设计参考音。",
+      "speakerSeed": 20407050,
+      "modelPin": "Qwen3-TTS-12Hz-1.7B-Base",
+      "realPersonAudioUsed": false,
+      "artisticListeningPassed": false,
+      "publicationAllowed": false,
+      "emotionInstructSupported": false,
+      "sourceRoleRecordSHA256": "1e2a2a43a35926af0a5525338909280cd53c051dbeeb2c39964b1214748b7ba2",
+      "method": "fixed-reference-ICL",
+      "reference": {
+        "path": "G:\\诡镇奇谈\\自建过场\\开发工作区\\角色模块开发\\阿米蒂奇声线开发\\试听候选\\20261130-034815\\阿米蒂奇-原创合成参考.wav",
+        "sha256": "18e5df390ee5978a97aaac9401add3ce76b89a3581fe05712b61046acfff07f7",
+        "text": "请坐。我已经把这些旧档案重新整理好了。我们不必急于下结论，先把能够确认的事实逐项记下，再看看还缺少哪些线索。",
+        "textSHA256": "aee26108de858e91e4b7a38dbb502ecc8e44df0041ed4939b7291f8494008c7f",
+        "cachedPrompt": {
+          "path": "G:\\诡镇奇谈\\自建过场\\开发工作区\\角色模块开发\\阿米蒂奇声线开发\\试听候选\\20261130-034815\\阿米蒂奇-固定ICL参考.pt",
+          "sha256": "806341e719437261c7ab19d4665915e6b8d0edcbeee1ad4009a7a9937577276a",
+          "trustedSelfGeneratedPickle": true,
+          "GPUModelLoadingNotPerformed": true
+        }
+      },
+      "renderAllowed": true,
+      "referenceTextASRVerified": false,
+      "immutableIdentitySHA256": "f3c15b7ae1ad73a180ee54ce116373900271b5702e7872af1810668d54258081"
+    },
+    {
+      "characterId": "francis_morgan",
+      "profileId": "dwl_francis_morgan_original_v1",
+      "profileVersion": 1,
+      "baseVoice": "一位虚构的三十五到四十五岁成年男性考古学者。中音偏低但有清楚、结实的胸腔共鸣，音色健康、略带粗粝而不沙哑，反应直接，思路敏捷。口语自然、语速中等，疲惫时只稍收气息。与老年阿米蒂奇和语言教授莱斯明显区分，不是苍老颤音，不故作低沉硬汉。整体沉着、克制、低强度。陈述句尾自然下降、收轻，句间按语义留白，不逐字拖长。紧张或忧虑通过气息、停顿、少许速度和力度表达，不突然激昂、不抬高句尾、不大喊。不模仿任何真人、演员或已有配音；只生成原创虚构角色声线。",
+      "globalTone": "所有角色整体沉着、低强度、低沉克制。紧张、恐惧、愤怒用气息、停顿、语速和轻微力度表达；避免突然激昂、抬高句尾或大喊。女性保留自然音色、年龄与音区，不全局降基频或挤压喉咙。角色身份声纹与情绪分开；同一角色跨场景不换voiceId、不随情绪重设计参考音。",
+      "speakerSeed": 3633469112,
+      "modelPin": "Qwen3-TTS-12Hz-1.7B-Base",
+      "realPersonAudioUsed": false,
+      "artisticListeningPassed": false,
+      "publicationAllowed": false,
+      "emotionInstructSupported": false,
+      "sourceRoleRecordSHA256": "0ee68c612fbe666991f2668af74c040c5daaae81c1f932e4cee3715868bc740b",
+      "method": "fixed-reference-ICL",
+      "reference": {
+        "path": "G:\\诡镇奇谈\\自建过场\\开发工作区\\全库角色声线开发\\named-dwl参考开发\\实际参考\\dwl_francis_morgan_original_v1\\原创参考.wav",
+        "sha256": "7db7ffb402a4ada4ba582e9376a6fe4a6148601c4ee29aa05696c5533a6ae2cf",
+        "text": "先别着急。我已经沿着来时的路检查过一遍，现在这里暂时安全。把你记得的事情按顺序告诉我，我们从能够确认的线索开始，再决定下一步怎么走。",
+        "textSHA256": "e82854e5e30c3383f455d6d08eeff0b0caee8738cee844bbcfe9208f4f9002e2",
+        "cachedPrompt": {
+          "path": "G:\\诡镇奇谈\\自建过场\\开发工作区\\全库角色声线开发\\named-dwl参考开发\\实际参考\\dwl_francis_morgan_original_v1\\固定ICL.pt",
+          "sha256": "adeae5048462912f2800bec17ac19d036677e83afb27543e4114fa5d024ac742",
+          "trustedSelfGeneratedPickle": true,
+          "GPUModelLoadingNotPerformed": true
+        }
+      },
+      "renderAllowed": true,
+      "referenceTextASRVerified": false,
+      "immutableIdentitySHA256": "4e9824fa01777e9f78677136eb81a23558de3be94dde71a82e49dae4cd1e4435"
+    },
+    {
+      "characterId": "naomi_obannion",
+      "profileId": "dwl_naomi_obannion_original_v1",
+      "profileVersion": 1,
+      "baseVoice": "一位虚构的三十五到四十五岁成年女性。自然女性中音略偏低，音色清楚、有一点柔韧的质感，发声轻松而稳定。待人礼貌但掌控局面，措辞干净，句尾坚定收下。克制的温度与清醒的权威并存。不是少女甜音，也不刻意降成沙哑女低音，不压嗓，不做气声诱惑或夸张黑帮腔。年龄、发声位置在所有情绪下保持一致。与Serena丽塔的既有声线独立原创，不复制或模仿。整体沉着、克制、低强度。陈述句尾自然下降、收轻，句间按语义留白，不逐字拖长。紧张或忧虑通过气息、停顿、少许速度和力度表达，不突然激昂、不抬高句尾、不大喊。不模仿任何真人、演员或已有配音；只生成原创虚构角色声线。",
+      "globalTone": "所有角色整体沉着、低强度、低沉克制。紧张、恐惧、愤怒用气息、停顿、语速和轻微力度表达；避免突然激昂、抬高句尾或大喊。女性保留自然音色、年龄与音区，不全局降基频或挤压喉咙。角色身份声纹与情绪分开；同一角色跨场景不换voiceId、不随情绪重设计参考音。",
+      "speakerSeed": 98943196,
+      "modelPin": "Qwen3-TTS-12Hz-1.7B-Base",
+      "realPersonAudioUsed": false,
+      "artisticListeningPassed": false,
+      "publicationAllowed": false,
+      "emotionInstructSupported": false,
+      "sourceRoleRecordSHA256": "4914a734c48c4b674e31c39bce9dcd4f43531c2a7bce2a099857a04e661d4338",
+      "method": "fixed-reference-ICL",
+      "reference": {
+        "path": "G:\\诡镇奇谈\\自建过场\\开发工作区\\全库角色声线开发\\named-dwl参考开发\\实际参考\\dwl_naomi_obannion_original_v1\\原创参考.wav",
+        "sha256": "8b7f85cb5987c64f3386db768a0c038f1d05c1f634ac3b6c008ed7b04412c781",
+        "text": "请先坐下。这里的事情我会处理。把你能够确定的情况告诉我，其余的我们稍后再谈。你已经帮了很大的忙，现在不必勉强自己，我们会把接下来的安排做好。",
+        "textSHA256": "b2edddb2a27ca1db15d09623471897248fa6c7883685f3fab1d3483c8779305f",
+        "cachedPrompt": {
+          "path": "G:\\诡镇奇谈\\自建过场\\开发工作区\\全库角色声线开发\\named-dwl参考开发\\实际参考\\dwl_naomi_obannion_original_v1\\固定ICL.pt",
+          "sha256": "f79fc9aeab05b01dd134e7f5c6bcf6a82093e87fa4c484d71bf3add313568cd5",
+          "trustedSelfGeneratedPickle": true,
+          "GPUModelLoadingNotPerformed": true
+        }
+      },
+      "renderAllowed": true,
+      "referenceTextASRVerified": false,
+      "immutableIdentitySHA256": "9c7c9904364a9ca77486c88777028be4500521849542536fbbf3a2ab0067c1b9"
+    },
+    {
+      "characterId": "peter_clover",
+      "profileId": "dwl_peter_clover_original_v1",
+      "profileVersion": 1,
+      "baseVoice": "一位虚构的四十五到五十五岁成年男性。中低音，较窄而清楚的共鸣，略干但不老迈、不浓重沙哑。社交时从容、礼貌、稍带圆滑的分寸感，讲话有控制，偶尔短暂停顿像在斟酌措辞。比摩尔根更文雅柔和，比阿米蒂奇更精明利落。不要配成大腹便便的喜剧老板，不吸气喘咳，不模仿任何黑帮电影演员。整体沉着、克制、低强度。陈述句尾自然下降、收轻，句间按语义留白，不逐字拖长。紧张或忧虑通过气息、停顿、少许速度和力度表达，不突然激昂、不抬高句尾、不大喊。不模仿任何真人、演员或已有配音；只生成原创虚构角色声线。",
+      "globalTone": "所有角色整体沉着、低强度、低沉克制。紧张、恐惧、愤怒用气息、停顿、语速和轻微力度表达；避免突然激昂、抬高句尾或大喊。女性保留自然音色、年龄与音区，不全局降基频或挤压喉咙。角色身份声纹与情绪分开；同一角色跨场景不换voiceId、不随情绪重设计参考音。",
+      "speakerSeed": 3815122149,
+      "modelPin": "Qwen3-TTS-12Hz-1.7B-Base",
+      "realPersonAudioUsed": false,
+      "artisticListeningPassed": false,
+      "publicationAllowed": false,
+      "emotionInstructSupported": false,
+      "sourceRoleRecordSHA256": "d6fe7ff6c03448854ea0f8ac2108b0bf6f762709892fd0373ace2dd824bd0785",
+      "method": "fixed-reference-ICL",
+      "reference": {
+        "path": "G:\\诡镇奇谈\\自建过场\\开发工作区\\全库角色声线开发\\named-dwl参考开发\\实际参考\\dwl_peter_clover_original_v1\\原创参考.wav",
+        "sha256": "399a807bfd6a4ad10d8b84b076eeab14ddc4f7e47c441e9e815395c0a8aa0602",
+        "text": "很高兴你能来。我们先把眼前的事情安排妥当，再慢慢谈剩下的问题。请放心，我记得你提供的帮助。如果有什么新的消息，我会尽快让你知道，不会让你白跑一趟。",
+        "textSHA256": "fa7a741e9497a5bfaa2c0e4a032c4b6da47445c1e3e35be55b9a955305263bb3",
+        "cachedPrompt": {
+          "path": "G:\\诡镇奇谈\\自建过场\\开发工作区\\全库角色声线开发\\named-dwl参考开发\\实际参考\\dwl_peter_clover_original_v1\\固定ICL.pt",
+          "sha256": "5f1cad25db47bfb68df3424807389ffa46d5ae06fc67648bebcb5234bfd16b7f",
+          "trustedSelfGeneratedPickle": true,
+          "GPUModelLoadingNotPerformed": true
+        }
+      },
+      "renderAllowed": true,
+      "referenceTextASRVerified": false,
+      "immutableIdentitySHA256": "99821029436df6028a27afe96d8aaf8d371c2c2ab74bbeb6510d2b06974258f0"
+    },
+    {
+      "characterId": "warren_rice",
+      "profileId": "dwl_warren_rice_original_v1",
+      "profileVersion": 1,
+      "baseVoice": "一位虚构的五十到六十五岁成年男性语言学教授。自然中低音，圆润、稍有鼻腔色彩但吐字明晰，沉静、审慎、温和，有条理地组织句子。每个意群清楚，不念成逐字讲课。声音比阿米蒂奇少一些疲惫干沙感，比摩尔根更细致斯文，比彼得少社交修饰。担忧时轻微放慢、留短停，不加苍老颤音或恐慌喘息。整体沉着、克制、低强度。陈述句尾自然下降、收轻，句间按语义留白，不逐字拖长。紧张或忧虑通过气息、停顿、少许速度和力度表达，不突然激昂、不抬高句尾、不大喊。不模仿任何真人、演员或已有配音；只生成原创虚构角色声线。",
+      "globalTone": "所有角色整体沉着、低强度、低沉克制。紧张、恐惧、愤怒用气息、停顿、语速和轻微力度表达；避免突然激昂、抬高句尾或大喊。女性保留自然音色、年龄与音区，不全局降基频或挤压喉咙。角色身份声纹与情绪分开；同一角色跨场景不换voiceId、不随情绪重设计参考音。",
+      "speakerSeed": 3154946096,
+      "modelPin": "Qwen3-TTS-12Hz-1.7B-Base",
+      "realPersonAudioUsed": false,
+      "artisticListeningPassed": false,
+      "publicationAllowed": false,
+      "emotionInstructSupported": false,
+      "sourceRoleRecordSHA256": "abca9a3795dcf00b651d0ae928602283c5d657c32cdb7ce7473ec4e2661a0c7a",
+      "method": "fixed-reference-ICL",
+      "reference": {
+        "path": "G:\\诡镇奇谈\\自建过场\\开发工作区\\全库角色声线开发\\named-dwl参考开发\\实际参考\\dwl_warren_rice_original_v1\\原创参考.wav",
+        "sha256": "a5a284be83ac70232be08d656fa033fb1e2cf9ad3e6ffc8bbb883df39b404b27",
+        "text": "这几页记录需要放在一起看。单独一句话很容易使人误会，只有把前后的说明补全，我们才能作出判断。请给我一点时间，我会把能够确认的部分逐项写下来。",
+        "textSHA256": "90514141617d5118997f69b7b7b78f1e72a82c47e6e51ee02ecdfcb78bb51b02",
+        "cachedPrompt": {
+          "path": "G:\\诡镇奇谈\\自建过场\\开发工作区\\全库角色声线开发\\named-dwl参考开发\\实际参考\\dwl_warren_rice_original_v1\\固定ICL.pt",
+          "sha256": "04c0b1aec3bb52bafe55a814a44422005bbcd91d4ad1c7656305179e5634621f",
+          "trustedSelfGeneratedPickle": true,
+          "GPUModelLoadingNotPerformed": true
+        }
+      },
+      "renderAllowed": true,
+      "referenceTextASRVerified": false,
+      "immutableIdentitySHA256": "3d1f9220cbe3e8d77025b9ca1f1ecadc1b523c99ab9e08d330c472a46d83656a"
+    }
+  ],
+  "missingProfiles": [
+    {
+      "characterId": "adam_lynch",
+      "profileId": "dwl_adam_lynch_original_v1",
+      "reason": "no actual immutable reference and cached ICL pair",
+      "baseVoice": "年轻成年男性、略轻的平实中音，拘谨、戒备；不是老教授声。",
+      "referenceDesignSeed": 1318241804,
+      "speakerSeed": 285650788
+    },
+    {
+      "characterId": "campus_fleeing_student",
+      "profileId": "dwl_campus_fleeing_student_original_v1",
+      "reason": "no actual immutable reference and cached ICL pair",
+      "baseVoice": "仅本连续场景的匿名角色，成年自然口语，低强度克制；性别/年龄以源文明确内容为限，不猜具体姓名。",
+      "referenceDesignSeed": 3748530111,
+      "speakerSeed": 131341354
+    },
+    {
+      "characterId": "clover_gang_spokesman",
+      "profileId": "dwl_clover_gang_spokesman_original_v1",
+      "reason": "no actual immutable reference and cached ICL pair",
+      "baseVoice": "仅本连续场景的匿名角色，成年自然口语，低强度克制；性别/年龄以源文明确内容为限，不猜具体姓名。",
+      "referenceDesignSeed": 2160723661,
+      "speakerSeed": 3788268130
+    },
+    {
+      "characterId": "clover_hired_thug",
+      "profileId": "dwl_clover_hired_thug_original_v1",
+      "reason": "no actual immutable reference and cached ICL pair",
+      "baseVoice": "仅本连续场景的匿名角色，成年自然口语，低强度克制；性别/年龄以源文明确内容为限，不猜具体姓名。",
+      "referenceDesignSeed": 995698734,
+      "speakerSeed": 91928841
+    },
+    {
+      "characterId": "curtis_whateley",
+      "profileId": "dwl_curtis_whateley_original_v1",
+      "reason": "no actual immutable reference and cached ICL pair",
+      "baseVoice": "偏年轻成年男性，呼吸稍轻，胆怯用断续和停顿表达，不尖声叫喊。",
+      "referenceDesignSeed": 252357247,
+      "speakerSeed": 2381729912
+    },
+    {
+      "characterId": "dunwich_advice_villager",
+      "profileId": "dwl_dunwich_advice_villager_original_v1",
+      "reason": "no actual immutable reference and cached ICL pair",
+      "baseVoice": "仅本连续场景的匿名角色，成年自然口语，低强度克制；性别/年龄以源文明确内容为限，不猜具体姓名。",
+      "referenceDesignSeed": 2599314585,
+      "speakerSeed": 2035243152
+    },
+    {
+      "characterId": "dunwich_ritual_chorus",
+      "profileId": "dwl_dunwich_ritual_chorus_original_v1",
+      "reason": "no actual immutable reference and cached ICL pair",
+      "baseVoice": "低声克制合诵，准确保留名号；不是犹格本人声，也不以大喊堆砌。",
+      "referenceDesignSeed": 332489168,
+      "speakerSeed": 415629776
+    },
+    {
+      "characterId": "earl_sawyer",
+      "profileId": "dwl_earl_sawyer_original_v1",
+      "reason": "no actual immutable reference and cached ICL pair",
+      "baseVoice": "成年乡村男性，略鼻音、温和迟疑，抱怨与感谢均压低强度，与西布伦的粗声区分。",
+      "referenceDesignSeed": 481569687,
+      "speakerSeed": 2655572207
+    },
+    {
+      "characterId": "harold_walsted",
+      "profileId": "dwl_harold_walsted_original_v1",
+      "reason": "no actual immutable reference and cached ICL pair",
+      "baseVoice": "中年馆长、清楚谨慎的男声，稍紧而克制，与阿米蒂奇年龄沙感区分。",
+      "referenceDesignSeed": 3475968342,
+      "speakerSeed": 1064429494
+    },
+    {
+      "characterId": "house_door_greeter",
+      "profileId": "dwl_house_door_greeter_original_v1",
+      "reason": "no actual immutable reference and cached ICL pair",
+      "baseVoice": "仅本连续场景的匿名角色，成年自然口语，低强度克制；性别/年龄以源文明确内容为限，不猜具体姓名。",
+      "referenceDesignSeed": 195662159,
+      "speakerSeed": 2695513191
+    },
+    {
+      "characterId": "house_firefighter",
+      "profileId": "dwl_house_firefighter_original_v1",
+      "reason": "no actual immutable reference and cached ICL pair",
+      "baseVoice": "仅本连续场景的匿名角色，成年自然口语，低强度克制；性别/年龄以源文明确内容为限，不猜具体姓名。",
+      "referenceDesignSeed": 4050502174,
+      "speakerSeed": 2352660660
+    },
+    {
+      "characterId": "house_nurse",
+      "profileId": "dwl_house_nurse_original_v1",
+      "reason": "no actual immutable reference and cached ICL pair",
+      "baseVoice": "仅本连续场景的匿名角色，成年自然口语，低强度克制；性别/年龄以源文明确内容为限，不猜具体姓名。",
+      "referenceDesignSeed": 4277800585,
+      "speakerSeed": 1117005609
+    },
+    {
+      "characterId": "joe_osborn",
+      "profileId": "dwl_joe_osborn_original_v1",
+      "reason": "no actual immutable reference and cached ICL pair",
+      "baseVoice": "成年男性司机，直接、短促、厚而清楚，紧急信息仍控制强度。",
+      "referenceDesignSeed": 1187577386,
+      "speakerSeed": 2421004607
+    },
+    {
+      "characterId": "ritual_follower",
+      "profileId": "dwl_ritual_follower_original_v1",
+      "reason": "no actual immutable reference and cached ICL pair",
+      "baseVoice": "仅本连续场景的匿名角色，成年自然口语，低强度克制；性别/年龄以源文明确内容为限，不猜具体姓名。",
+      "referenceDesignSeed": 2753605114,
+      "speakerSeed": 3452937268
+    },
+    {
+      "characterId": "sentinel_return_villager",
+      "profileId": "dwl_sentinel_return_villager_original_v1",
+      "reason": "no actual immutable reference and cached ICL pair",
+      "baseVoice": "仅本连续场景的匿名角色，成年自然口语，低强度克制；性别/年龄以源文明确内容为限，不猜具体姓名。",
+      "referenceDesignSeed": 1991763732,
+      "speakerSeed": 2036210315
+    },
+    {
+      "characterId": "sentinel_sky_villager",
+      "profileId": "dwl_sentinel_sky_villager_original_v1",
+      "reason": "no actual immutable reference and cached ICL pair",
+      "baseVoice": "仅本连续场景的匿名角色，成年自然口语，低强度克制；性别/年龄以源文明确内容为限，不猜具体姓名。",
+      "referenceDesignSeed": 1544781814,
+      "speakerSeed": 2546465608
+    },
+    {
+      "characterId": "sentinel_young_villager",
+      "profileId": "dwl_sentinel_young_villager_original_v1",
+      "reason": "no actual immutable reference and cached ICL pair",
+      "baseVoice": "仅本连续场景的匿名角色，成年自然口语，低强度克制；性别/年龄以源文明确内容为限，不猜具体姓名。",
+      "referenceDesignSeed": 3864189029,
+      "speakerSeed": 1312656730
+    },
+    {
+      "characterId": "seth_bishop",
+      "profileId": "dwl_seth_bishop_original_v1",
+      "reason": "no actual immutable reference and cached ICL pair",
+      "baseVoice": "成年男性、紧绷干涩，着迷与绝望用微停和气息表达，疯狂不等同于高声戏剧化。",
+      "referenceDesignSeed": 3491461262,
+      "speakerSeed": 1630179628
+    },
+    {
+      "characterId": "silas_bishop_creature",
+      "profileId": "dwl_silas_bishop_creature_original_v1",
+      "reason": "no actual immutable reference and cached ICL pair",
+      "baseVoice": "独立非人声类别；低强度破碎多重口腔感，只给实际源音节，不新增人类对白。",
+      "referenceDesignSeed": 2682813597,
+      "speakerSeed": 963964450
+    },
+    {
+      "characterId": "train_explosion_passenger",
+      "profileId": "dwl_train_explosion_passenger_original_v1",
+      "reason": "no actual immutable reference and cached ICL pair",
+      "baseVoice": "仅本连续场景的匿名角色，成年自然口语，低强度克制；性别/年龄以源文明确内容为限，不猜具体姓名。",
+      "referenceDesignSeed": 1800491704,
+      "speakerSeed": 3155897721
+    },
+    {
+      "characterId": "train_young_passenger",
+      "profileId": "dwl_train_young_passenger_original_v1",
+      "reason": "no actual immutable reference and cached ICL pair",
+      "baseVoice": "仅本连续场景的匿名角色，成年自然口语，低强度克制；性别/年龄以源文明确内容为限，不猜具体姓名。",
+      "referenceDesignSeed": 4207890131,
+      "speakerSeed": 257346022
+    },
+    {
+      "characterId": "zebulon_whateley",
+      "profileId": "dwl_zebulon_whateley_original_v1",
+      "reason": "no actual immutable reference and cached ICL pair",
+      "baseVoice": "较年长的乡村男性，粗粝但温厚、口语亲近，恐惧时缩短停连而不提高音区。",
+      "referenceDesignSeed": 3208286794,
+      "speakerSeed": 2101913377
+    }
+  ],
+  "generationPolicy": {
+    "wholeTurnSameRoleBatch": true,
+    "onlyMutablePerformanceFields": [
+      "emotion",
+      "intensity",
+      "pause",
+      "breath",
+      "turnGap"
+    ],
+    "rejectIdentityChanges": true,
+    "rejectDifferentReferenceOrEngine": true,
+    "unknownSpeakerNoFallback": true,
+    "samePromptDoesNotProveVoiceOrEmotion": true,
+    "BaseInstructUnsupportedPerformanceRemainsListeningTarget": true
+  },
+  "sourceFiles": [
+    {
+      "path": "G:\\诡镇奇谈\\自建过场\\开发工作区\\全库角色声线开发\\named-dwl参考开发\\参考接续注册表-v2.json",
+      "sha256": "53f85da449cf45a96f1ca3b42dbe74d299c92696c3ac7b3ef808a43ecdf76b12"
+    },
+    {
+      "path": "G:\\诡镇奇谈\\自建过场\\开发工作区\\全库角色声线开发\\named-dwl参考开发\\四参考真实冻结证据.json",
+      "sha256": "9a4776547adfa0545d3b7b2a083ebe8e1fb8c694b72a257e868834a7513c8ea3"
+    },
+    {
+      "path": "G:\\诡镇奇谈\\自建过场\\开发工作区\\丽塔固定A参考修复\\v2-长句完整性\\修复任务.json",
+      "sha256": "5a49a5806ac6c866b8d02cf7b21b34566f0a6941c1629fdc16110c89b782ecfb"
+    },
+    {
+      "path": "G:\\诡镇奇谈\\自建过场\\开发工作区\\角色模块开发\\阿米蒂奇声线开发\\试听候选\\20261130-034815\\reference.json",
+      "sha256": "4ea6825ab4b112d2bb09aa95990b5e68d9635d68da8a8e52697d05a18c333723"
+    },
+    {
+      "path": "G:\\诡镇奇谈\\自建过场\\开发工作区\\全库角色声线开发\\named-dwl参考开发\\实际参考\\dwl_francis_morgan_original_v1\\reference.json",
+      "sha256": "bab632ebe16f98b28174ec3c0bdb3d01ead55857ad79eba56576e04a857a71d0"
+    },
+    {
+      "path": "G:\\诡镇奇谈\\自建过场\\开发工作区\\全库角色声线开发\\named-dwl参考开发\\实际参考\\dwl_naomi_obannion_original_v1\\reference.json",
+      "sha256": "87ab1c3a633e134e17c34feb8961fdadd3701ecaa452423969f9266c9e1ff15b"
+    },
+    {
+      "path": "G:\\诡镇奇谈\\自建过场\\开发工作区\\全库角色声线开发\\named-dwl参考开发\\实际参考\\dwl_peter_clover_original_v1\\reference.json",
+      "sha256": "f97d57f54b296e44e93d9cb073907f9e7a03cd3015516dd20d7b80a8fd4c326a"
+    },
+    {
+      "path": "G:\\诡镇奇谈\\自建过场\\开发工作区\\全库角色声线开发\\named-dwl参考开发\\实际参考\\dwl_warren_rice_original_v1\\reference.json",
+      "sha256": "0563435b25edfc19ebc204dbd31694be8dc3f415fdd4dd6890dd9400424be145"
+    }
+  ],
+  "candidateOnly": true
+}

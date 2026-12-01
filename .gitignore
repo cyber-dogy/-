@@ -91,3 +91,8 @@
 **/__pycache__/**
 # Source-derived card contracts are local content alongside narrative data.
 **/core-linkage-rules.js
+# Small voice identity configuration is core; reference waves/models remain ignored.
+!/开发工作区/角色声线固定接续-v1/
+/开发工作区/角色声线固定接续-v1/*
+!/开发工作区/角色声线固定接续-v1/*.py
+!/开发工作区/角色声线固定接续-v1/可渲染角色声线库.json

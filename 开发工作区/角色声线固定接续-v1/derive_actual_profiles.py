@@ -1,0 +1,25 @@
+"""Resolve real fixed voice assets into G without changing historical registries/freeze evidence."""
+from pathlib import Path
+import json,hashlib,sys,copy
+ROOT=Path(r'G:\诡镇奇谈\自建过场');DEV=ROOT/'开发工作区';HERE=Path(__file__).resolve().parent;sys.path.insert(0,str(DEV/'工具'));from project_paths import resolve_saved_path
+sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+read=lambda p:json.loads(Path(p).read_text('utf-8-sig'))
+def resolve(value):return resolve_saved_path(value).resolve()
+def identity_hash(value):return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+old=DEV/'全库角色声线开发/named-dwl参考开发';evidence=read(old/'四参考真实冻结证据.json');registry=old/'参考接续注册表-v2.json';assert sha(registry)==evidence['registrySHA256'];legacy=read(registry);lita_plan=DEV/'丽塔固定A参考修复/v2-长句完整性/修复任务.json';lita=read(lita_plan)
+profiles=[];missing=[];pins={};source_files=[{'path':str(registry),'sha256':sha(registry)},{'path':str(old/'四参考真实冻结证据.json'),'sha256':sha(old/'四参考真实冻结证据.json')},{'path':str(lita_plan),'sha256':sha(lita_plan)}]
+for key,pin in legacy['modelPins'].items():
+ directory=resolve(pin['localDirectory']);metadata=directory/'官方下载来源.json';assert sha(metadata)==pin['metadataSHA256'];pins[key]={'directory':str(directory),'sourceManifestSHA256':pin['metadataSHA256'],'files':[{'path':f['path'],'revision':f['revision'],'expectedSHA256':f['declaredSHA256'],'bytes':f['expectedSize']}for f in pin['files']]}
+for r in legacy['roles']:
+ cid=r['canonicalId'];modelkey=r['modelPin'];profile={'characterId':cid,'profileId':r['voiceId'],'profileVersion':1,'baseVoice':r.get('baseVoice'),'globalTone':legacy['globalDelivery'],'speakerSeed':r.get('speakerSeedBase',r.get('speakerSeed')),'modelPin':modelkey,'realPersonAudioUsed':False,'artisticListeningPassed':False,'publicationAllowed':False,'emotionInstructSupported':False,'sourceRoleRecordSHA256':identity_hash(r)}
+ if cid=='narrator':profile.update(method='named-speaker',preset='Uncle_Fu',speakerSeed=582019,reference=None,renderAllowed=True,emotionInstructSupported=True,sourceSelection='user-selected narrator preset')
+ elif cid=='lita_chandler':
+  ref=resolve(lita['referenceAudio']);assert sha(ref)==lita['referenceSHA256'];profile.update(profileId='lita-serena-adult29-fixed-A-v2',profileVersion=2,method='fixed-reference-ICL',modelPin='Qwen3-TTS-12Hz-1.7B-Base',speakerSeed=lita['speakerSeed'],reference={'path':str(ref),'sha256':lita['referenceSHA256'],'text':lita['referenceText'],'textSHA256':hashlib.sha256(lita['referenceText'].encode()).hexdigest(),'cachedPrompt':None},renderAllowed=True,sourceSelection='same actual synthetic sample A selected by user, never redesign by emotion',creativeAgeBrief=[28,30])
+ elif r.get('referenceAudioPath') and r.get('referenceAudioSHA256') and r.get('clonePromptPath') and r.get('clonePromptSHA256'):
+  ref=resolve(r['referenceAudioPath']);prompt=resolve(r['clonePromptPath']);assert sha(ref)==r['referenceAudioSHA256'];assert sha(prompt)==r['clonePromptSHA256'];meta=ref.parent/'reference.json';raw=read(meta);assert raw['sha256']==r['referenceAudioSHA256'];text=raw.get('referenceText') or raw.get('ref_text');assert isinstance(text,str) and text;assert hashlib.sha256(text.encode()).hexdigest()==raw.get('referenceTextSHA256',hashlib.sha256(text.encode()).hexdigest());cached={'path':str(prompt),'sha256':r['clonePromptSHA256'],'trustedSelfGeneratedPickle':True,'GPUModelLoadingNotPerformed':True};profile.update(method='fixed-reference-ICL',reference={'path':str(ref),'sha256':r['referenceAudioSHA256'],'text':text,'textSHA256':hashlib.sha256(text.encode()).hexdigest(),'cachedPrompt':cached},renderAllowed=True,referenceTextASRVerified=raw.get('textASRVerified',False));source_files.append({'path':str(meta),'sha256':sha(meta)})
+ else:
+  missing.append({'characterId':cid,'profileId':r['voiceId'],'reason':'no actual immutable reference and cached ICL pair','baseVoice':r.get('baseVoice'),'referenceDesignSeed':r.get('referenceDesignSeed'),'speakerSeed':profile['speakerSeed']});continue
+ identity={k:v for k,v in profile.items() if k not in ['artisticListeningPassed','publicationAllowed','renderAllowed','referenceTextASRVerified']};profile['immutableIdentitySHA256']=identity_hash(identity);profiles.append(profile)
+result={'schemaVersion':1,'sourceRegistrySHA256':sha(registry),'legacyBytesChanged':False,'GPUUsed':False,'torchImported':False,'modelPins':pins,'profiles':profiles,'missingProfiles':missing,'generationPolicy':{'wholeTurnSameRoleBatch':True,'onlyMutablePerformanceFields':['emotion','intensity','pause','breath','turnGap'],'rejectIdentityChanges':True,'rejectDifferentReferenceOrEngine':True,'unknownSpeakerNoFallback':True,'samePromptDoesNotProveVoiceOrEmotion':True,'BaseInstructUnsupportedPerformanceRemainsListeningTarget':True},'sourceFiles':source_files,'candidateOnly':True}
+(HERE/'可渲染角色声线库.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8');print(json.dumps({'actualFixedProfiles':len(profiles),'ids':[p['characterId']for p in profiles],'missing':len(missing),'GPUUsed':False,'formalPublished':False},ensure_ascii=False))
+
