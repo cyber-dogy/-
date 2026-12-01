@@ -103,3 +103,18 @@
 !/开发工作区/角色声线固定接续-v2/
 /开发工作区/角色声线固定接续-v2/*
 !/开发工作区/角色声线固定接续-v2/可渲染角色声线库.json
+
+# Runtime hotfix and source-guarded voice execution code; media and narrative contracts remain local.
+!/开发工作区/core-pronunciation-fix.js
+!/开发工作区/核心戛字纠音-v1/
+/开发工作区/核心戛字纠音-v1/*
+!/开发工作区/核心戛字纠音-v1/*.py
+!/开发工作区/百赌连续旁白补录-v1/
+/开发工作区/百赌连续旁白补录-v1/*
+!/开发工作区/百赌连续旁白补录-v1/*.py
+!/开发工作区/Museum角色固定参考执行-v1/
+/开发工作区/Museum角色固定参考执行-v1/*
+!/开发工作区/Museum角色固定参考执行-v1/*.py
+!/开发工作区/Museum角色固定参考执行-v1/角色声线库-v3/
+/开发工作区/Museum角色固定参考执行-v1/角色声线库-v3/*
+!/开发工作区/Museum角色固定参考执行-v1/角色声线库-v3/可渲染角色声线库.json
