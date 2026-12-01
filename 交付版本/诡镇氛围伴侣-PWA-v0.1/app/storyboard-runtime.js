@@ -36,7 +36,11 @@
  function update(s){const b=board(s);if(!b){$('shotStatus').textContent='环境运镜';return null}
   const sceneKey=s.id+'|'+S.liveStart;if(sceneKey!==T.sceneKey){T.scenePrevious=T.visual;T.scenePreviousTime=T.cameraTime;T.sceneKey=sceneKey;T.manual=null;T.fired.clear();T.pendingFx=[];T.shotKey='';T.visual=null;T.previous=null;T.unitIndex=0;T.shotIndex=0;T.cameraTime=0;T.roomTime=0;T.roomTick=performance.now();for(const beat of b.beats)imageFor(beat.backgroundAssetId)}
   const active=!!voiceAudio&&(S.voice==='playing'||S.voice==='paused');if(active)T.manual=null;
-  const index=active?sourceIndex():(T.manual?.unitIndex??T.unitIndex),beat=b.beats.find(x=>x.unitIndex===index)||b.beats[0];
+  const opening=window.SourceOpeningCursor?.forScene(s.id),head=active&&opening?opening.resolve({scene:s,tracks:voiceTracks(s),roleUnitIndex:S.voiceIndex,audio:voiceAudio}):null;
+  window.DWLPrologueOpening?.publishCurrentFrame?.();
+  if(head&&head.status!=='bound'){window.sourceOpeningRenderStatus=head;return T.visual?{b,visual:T.visual,duration:0}:null;}
+  window.sourceOpeningRenderStatus=head;
+  const index=head?.sourceUnitIndex??(active?sourceIndex():(T.manual?.unitIndex??T.unitIndex)),beat=b.beats.find(x=>x.unitIndex===index)||b.beats[0];
   const tracks=voiceTracks(s),track=active?tracks[S.voiceIndex]:null;
   const duration=active&&Number.isFinite(voiceAudio.duration)?voiceAudio.duration:beat.audioDurationSeconds||20;
   // A replacement role clip covers only part of the original unit. Locate the
@@ -46,14 +50,14 @@
   const clipDuration=item=>item.trackIndex===S.voiceIndex&&active?duration:(item.durationSeconds||0);
   const timelineDuration=roleClip?related.reduce((sum,item)=>sum+clipDuration(item),0):duration;
   const prefix=roleClip?related.filter(item=>item.trackIndex<S.voiceIndex).reduce((sum,item)=>sum+clipDuration(item),0):0;
-  const offset=active?prefix+voiceAudio.currentTime:0;
-  const atFor=item=>{if(item.timeSecondsOverride!=null&&related.some(part=>part.audioPath===item.timeAudioKey))return item.timeSecondsOverride;if(!roleClip)return getOffset(item,beat,timelineDuration);let char=item.charStart;
+  const offset=active?(head?voiceAudio.currentTime:prefix+voiceAudio.currentTime):0;
+  const atFor=item=>{if(head)return opening.boundary(S.voiceIndex,item.charStart);if(item.timeSecondsOverride!=null&&related.some(part=>part.audioPath===item.timeAudioKey))return item.timeSecondsOverride;if(!roleClip)return getOffset(item,beat,timelineDuration);let char=item.charStart;
    if(char==null&&item.anchorText)char=beat.text.indexOf(item.anchorText);
    if(char==null||char<0)return getOffset(item,beat,timelineDuration);let elapsed=0;
    for(const part of related){const length=clipDuration(part);if(char<=part.sourceCharEnd)return elapsed+Math.max(0,Math.min(1,(char-part.sourceCharStart)/Math.max(1,part.sourceCharEnd-part.sourceCharStart)))*length;elapsed+=length}return elapsed;
   };
   const shots=beat.shotCues?.length?beat.shotCues:[beat];let shotIndex=active?0:(T.manual?.shotIndex??T.shotIndex);
-  if(active)for(let i=0;i<shots.length;i++)if(offset>=atFor(shots[i]))shotIndex=i;
+  if(active)for(let i=0;i<shots.length;i++)if(head?head.sourceCharUTF16>=shots[i].charStart:offset>=atFor(shots[i]))shotIndex=i;
   const shot=shots[shotIndex]||shots[0],key=sceneKey+'|'+index+'|'+shotIndex;
   if(key!==T.shotKey){T.previousTime=T.visual?T.cameraTime:T.scenePreviousTime||0;T.previous=T.visual||T.scenePrevious;T.scenePrevious=null;T.changedAt=performance.now();T.shotKey=key;T.cameraTime=0;T.unitIndex=index;T.shotIndex=shotIndex;
    T.visual={...beat,...shot,roomFog:b.inheritLiveBackground?T.previous?.roomFog||0:s.locationSide==='未揭示'?1:0,audioDurationSeconds:Math.max(1,(shotIndex+1<shots.length?atFor(shots[shotIndex+1]):timelineDuration)-atFor(shot)),backgroundAssetId:(b.inheritLiveBackground&&s.arrivalBackgroundAssetId)||shot.backgroundAssetId||beat.backgroundAssetId||b.backgroundAssetId};
@@ -65,12 +69,13 @@
    }
    imageFor(T.visual.backgroundAssetId);for(const id of T.visual.cast)imageFor(id);
   }
-  if(active){T.cameraTime=Math.max(0,offset-atFor(shot));if(S.voice==='playing'&&T.autoFx){
+  if(head){const lo=Math.max(shot.charStart??head.clipStart,head.clipStart),hi=Math.min(shot.charEnd??head.clipEnd,head.clipEnd);T.visual.subtitleText=beat.text.slice(lo,hi);}
+  if(active){T.cameraTime=Math.max(0,offset-(atFor(shot)??offset));if(S.voice==='playing'&&T.autoFx&&!opening){
    for(const cue of beat.effectCues||[]){const kind=cue.type==='telephone_ring'?'phone':cue.type;if((!RECORDED_EFFECTS[kind]&&!window.SCENE_FX_LIBRARY?.[kind])||window.SceneFoley?.suppressed(s,index,kind))continue;const at=atFor(cue),cueKey=sceneKey+'|'+index+'|'+at+'|'+kind;
-    if(offset>=at&&!T.fired.has(cueKey)){T.fired.add(cueKey);if(offset-at<1)effect(kind,{level:cue.level??1})}
+    if(at!=null&&offset>=at&&!T.fired.has(cueKey)){T.fired.add(cueKey);if(offset-at<1)effect(kind,{level:cue.level??1})}
    }
   }}else if(S.voice!=='paused'&&!window.voiceTimingDebug?.gap)T.cameraTime=(performance.now()-T.changedAt)/1000;
-  window.SceneFoley?.update(s,{sceneKey,index,offset,atFor,active});
+  if(!opening)window.SceneFoley?.update(s,{sceneKey,index,offset,atFor,active});
   if(s.kind==='room'||s.playMode==='arrival'){const tick=performance.now();if(S.voice!=='paused')T.roomTime+=(tick-T.roomTick)/1000;T.roomTick=tick;T.cameraTime=T.roomTime}
   if(S.voice!=='paused')for(const cue of T.pendingFx){if(cue.epoch!==effectEpoch||T.fired.has(cue.key))continue;if(performance.now()>=cue.at){T.fired.add(cue.key);if(T.autoFx)effect(cue.type)}}
   T.pendingFx=T.pendingFx.filter(c=>c.epoch===effectEpoch&&!T.fired.has(c.key));

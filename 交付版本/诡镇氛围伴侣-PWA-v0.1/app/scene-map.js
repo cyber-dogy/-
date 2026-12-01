@@ -254,6 +254,7 @@
   }
   function renderBody(){
     closeChoice();ui.body.replaceChildren();const c=ui.context,provider=providerFor(c);
+    if(c.campaign==='dwl'&&c.chapter==='dwl_prologue'){ui.art=null;return;}
     if(provider){ui.art=null;provider.render(ui.body,{context:c,make,playId,available,sceneById,closeChoice,setMessage,refresh:()=>refresh(true)});return;}
     const map=c.campaign==='core'?CORE[c.chapter]:null;
     const toolbar=make('div','scene-map-toolbar');toolbar.append(make('span','scene-map-index-title',map?'场景索引':'章节地点'));
@@ -298,6 +299,7 @@
     if(!provider?.manualCardState&&room&&room[1]===c.campaign&&c.currentId!==ui.lastRoom){faceChanged=ui.face!==room[3]||ui.displayedSides[room[2]]!==room[3];ui.face=room[3];ui.forcedFace=null;ui.displayedSides[room[2]]=room[3];ui.lastRoom=c.currentId;}
     if(c.campaign==='core'&&c.chapter==='torch'&&window.CoreParlorRevealPolicy){const sourceFace=CoreParlorRevealPolicy.face('01115');if(ui.displayedSides['01115']!==sourceFace){ui.displayedSides['01115']=sourceFace;faceChanged=true}}
     ui.context=c;ui.signature=key;ui.host.dataset.speaking=String(c.voice==='playing');
+    const narrativeOnly=c.campaign==='dwl'&&c.chapter==='dwl_prologue';ui.host.hidden=narrativeOnly;ui.host.inert=narrativeOnly;ui.host.setAttribute('aria-hidden',String(narrativeOnly));if(narrativeOnly)closeChoice();
     ui.host.querySelector('.scene-map-chapter').textContent=c.campaign==='core'?(CORE[c.chapter]?.title||'序章'):(provider?.title||'');
     if(faceChanged)saveMapSession();
     if(structural||faceChanged||force){renderBody();setExpanded(ui.expanded);measurePicture();}

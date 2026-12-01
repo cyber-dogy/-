@@ -239,3 +239,25 @@
 
 !/开发工作区/全库覆盖数字对账/review_shared_map_lifecycle.cjs
 !/开发工作区/全库覆盖数字对账/review_lost_approved_v2.py
+
+# Narrative choice payload remains local even though it is a JavaScript assignment.
+**/dwl-prologue-choice-source.js
+
+# Reviewed prologue framework implementation and small paired release tooling only.
+!/开发工作区/source-opening-cursor.js
+!/开发工作区/source-opening-completion.js
+!/开发工作区/dwl-prologue-opening-install.js
+!/开发工作区/dwl-prologue-opening-bootstrap.js
+!/开发工作区/dwl-prologue-choice-install.js
+!/开发工作区/dwl-prologue-next.js
+!/开发工作区/dwl-prologue-next.css
+!/开发工作区/prologue-source-soundscape-v2.js
+!/开发工作区/dwl-prologue-sound-bootstrap.js
+!/开发工作区/restart-game.js
+!/开发工作区/presentation-controls.js
+!/开发工作区/scene-map.js
+!/开发工作区/storyboard-runtime.js
+!/开发工作区/title-screen.js
+!/开发工作区/DWL序章双端正式集成-v1/
+/开发工作区/DWL序章双端正式集成-v1/*
+!/开发工作区/DWL序章双端正式集成-v1/*.py

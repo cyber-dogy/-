@@ -1,2 +1,2 @@
 /* Release display label; content-pack compatibility versions remain independent. */
-window.AH_FRAMEWORK_VERSION={"label":"V.20261201.2","date":"2026-12-01","revision":2};
+window.AH_FRAMEWORK_VERSION={"label":"V.20261201.3","date":"2026-12-01","revision":3};

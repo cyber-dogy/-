@@ -29,20 +29,46 @@
  enter=async function(){if(blockWaiting())return false;return baseEnter()};if($('enter'))$('enter').onclick=()=>enter();
  // Native tree cues use a lexical director function; stop them before that call while waiting.
  document.addEventListener('click',event=>{if(!state.waiting||!event.target.closest('.library .cue-button'))return;event.preventDefault();event.stopImmediatePropagation();blockWaiting()},true);
- async function launch(id){if(!state.waiting||state.starting)return {status:'not-waiting'};const target=scene(id);if(!target){notify('本章开场源尚未就绪，请保留待开始状态。');return {status:'missing-opening'}}const own=++serial;state.starting=true;state.waiting=false;save();paintTitleState();S.selected=id;inspector();list();try{const result=await directorDebug.playBranch(id,{intent:'chapterStart'});if(own===serial)state.starting=false;return result}catch(error){if(own===serial){state.waiting=true;state.starting=false;save();clearDisplay();paintTitleState();notify('本章开场暂未能开始，可稍后重试：'+error.message)}return {status:'start-failed'}}}
- function start(){if(!state.waiting||state.starting)return;if(window.SceneDecision?.open)return;const t=state.target;if(t?.openingId)return launch(t.openingId);if(t?.campaign==='core'&&t.chapter==='arkham')return window.SceneDecision?.show({chapter:'arkham',title:'选择本章开场',message:'按真实战役日志选一条开场；共同段随后继续。',buttons:[{label:'丽塔找到了其他人（开场1）',select:()=>launch('web:scenario:arkham:step:intro_1:text')},{label:'原宅邸一行（开场2）',select:()=>launch('web:scenario:arkham:step:intro_2:text')}]});notify('当前章节没有已核对的开场源，请先从现有章节列表选择。')}
+
+ function selectedStartTarget(explicit){
+  if(explicit){const source=explicit.openingId?scene(explicit.openingId):null;if(source&&(source.campaign!==explicit.campaign||source.chapter!==explicit.chapter))return null;return source||explicit.campaign==='core'&&explicit.chapter==='arkham'?{...explicit}:null;}
+  const campaign=S.campaign,chosen=selected(),chosenInCampaign=chosen?.campaign===campaign;
+  let chapter=S.chapter&&S.chapter!=='all'?S.chapter:chosenInCampaign?chosen.chapter:state.waiting&&state.target?.campaign===campaign?state.target.chapter:null;
+  if(!chapter)chapter=allScenes().find(s=>s.campaign===campaign&&s.kind==='story')?.chapter;
+  if(!chapter)return null;const opening=openingFor(chapter,campaign);
+  return opening?{campaign,chapter,openingId:opening.id}:campaign==='core'&&chapter==='arkham'?{campaign,chapter,openingId:null}:null;
+ }
+ function sameTarget(a,b){return !!a&&!!b&&a.campaign===b.campaign&&a.chapter===b.chapter&&a.openingId===b.openingId;}
+ function syncWaitingSelection(){if(!state.waiting||S.live||['playing','paused'].includes(S.voice)||directorDebug.state.ids.length)return;const target=selectedStartTarget();if(!sameTarget(target,state.target)){serial++;state={waiting:true,target,starting:false};save();paintTitleState();}}
+ document.addEventListener('change',event=>{if(['campaign','chapter'].includes(event.target?.id))syncWaitingSelection();});
+ async function packageAllowed(campaign){if(window.AHLocalPacks){await window.AHLocalPacks.refresh();if(window.AHLocalPacks.get(campaign)?.installed!==true){window.AHLocalPacks.guide?.(campaign);return false;}}else if(window.AHPacks&&window.AHPacks.canPlay(campaign)!==true)return false;return true;}
+
+ async function launch(id){
+  if(!state.waiting||state.starting)return {status:'not-waiting'};
+  if(S.live||['playing','paused'].includes(S.voice)||directorDebug.state.ids.length)return {status:'active-session'};
+  const target=scene(id),selection=selectedStartTarget();
+  if(!target||!selection||target.campaign!==selection.campaign||target.chapter!==selection.chapter||selection.openingId&&selection.openingId!==id){notify('所选章节已改变，请保留待开始状态并重新选择。');return {status:'selected-opening-mismatch'};}
+  const own=++serial;state.starting=true;paintTitleState();
+  try{
+   if(!await packageAllowed(target.campaign)){if(own===serial){state.starting=false;paintTitleState();notify('请先完整安装当前战役与共用资源包。');}return {status:'package-not-installed'};}
+   if(own!==serial||!sameTarget(selection,selectedStartTarget())||S.live||['playing','paused'].includes(S.voice)||directorDebug.state.ids.length){if(own===serial){state.starting=false;syncWaitingSelection();paintTitleState();}return {status:'stale-selected-opening'};}
+   state.waiting=false;save();paintTitleState();S.campaign=target.campaign;S.chapter=target.chapter;S.selected=id;$('campaign').value=S.campaign;chapters();$('chapter').value=S.chapter;inspector();list();
+   const result=await directorDebug.playBranch(id,{intent:'chapterStart'});if(own===serial)state.starting=false;return result;
+  }catch(error){if(own===serial){state.waiting=true;state.starting=false;save();clearDisplay();paintTitleState();notify('本章开场暂未能开始，可稍后重试：'+error.message);}return {status:'start-failed'};}
+ }
+
+ function start(){if(!state.waiting||state.starting)return;if(window.SceneDecision?.open)return;syncWaitingSelection();const t=state.target;if(t?.openingId)return launch(t.openingId);if(t?.campaign==='core'&&t.chapter==='arkham')return window.SceneDecision?.show({chapter:'arkham',title:'选择本章开场',message:'按真实战役日志选一条开场；共同段随后继续。',buttons:[{label:'丽塔找到了其他人（开场1）',select:()=>launch('web:scenario:arkham:step:intro_1:text')},{label:'原宅邸一行（开场2）',select:()=>launch('web:scenario:arkham:step:intro_2:text')}]});notify('当前章节没有已核对的开场源，请先从现有章节列表选择。')}
  async function restart(){if(restarting||state.waiting)return {status:'already-at-title'};restarting=true;b.disabled=true;b.setAttribute('aria-busy','true');try{const current=live()||selected(),campaign=current?.campaign&&current.campaign!=='*'?current.campaign:S.campaign;let chapter=current?.campaign&&current.campaign!=='*'?current.chapter:S.chapter;if(campaign==='core'&&!['core_prologue','torch','arkham','tentacles'].includes(chapter))chapter='core_prologue';const opening=openingFor(chapter,campaign);const target={campaign,chapter,openingId:opening?.id||null};try{sessionStorage.setItem('arkham-before-restart',JSON.stringify({at:Date.now(),campaign,chapter,heard:[...directorDebug.heard],cast:window.sessionCastDebug?.state,map:window.sceneMapDebug?.state}))}catch{}
   serial++;stopAll();window.SceneDecision?.close('newgame');state={waiting:true,target,starting:false};clearDisplay();document.dispatchEvent(new CustomEvent('companion:newgame',{detail:{keepTeam:true,campaign,chapter}}));S.campaign=campaign;$('campaign').value=campaign;S.chapter=chapter;chapters();inspector();list();save();paintTitleState();notify('本局记录已重置。点击“开始”进入本章开场。');return {status:'title-ready',target}
  }finally{restarting=false;b.disabled=false;b.removeAttribute('aria-busy')}}
  b.title='清空本局记录并回标题，保留队伍和偏好；点击开始后才进入本章开场';b.onclick=restart;startButton.onclick=start;
  if(state.waiting){clearDisplay();paintTitleState();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{if(state.waiting){clearDisplay();paintTitleState()}},{once:true})}
  function prepareStart(target){
-  if(state.waiting){paintTitleState();return {status:'title-ready',target:state.target}}
   if(state.starting||S.live||['playing','paused'].includes(S.voice)||directorDebug.state.ids.length)return {status:'active-session'};
-  const chosen=target||{campaign:'core',chapter:'core_prologue',openingId:'web:scenario:core_prologue:step:prologue:text'};
-  if(!scene(chosen.openingId))return {status:'missing-opening'};
-  serial++;state={waiting:true,target:{...chosen},starting:false};clearDisplay();save();paintTitleState();return {status:'title-ready',target:state.target};
+  const chosen=selectedStartTarget(target);if(!chosen)return {status:'missing-opening'};
+  const wasWaiting=state.waiting;serial++;state={waiting:true,target:{...chosen},starting:false};if(!wasWaiting)clearDisplay();else if(S.live==null){S.subtitle='';S.fx=null;}save();paintTitleState();return {status:'title-ready',target:state.target};
  }
+
  function leaveStandbyForCampaign(campaign){if(!state.waiting||state.target?.campaign===campaign)return true;if(state.starting||S.live||['playing','paused'].includes(S.voice)||directorDebug.state.ids.length)return false;serial++;state={waiting:false,target:null,starting:false};save();paintTitleState();return true}
- window.restartGameDebug={restart,openingFor,start,prepareStart,leaveStandbyForCampaign,get standby(){return state.waiting},get starting(){return state.starting},get target(){return state.target?{...state.target}:null}};
+ window.restartGameDebug={restart,openingFor,selectedStartTarget,syncWaitingSelection,start,prepareStart,leaveStandbyForCampaign,get standby(){return state.waiting},get starting(){return state.starting},get target(){return state.target?{...state.target}:null}};
 })();

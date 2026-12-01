@@ -6,7 +6,7 @@
  button.textContent='跳过剧情';button.title='停止本次剧情朗读，保留画面与背景；不代选分支或执行桌游效果';host.append(button);screen.append(host);
  let skipping=false;
  function insertionTarget(){const current=live()?.id;if(current)return current;const ending=window.CoreNextChapter?.visible&&window.CoreNextChapter.element?.dataset.sourceScene;return ending||selected()?.id||null}
- function hasOwnNarration(id){const s=id&&scene(id);return !!s&&s.audioComplete===true&&(s.units||[]).length>0&&s.units.every(u=>/^(?:owned|role):/.test(u.audioPath||'')&&!!D.voices[u.audioPath])}
+ function hasOwnNarration(id){const s=id&&scene(id),opening=window.SourceOpeningCursor?.forScene(id);if(opening&&s?.audioComplete===true&&opening.match(s,voiceTracks(s))&&s.units.every(u=>!!D.voices[u.audioPath]))return true;return !!s&&s.audioComplete===true&&(s.units||[]).length>0&&s.units.every(u=>/^(?:owned|role):/.test(u.audioPath||'')&&!!D.voices[u.audioPath])}
  function insertionBlocked(){return !!(window.coreProgression?.busy||window.CoreNextChapter?.busy||window.SceneDecision?.open)}
  function active(){return !!(window.directorDebug?.state.ids.length||S.voice==='playing'||S.voice==='paused'||window.arrivalLineDebug?.current)}
  function refresh(){
