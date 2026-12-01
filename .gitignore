@@ -118,3 +118,14 @@
 !/开发工作区/Museum角色固定参考执行-v1/角色声线库-v3/
 /开发工作区/Museum角色固定参考执行-v1/角色声线库-v3/*
 !/开发工作区/Museum角色固定参考执行-v1/角色声线库-v3/可渲染角色声线库.json
+
+# Canonical cover credit and standalone sound implementation; media/catalogues stay local.
+!/开发工作区/title-credit.js
+!/开发工作区/title-credit.css
+!/开发工作区/博物馆声景接入-v1/
+/开发工作区/博物馆声景接入-v1/*
+!/开发工作区/博物馆声景接入-v1/*.js
+!/开发工作区/博物馆声景接入-v1/*.cjs
+!/开发工作区/博物馆声景接入-v1/*.py
+!/开发工作区/博物馆声景接入-v1/*.css
+!/开发工作区/博物馆声景接入-v1/*.html

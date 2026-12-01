@@ -6,4 +6,4 @@
 @media(max-height:450px){.ah-title>.ah-title-credit{bottom:calc(7px + env(safe-area-inset-bottom,0px));gap:0}.ah-title-credit .ah-credit-name{font-size:20px}.ah-title-credit .ah-credit-version{font-size:10px}}
 
 @font-face{font-family:"AH Dancing Script";src:url("title-assets/fonts/DancingScript.ttf") format("truetype");font-weight:400 700;font-style:normal;font-display:swap}
-.ah-title-credit .ah-credit-name .ah-credit-initials{font-family:"AH Dancing Script",cursive;font-weight:600;letter-spacing:.025em;font-size:1em}
+.ah-title-credit .ah-credit-name .ah-credit-creator{font-family:"KaiTi","STKaiti","Kaiti SC","Songti SC","Noto Serif SC","Microsoft YaHei",serif;font-weight:600;letter-spacing:.045em;font-size:.9em;white-space:nowrap}
