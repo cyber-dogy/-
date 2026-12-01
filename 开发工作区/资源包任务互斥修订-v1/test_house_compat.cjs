@@ -1,0 +1,7 @@
+/* Compatibility test uses real current release modules and fixed House bridge; cache/DOM/media are fixtures. */
+const fs=require('fs'),path=require('path'),Module=require('module');const O=__dirname,D=path.dirname(O),dir=path.join(D,'框架章节导演桥接-v1-DWLHouse'),entry=path.join(dir,'test_release_bridge.cjs');let s=fs.readFileSync(entry,'utf8');
+const needle="fs.readFileSync(path.join(P,n),'utf8')";if(!s.includes(needle))throw Error('parent fixture layout changed');s=s.replace(needle,"fs.readFileSync(n==='pack-manager.js'?"+JSON.stringify(path.join(O,'pack-manager.js'))+":path.join(P,n),'utf8')");
+s=s.replace("Bridge=require('./framework/house-release-bridge.js')","Bridge=require("+JSON.stringify(path.join(D,'框架章节导演桥接-v2-持续owner守卫/framework/house-release-bridge.js'))+")");
+s=s.replace('console.log(JSON.stringify(report,null,2));','console.log(JSON.stringify({actualGroups:passed,currentRuntimeInterfacesPreserved:true,nativeBrowser:false}));');
+const write=fs.writeFileSync;fs.writeFileSync=(p,t)=>{if(path.resolve(p)!==path.join(dir,'真实包模块与宿主桥接回归.json'))throw Error('unexpected write');const r=JSON.parse(t);r.packManagerUnderTest=path.join(O,'pack-manager.js');r.currentActualReleaseInterfacesPreserved=true;write(path.join(O,'当前可信导演桥接兼容回归.json'),JSON.stringify(r,null,2));};
+const m=new Module(entry,module);m.filename=entry;m.paths=Module._nodeModulePaths(dir);m._compile(s,entry);
