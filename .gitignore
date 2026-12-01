@@ -175,3 +175,16 @@
 !/开发工作区/全库覆盖数字对账/audit_counts.py
 !/开发工作区/全库覆盖数字对账/update_current_candidates.py
 !/开发工作区/全库覆盖数字对账/approve_epilogue_translation.py
+
+# Same-canvas hold implementation and regression code; local media/report payloads stay excluded.
+!/开发工作区/PTC同画布地点停留-v1/
+/开发工作区/PTC同画布地点停留-v1/*
+!/开发工作区/PTC同画布地点停留-v1/*.py
+!/开发工作区/PTC同画布地点停留-v1/*.js
+!/开发工作区/PTC同画布地点停留-v1/*.cjs
+!/开发工作区/PTC同画布地点停留-v2-迟到帧回退/
+/开发工作区/PTC同画布地点停留-v2-迟到帧回退/*
+!/开发工作区/PTC同画布地点停留-v2-迟到帧回退/*.py
+!/开发工作区/PTC同画布地点停留-v2-迟到帧回退/*.js
+!/开发工作区/PTC同画布地点停留-v2-迟到帧回退/*.cjs
+!/开发工作区/全库覆盖数字对账/approve_ptc_nfc_text.py
