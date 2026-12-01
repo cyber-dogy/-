@@ -38,7 +38,6 @@
   const active=!!voiceAudio&&(S.voice==='playing'||S.voice==='paused');if(active)T.manual=null;
   const opening=window.SourceOpeningCursor?.forScene(s.id),head=active&&opening?opening.resolve({scene:s,tracks:voiceTracks(s),roleUnitIndex:S.voiceIndex,audio:voiceAudio}):null;
   window.DWLPrologueOpening?.publishCurrentFrame?.();
-  if(head&&head.status!=='bound'){window.sourceOpeningRenderStatus=head;return T.visual?{b,visual:T.visual,duration:0}:null;}
   window.sourceOpeningRenderStatus=head;
   const index=head?.sourceUnitIndex??(active?sourceIndex():(T.manual?.unitIndex??T.unitIndex)),beat=b.beats.find(x=>x.unitIndex===index)||b.beats[0];
   const tracks=voiceTracks(s),track=active?tracks[S.voiceIndex]:null;
@@ -51,11 +50,18 @@
   const timelineDuration=roleClip?related.reduce((sum,item)=>sum+clipDuration(item),0):duration;
   const prefix=roleClip?related.filter(item=>item.trackIndex<S.voiceIndex).reduce((sum,item)=>sum+clipDuration(item),0):0;
   const offset=active?(head?voiceAudio.currentTime:prefix+voiceAudio.currentTime):0;
-  const atFor=item=>{if(head)return opening.boundary(S.voiceIndex,item.charStart);if(item.timeSecondsOverride!=null&&related.some(part=>part.audioPath===item.timeAudioKey))return item.timeSecondsOverride;if(!roleClip)return getOffset(item,beat,timelineDuration);let char=item.charStart;
+  const legacyOffset=active?prefix+voiceAudio.currentTime:0,legacyFoley=opening?.contract?.legacyFoleyTimingPolicy==='preserve-existing-role-unit-clock';
+  const legacyAtFor=item=>{if(item.timeSecondsOverride!=null&&related.some(part=>part.audioPath===item.timeAudioKey))return item.timeSecondsOverride;if(!roleClip)return getOffset(item,beat,timelineDuration);let char=item.charStart;
    if(char==null&&item.anchorText)char=beat.text.indexOf(item.anchorText);
    if(char==null||char<0)return getOffset(item,beat,timelineDuration);let elapsed=0;
    for(const part of related){const length=clipDuration(part);if(char<=part.sourceCharEnd)return elapsed+Math.max(0,Math.min(1,(char-part.sourceCharStart)/Math.max(1,part.sourceCharEnd-part.sourceCharStart)))*length;elapsed+=length}return elapsed;
   };
+  const atFor=item=>head?opening.boundary(S.voiceIndex,item.charStart):legacyAtFor(item);
+  if(head&&head.status!=='bound'){
+   // Unknown words hold the picture, while an explicit visual-only contract preserves its existing sound owner/clock.
+   if(head.status==='unknown'&&legacyFoley)window.SceneFoley?.update(s,{sceneKey,index,offset:legacyOffset,atFor:legacyAtFor,active});
+   return T.visual?{b,visual:T.visual,duration:0}:null;
+  }
   const shots=beat.shotCues?.length?beat.shotCues:[beat];let shotIndex=active?0:(T.manual?.shotIndex??T.shotIndex);
   if(active)for(let i=0;i<shots.length;i++)if(head?head.sourceCharUTF16>=shots[i].charStart:offset>=atFor(shots[i]))shotIndex=i;
   const shot=shots[shotIndex]||shots[0],key=sceneKey+'|'+index+'|'+shotIndex;
@@ -70,12 +76,12 @@
    imageFor(T.visual.backgroundAssetId);for(const id of T.visual.cast)imageFor(id);
   }
   if(head){const lo=Math.max(shot.charStart??head.clipStart,head.clipStart),hi=Math.min(shot.charEnd??head.clipEnd,head.clipEnd);T.visual.subtitleText=beat.text.slice(lo,hi);}
-  if(active){T.cameraTime=Math.max(0,offset-(atFor(shot)??offset));if(S.voice==='playing'&&T.autoFx&&!opening){
-   for(const cue of beat.effectCues||[]){const kind=cue.type==='telephone_ring'?'phone':cue.type;if((!RECORDED_EFFECTS[kind]&&!window.SCENE_FX_LIBRARY?.[kind])||window.SceneFoley?.suppressed(s,index,kind))continue;const at=atFor(cue),cueKey=sceneKey+'|'+index+'|'+at+'|'+kind;
-    if(at!=null&&offset>=at&&!T.fired.has(cueKey)){T.fired.add(cueKey);if(offset-at<1)effect(kind,{level:cue.level??1})}
+  if(active){T.cameraTime=Math.max(0,offset-(atFor(shot)??offset));if(S.voice==='playing'&&T.autoFx&&(!opening||legacyFoley)){
+   for(const cue of beat.effectCues||[]){const kind=cue.type==='telephone_ring'?'phone':cue.type;if((!RECORDED_EFFECTS[kind]&&!window.SCENE_FX_LIBRARY?.[kind])||window.SceneFoley?.suppressed(s,index,kind))continue;const at=legacyFoley?legacyAtFor(cue):atFor(cue),foleyOffset=legacyFoley?legacyOffset:offset,cueKey=sceneKey+'|'+index+'|'+at+'|'+kind;
+    if(at!=null&&foleyOffset>=at&&!T.fired.has(cueKey)){T.fired.add(cueKey);if(foleyOffset-at<1)effect(kind,{level:cue.level??1})}
    }
   }}else if(S.voice!=='paused'&&!window.voiceTimingDebug?.gap)T.cameraTime=(performance.now()-T.changedAt)/1000;
-  if(!opening)window.SceneFoley?.update(s,{sceneKey,index,offset,atFor,active});
+  if(!opening||legacyFoley)window.SceneFoley?.update(s,{sceneKey,index,offset:legacyFoley?legacyOffset:offset,atFor:legacyFoley?legacyAtFor:atFor,active});
   if(s.kind==='room'||s.playMode==='arrival'){const tick=performance.now();if(S.voice!=='paused')T.roomTime+=(tick-T.roomTick)/1000;T.roomTick=tick;T.cameraTime=T.roomTime}
   if(S.voice!=='paused')for(const cue of T.pendingFx){if(cue.epoch!==effectEpoch||T.fired.has(cue.key))continue;if(performance.now()>=cue.at){T.fired.add(cue.key);if(T.autoFx)effect(cue.type)}}
   T.pendingFx=T.pendingFx.filter(c=>c.epoch===effectEpoch&&!T.fired.has(c.key));

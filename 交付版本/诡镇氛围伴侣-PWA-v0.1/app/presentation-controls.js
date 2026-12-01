@@ -26,7 +26,7 @@
  }
  button.onclick=async()=>{
   if(skipping)return;
-  if(!active()){if(insertionBlocked()){notify('当前结算或场景切换正在启动，请稍后插播。');return}const id=insertionTarget();if(!id||!hasOwnNarration(id)){notify('本节自制配音尚未齐备，暂不能插播；不会使用原录音或系统朗读。');return}skipping=true;refresh();try{const pending=window.directorDebug?.playSequence([id],{intent:'narration-insert',forceNarration:true});Promise.resolve(pending).catch(error=>notify('本节插播未能开始，可稍后重试：'+error.message))}finally{skipping=false;refresh()}return}
+  if(!active()){if(insertionBlocked()){notify('当前结算或场景切换正在启动，请稍后插播。');return}const id=insertionTarget();if(!id||!hasOwnNarration(id)){notify('本节自制配音尚未齐备，暂不能插播；不会使用原录音或系统朗读。');return}skipping=true;refresh();try{let replayId=id;const prepare=window.ChapterPreparationDrawer?.prepareExplicitReplay;if(typeof prepare!=='function'){notify('本节配置应用入口尚未就绪，请保留当前画面稍后重试。');return;}let prepared;try{prepared=prepare({sceneId:id,intent:'narration-insert'});}catch(error){notify('本节配置暂未能校验，请核对本幕布置后重试：'+error.message);return;}if(prepared&&typeof prepared.then==='function'){notify('本节配置入口尚未完成同步校验，当前片段保留。');return;}if(!prepared||!['ready','none'].includes(prepared.status)){notify(prepared?.message||'待用配置需要重新核对；当前片段保留。');return;}replayId=prepared.replaySceneId||id;const oldSource=scene(id),newSource=scene(replayId);if(!newSource||newSource.campaign!==oldSource.campaign||newSource.chapter!==oldSource.chapter){notify('配置对应片段与当前章节不一致，请重新选择实际地点。');return;}if(!hasOwnNarration(replayId)){notify('配置已保存；对应卡面的自制配音尚未齐备，请从地图选择已备妥的片段。');return;}const pending=window.directorDebug?.playSequence([replayId],{intent:'narration-insert',forceNarration:true});Promise.resolve(pending).catch(error=>notify('本节插播未能开始，可稍后重试：'+error.message))}finally{skipping=false;refresh()}return}
   skipping=true;
   try{
    const current=live()?.id||null,ids=[...(window.directorDebug?.state.ids||[])],presentationPlan=window.directorDebug?.state.presentationPlan?structuredClone(window.directorDebug.state.presentationPlan):null;
@@ -36,7 +36,7 @@
    await window.storyboardDebug?.holdLastFrame(current);
    refreshAudio();const initialSkip=await window.coreProgression?.skipInitialPresentation(presentationPlan,{sceneId:current,queue:ids});window.immersiveDebug?.refreshDock(live());
    document.dispatchEvent(new CustomEvent('companion:presentation-skipped',{detail:{sceneId:current,queue:ids,scope:'presentation-only',gameEffectsApplied:false}}));
-   notify(initialSkip?.continuingInitialAction?'开场已跳过，继续行动「被困于此」。':initialSkip?.handled?'已停留本节末镜，继续进入书房；线下效果仍由你确认。':'已停留本节末镜；后续合法衔接与线下结算选项保留。');
+   notify(initialSkip?.continuingInitialAction?'开场已跳过，继续行动「被困于此」。':initialSkip?.handled?'已停留本节末镜；线下效果仍由你确认。':'已停留本节末镜；后续合法衔接与线下结算选项保留。');
   }finally{skipping=false;refresh()}
  };
  document.addEventListener('companion:sequence-settled',refresh);

@@ -10,7 +10,7 @@
  screen.classList.add('core-navigation-active');let navigating=false;
  function getFooterActions(s){
   const ch=s.chapter==='core_prologue'?'torch':s.chapter;if(!P.config[ch])return P.getFooterActions(s.chapter);
-  const c=P.getChapter(ch),actions=s.chapter==='core_prologue'&&!c.initialized?[]:P.getFooterActions(ch);
+  const c=P.getChapter(ch),actions=s.chapter==='core_prologue'?[]:P.getFooterActions(ch);
   // Initial storytelling offers only its real start/resume/entry; axes stay independent but hidden.
   const waitingForInitialCards=!c.initialized||!!c.initialReadPending?.length;
   const waitingForStudy=P.hasPendingInitialStudy(ch);
@@ -26,7 +26,7 @@
   return null;
  }
  async function go(id){if(!id||navigating)return;if(id===STUDY&&!initialStudyNavigationReady()){if(canEnterLocation(STUDY,{silent:false}))notify('请先完成正式开场与起始卡演出，或使用“跳过剧情”完成本章演绎初始化。');return {status:'study-navigation-unavailable'}}navigating=true;try{
-  window.directorDebug.cancelQueue('presentation-navigation');cueRequest++;voiceStop();
+  // The trusted lexical gate holds the original voice/queue until preparation commits.
   if(id===OPENING&&!P.getChapter('torch').initialized)await P.startChapter('torch',OPENING);
   else await window.directorDebug.playBranch(id,{intent:'presentation-navigation',forceNarration:true});
  }finally{navigating=false;refresh()}}
@@ -63,6 +63,7 @@
  };if($('enter'))$('enter').onclick=()=>enter();
  function prepareMechanicalAction(action,chapter){
   if(action.disabled||P.busy)return false;
+  if(action.kind==='start'&&window.directorDebug.hasPreEntryGate?.('core-chapter-preparation'))return true;
   if(S.voice==='playing'||S.voice==='paused'||window.directorDebug.state.ids.length){
    window.directorDebug.cancelQueue('explicit-progression-input');cueRequest++;voiceStop();effectEpoch++;window.stopPhoneEffect?.();for(const n of effectNodes){try{n.stop()}catch{}}effectNodes=[];S.fx=null;
   }return true;

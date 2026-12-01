@@ -62,17 +62,18 @@
     '01152':['diamond',['leaf','triangle','tee']],'01153':['chalice',['leaf','crescent','triangle']],
     '01154':['slash',['leaf','tee','crescent']],'01155':['crescent',['leaf','slash','chalice']]
   };
-  const freshLayout=()=>({downtown:null,south:null,forest:[null,null,null,null],houseInPlay:null,ritualInPlay:false});
-  const ui={expanded:true,face:'back_flavor',forcedFace:null,request:0,ruleMode:'hints',ruleStates:{},ruleTokens:new Set(),layout:freshLayout(),displayedSides:{},host:null,body:null,art:null,popup:null,context:null,signature:'',lastRoom:null,lastActivation:null,pending:false,timer:null,choice:null,destroyed:false};
+  const freshLayout=()=>({downtown:null,south:null,forest:[null,null,null,null],forestRevealed:[false,false,false,false],houseInPlay:null,ritualInPlay:false});
+  const ui={expanded:true,face:'back_flavor',forcedFace:null,request:0,ruleMode:'hints',ruleStates:{},ruleTokens:new Set(),layout:freshLayout(),displayedSides:{},explicitFaces:{},host:null,body:null,art:null,popup:null,context:null,signature:'',lastRoom:null,lastActivation:null,pending:false,timer:null,choice:null,destroyed:false};
   const MAP_SESSION='arkham-scene-map-v2';
-  function saveMapSession(){try{sessionStorage.setItem(MAP_SESSION,JSON.stringify({version:2,layout:ui.layout,displayedSides:ui.displayedSides}))}catch{}}
-  function restoreMapSession(){try{const saved=JSON.parse(sessionStorage.getItem(MAP_SESSION)||'null');if(saved?.version!==2)return;ui.displayedSides=Object.fromEntries(Object.entries(saved.displayedSides||{}).filter(([id,side])=>/^\d+[ab]?$/.test(id)&&['flavor','back_flavor'].includes(side)));setLayout(saved.layout)}catch{}}
+  function saveMapSession(){try{sessionStorage.setItem(MAP_SESSION,JSON.stringify({version:2,layout:ui.layout,displayedSides:ui.displayedSides,explicitFaces:ui.explicitFaces}))}catch{}}
+  function restoreMapSession(){try{const saved=JSON.parse(sessionStorage.getItem(MAP_SESSION)||'null');if(saved?.version!==2)return;ui.displayedSides=Object.fromEntries(Object.entries(saved.displayedSides||{}).filter(([id,side])=>/^\d+[ab]?$/.test(id)&&['flavor','back_flavor'].includes(side)));ui.explicitFaces=Object.fromEntries(Object.entries(saved.explicitFaces||{}).filter(([id,row])=>/^\d+[ab]?$/.test(id)&&row&&typeof row.runId==='string'&&typeof row.chapterRunId==='string'&&typeof row.chapter==='string'&&typeof row.revealed==='boolean'));setLayout(saved.layout)}catch{}}
   function hydrateRuleMap(preserveDisplayedSides=true){
     const snapshot=window.coreLinkage?.getSnapshot?.();if(!snapshot?.locationStates||!Object.keys(snapshot.locationStates).length)return;
     const savedSides={...ui.displayedSides};applyCardState(snapshot.locationStates,{token:'hydrate:'+snapshot.version,mode:'verified-auto'});
     if(preserveDisplayedSides)ui.displayedSides={...ui.displayedSides,...savedSides};saveMapSession();
   }
-  function syncRuleMode(event){const mode=event?.detail?.mode||window.coreLinkage?.mode||'hints';if(['off','hints','verified-auto'].includes(mode))ui.ruleMode=mode;if(ui.ruleMode==='verified-auto')hydrateRuleMap(event?.type!=='companion:table-facts-updated');refresh(true);}
+  function hasConfirmedTableProjection(){const c=context(),P=window.coreProgression,r=P?.getCurrentConfigurationReceipt?.(c.chapter)||P?.getPreparationReceipt?.(c.chapter),board=window.coreLinkage?.getSnapshot?.();return c.campaign==='core'&&!!r&&r.runId===P.getState().runId&&r.chapterRunId===P.getChapter(c.chapter).chapterRunId&&board?.registration?.chapter===c.chapter;}
+  function syncRuleMode(event){const mode=event?.detail?.mode||window.coreLinkage?.mode||'hints';if(['off','hints','verified-auto'].includes(mode))ui.ruleMode=hasConfirmedTableProjection()?'verified-auto':mode;if(ui.ruleMode==='verified-auto')hydrateRuleMap(event?.type!=='companion:table-facts-updated');refresh(true);}
   const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
   function appState(){try{return typeof S!=='undefined'?S:window.companionDebug?.state||{};}catch{return window.companionDebug?.state||{};}}
   function scenes(){try{return typeof allScenes==='function'?allScenes():window.COMPANION_DATA?.scenes||[];}catch{return window.COMPANION_DATA?.scenes||[];}}
@@ -86,7 +87,7 @@
     const chapter=actual?.chapter||(s.chapter&&s.chapter!=='all'?s.chapter:current?.chapter||selected?.chapter||'');
     return {campaign,chapter,currentId:s.live||s.selected||'',selectedId:s.selected||'',voice:s.voice||'idle',current};
   }
-  function targetId(cardId){const sourceRevealed=ui.ruleMode==='verified-auto'&&ui.ruleStates[cardId]?.revealed===true;const sourceFace=ui.context.campaign==='core'?window.CoreParlorRevealPolicy?.face(cardId):null;const side=sourceFace||(sourceRevealed?'flavor':ui.forcedFace||ui.displayedSides[cardId]||'back_flavor');return 'room:'+ui.context.campaign+':'+cardId+':'+side;}
+  function targetId(cardId){if(hasConfirmedTableProjection()){const actual=getLocationState(cardId);if(typeof actual?.revealed==='boolean')return 'room:'+context().campaign+':'+cardId+':'+(actual.revealed?'flavor':'back_flavor')}const sourceRevealed=ui.ruleMode==='verified-auto'&&ui.ruleStates[cardId]?.revealed===true;const sourceFace=ui.context.campaign==='core'?window.CoreParlorRevealPolicy?.face(cardId):null;const side=sourceFace||(sourceRevealed?'flavor':ui.forcedFace||ui.displayedSides[cardId]||'back_flavor');return 'room:'+ui.context.campaign+':'+cardId+':'+side;}
   function available(id){return !!sceneById(id);}
   function isCurrent(cardId){const s=appState();return [s.live,s.selected].some(id=>roomParts(id)?.[2]===cardId);}
   function setMessage(text){const e=ui.host?.querySelector('.scene-map-message');if(e)e.textContent=text;}
@@ -153,17 +154,22 @@
       for(const [i,h]of [...g.querySelectorAll('.scene-map-direction-head')].entries()){const q=c.hs[i],angle=Math.atan2(q.dy,q.dx),cx=q.tip.x-4*q.dx,cy=q.tip.y-4*q.dy;h.setAttribute('transform',`translate(${cx*unit} ${cy*unit}) rotate(${angle*180/Math.PI}) scale(${unit})`);Object.assign(h.dataset,{angle:angle*180/Math.PI,endpointGap:rectDist(q.tip,byKey.get(q.key)),straight:true});}
     }
   }
-  function getLocationState(id){const provider=(window.sceneMapProviders||[]).find(p=>p.ownsCard?.(id));if(provider)return provider.getLocationState?.(id);const rules=ui.ruleMode==='verified-auto'?ui.ruleStates[id]||{}:{};const result={...rules};if(ui.displayedSides[id]&&rules.revealed!==true)result.revealed=ui.displayedSides[id]==='flavor';return window.CoreParlorRevealPolicy?.controls(id)?CoreParlorRevealPolicy.getLocationState(id,result):Object.keys(result).length?result:undefined;}
-  function applyCardState(states,options={}){if(options.mode!=='verified-auto'||!options.token||ui.ruleTokens.has(options.token))return false;ui.ruleTokens.add(options.token);ui.ruleMode=options.mode;for(const[id,value]of Object.entries(states||{})){ui.ruleStates[id]={...ui.ruleStates[id],...value};if(typeof value.revealed==='boolean'){ui.displayedSides[id]=value.revealed?'flavor':'back_flavor';if(value.revealed===true)ui.forcedFace=null;}if(id==='01156'&&typeof value.inPlay==='boolean')ui.layout.ritualInPlay=value.inPlay;if(id==='01124'&&typeof value.inPlay==='boolean')ui.layout.houseInPlay=value.inPlay;}saveMapSession();refresh(true);return true;}
+  function faceScope(id){const s=sceneById('room:core:'+id+':flavor')||sceneById('room:core:'+id+':back_flavor'),P=window.coreProgression;if(!s||s.campaign!=='core'||!s.chapter||!P)return null;const runId=P.getState().runId,chapterRunId=P.getChapter(s.chapter)?.chapterRunId;return typeof runId==='string'&&typeof chapterRunId==='string'?{runId,chapterRunId,chapter:s.chapter}:null;}
+  function explicitFace(id){const row=ui.explicitFaces[id],scope=faceScope(id);return row&&scope&&row.runId===scope.runId&&row.chapterRunId===scope.chapterRunId&&row.chapter===scope.chapter?row:null;}
+  function recordExplicitLocationFace(id,face){if(!['flavor','back_flavor'].includes(face))return{status:'blocked',reason:'invalid-face'};const c=context(),room=roomParts(c.currentId),scope=faceScope(id);if(c.campaign!=='core'||!room||room[1]!=='core'||room[2]!==id||!scope||scope.chapter!==c.chapter)return{status:'blocked',reason:'current-source-location-required'};if(window.CoreParlorRevealPolicy?.controls(id))return{status:'blocked',reason:'source-controlled-parlor',message:'客厅由屏障剧情揭示。'};const actual=getLocationState(id);if(actual?.removed===true||actual?.inPlay===false)return{status:'blocked',reason:'location-not-in-play',message:'此地点当前不在场。'};const revealed=face==='flavor';ui.explicitFaces[id]={...scope,revealed};ui.displayedSides[id]=face;ui.ruleStates[id]={...ui.ruleStates[id],revealed};ui.forcedFace=null;ui.face=face;saveMapSession();refresh(true);document.dispatchEvent(new CustomEvent('scene-map:explicit-location-face',{detail:{...scope,cardId:id,revealed,source:'explicit-user-control'}}));return{status:'recorded',...scope,cardId:id,revealed,gameEntitiesChanged:false};}
+  function getLocationState(id){const provider=(window.sceneMapProviders||[]).find(p=>p.ownsCard?.(id));if(provider)return provider.getLocationState?.(id);const manual=hasConfirmedTableProjection(),rules=manual?(ui.ruleStates[id]||window.coreLinkage.getSnapshot().locationStates[id]||{}):ui.ruleMode==='verified-auto'?ui.ruleStates[id]||{}:{};const result={...rules},remembered=explicitFace(id);if(remembered)result.revealed=remembered.revealed;if(!remembered&&!manual&&ui.displayedSides[id]&&rules.revealed!==true)result.revealed=ui.displayedSides[id]==='flavor';return window.CoreParlorRevealPolicy?.controls(id)?CoreParlorRevealPolicy.getLocationState(id,result):Object.keys(result).length?result:undefined;}
+  function applyCardState(states,options={}){if(options.mode!=='verified-auto'||!options.token||ui.ruleTokens.has(options.token))return false;ui.ruleTokens.add(options.token);ui.ruleMode=options.mode;for(const[id,value]of Object.entries(states||{})){const remembered=explicitFace(id),hydrating=String(options.token).startsWith('hydrate:');if(remembered&&!hydrating&&(value.removed===true||value.inPlay===false||typeof value.revealed==='boolean'&&value.revealed!==remembered.revealed))delete ui.explicitFaces[id];ui.ruleStates[id]={...ui.ruleStates[id],...value};if(typeof value.revealed==='boolean'){const face=hydrating&&remembered?remembered.revealed:value.revealed;ui.ruleStates[id].revealed=face;ui.displayedSides[id]=face?'flavor':'back_flavor';if(face===true)ui.forcedFace=null;}if(id==='01156'&&typeof value.inPlay==='boolean')ui.layout.ritualInPlay=value.inPlay;if(id==='01124'&&typeof value.inPlay==='boolean')ui.layout.houseInPlay=value.inPlay;}saveMapSession();refresh(true);return true;}
   function setLayout(value){
     const next=freshLayout(),used=new Set();
     if(['01130','01131'].includes(value?.downtown))next.downtown=value.downtown;
     if(['01126','01127'].includes(value?.south))next.south=value.south;
     for(let i=0;i<4;i++){const id=value?.forest?.[i];if(WOODS.includes(id)&&!used.has(id)){next.forest[i]=id;used.add(id);}}
+    for(let i=0;i<4;i++)next.forestRevealed[i]=value?.forestRevealed?.[i]===true;
     if(typeof value?.houseInPlay==='boolean')next.houseInPlay=value.houseInPlay;
     next.ritualInPlay=value?.ritualInPlay===true;ui.layout=next;saveMapSession();emitLayout();refresh(true);
   }
   function openSetup(){
+    if(window.CoreChapterPreparation?.gateInstalled)return window.CoreChapterPreparation.openCurrent(ui.context?.chapter||appState().chapter);
     closeChoice();const pop=make('div','scene-map-choice scene-map-setup');ui.popup=pop;pop.setAttribute('role','group');pop.setAttribute('aria-label','本局布置');pop.append(make('p','scene-map-choice-title','本局布置 · 不会自动播放'));
     const fields={};
     function selectField(key,label,options,value){const l=make('label','scene-map-setup-label',label),s=make('select','scene-map-setup-select');s.dataset.layoutKey=key;for(const [id,text]of options){const o=make('option','',text);o.value=id;s.append(o);}s.value=value||'';l.append(s);pop.append(l);fields[key]=s;}
@@ -189,7 +195,7 @@
   }
 
   async function playId(id){
-    if(!available(id))return false;
+    if(!available(id))return false;const room=roomParts(id);if(room&&room[1]==='core'&&hasConfirmedTableProjection()){const actual=getLocationState(room[2]);if(actual?.inPlay!==true||actual.removed===true||room[3]!==(actual.revealed===true?'flavor':'back_flavor')){setMessage('请先按当前实牌布置与卡面登记，再选播此地。');return false}}
     if(window.coreOpeningNavigation?.canEnterLocation(id,{intent:'map-entry'})===false){setMessage('行动1尚未推进：被困于书房，请先按条件推进行动。');return false;}
     const now=Date.now();
     if(ui.lastActivation?.id===id&&now-ui.lastActivation.at<800)return false;
@@ -209,7 +215,7 @@
     finally{if(serial===ui.request){ui.pending=false;refresh(true)}}
   }
   function chooseNode(node,anchor){
-    if(node.sceneId)return playId(node.sceneId);
+    if(node.sceneId)return playId(node.sceneId);if(window.CoreChapterPreparation?.gateInstalled&&(node.slot!==undefined||node.cards.length!==1))return window.CoreChapterPreparation.openCurrent(ui.context.chapter,{focusNode:node.key});
     if(node.pendingPlacement){openSetup();return;}
     if(node.cards.length===1)return playId(targetId(node.cards[0]));
     closeChoice();ui.choice={node,anchor};
@@ -262,7 +268,7 @@
     const sides=make('div','scene-map-faces');sides.setAttribute('role','group');sides.setAttribute('aria-label','地点卡面');
     for(const [face,label,title] of [['flavor','正','正面 · 已揭示'],['back_flavor','背','背面 · 未揭示']]){
       const b=make('button','scene-map-face',label);b.type='button';b.title=title;b.dataset.face=face;b.setAttribute('aria-label',title);b.setAttribute('aria-pressed',String(ui.face===face));
-      b.addEventListener('click',e=>{e.stopPropagation();setFace(face);});sides.append(b);
+      b.addEventListener('click',e=>{e.stopPropagation();setFace(face,{explicitUser:true});});sides.append(b);
     }toolbar.append(sides);ui.body.append(toolbar);
     if(map){
       const art=make('div','scene-map-art'),image=make('img','scene-map-paper');image.alt='';image.setAttribute('aria-hidden','true');image.draggable=false;image.src=map.image;
@@ -278,8 +284,9 @@
     }
     const message=make('p','scene-map-message','');message.setAttribute('role','status');message.setAttribute('aria-live','polite');ui.body.append(message);
   }
-  function setFace(face){
+  function setFace(face,options={}){
     if(!['flavor','back_flavor'].includes(face))return;
+    const room=roomParts(context().currentId);if(options.explicitUser&&room&&room[1]==='core'){const r=recordExplicitLocationFace(room[2],face);if(r.status!=='recorded'){setMessage(r.message||'请先进入当前地点再核对卡面。');return r;}return r;}
     ui.forcedFace=face;ui.face=face;renderBody();document.dispatchEvent(new CustomEvent('scene-map:facechange',{detail:{side:face}}));
   }
   function setExpanded(value){
@@ -341,11 +348,16 @@
     });
     document.addEventListener('pointerdown',outside);document.addEventListener('visibilitychange',visibility);
     document.addEventListener('companion:linkage-committed',e=>applyCardState(e.detail.locationStates,{token:e.detail.token,mode:e.detail.mode}));document.addEventListener('companion:linkage-modechange',syncRuleMode);document.addEventListener('companion:linkage-mode',syncRuleMode);document.addEventListener('companion:table-facts-updated',syncRuleMode);
-    document.addEventListener('companion:newgame',()=>{ui.displayedSides={};ui.lastRoom=null;ui.face='back_flavor';ui.forcedFace=null;ui.ruleStates={};ui.ruleTokens.clear();ui.layout=freshLayout();try{sessionStorage.removeItem(MAP_SESSION)}catch{}closeChoice();queueMicrotask(()=>refresh(true))});
+    document.addEventListener('companion:newgame',()=>{ui.displayedSides={};ui.explicitFaces={};ui.lastRoom=null;ui.face='back_flavor';ui.forcedFace=null;ui.ruleStates={};ui.ruleTokens.clear();ui.layout=freshLayout();try{sessionStorage.removeItem(MAP_SESSION)}catch{}closeChoice();queueMicrotask(()=>refresh(true))});
     restoreMapSession();syncRuleMode();
     measurePicture();new ResizeObserver(measurePicture).observe(screen);document.addEventListener('fullscreenchange',measurePicture);
     refresh(true);ui.timer=setInterval(()=>{if(!document.hidden)refresh();},350);
   }
-  window.sceneMapDebug={applyCardState,getLocationState,refresh:()=>refresh(true),setExpanded,setFace,setLayout,destroy,maps:CORE,icons:ICONS,referenceEdges,get state(){return {expanded:ui.expanded,face:ui.face,ruleMode:ui.ruleMode,ruleStates:JSON.parse(JSON.stringify(ui.ruleStates)),context:ui.context,pending:ui.pending,lastActivation:ui.lastActivation,layout:JSON.parse(JSON.stringify(ui.layout)),displayedSides:{...ui.displayedSides}};}};
+  // Temporary projection transaction inside this existing map owner. Never restores over a newer source/run.
+  function beginPreparationProjection(isCurrent){if(typeof isCurrent!=='function'||!isCurrent())throw Error('current-source-preparation-required');const before={layout:JSON.parse(JSON.stringify(ui.layout)),displayedSides:{...ui.displayedSides},explicitFaces:JSON.parse(JSON.stringify(ui.explicitFaces)),ruleStates:JSON.parse(JSON.stringify(ui.ruleStates)),ruleMode:ui.ruleMode,face:ui.face,forcedFace:ui.forcedFace,ruleTokens:new Set(ui.ruleTokens)};let after=null,applied=false;
+   const signature=()=>JSON.stringify({layout:ui.layout,displayedSides:ui.displayedSides,explicitFaces:ui.explicitFaces,ruleStates:ui.ruleStates,ruleMode:ui.ruleMode,face:ui.face,forcedFace:ui.forcedFace,tokens:[...ui.ruleTokens]});
+   function rollback(){if(!applied||!isCurrent()||signature()!==after)return false;ui.layout=before.layout;ui.displayedSides=before.displayedSides;ui.explicitFaces=before.explicitFaces;ui.ruleStates=before.ruleStates;ui.ruleMode=before.ruleMode;ui.face=before.face;ui.forcedFace=before.forcedFace;ui.ruleTokens=before.ruleTokens;applied=false;saveMapSession();refresh(true);return true}
+   return{apply(layout,states,token){if(applied||!isCurrent())throw Error('stale-map-preparation-transaction');try{setLayout(layout);if(!isCurrent())throw Error('source-changed-during-map-preparation');applyCardState(states,{mode:'verified-auto',token});applied=true;after=signature();if(!isCurrent())throw Error('source-changed-during-map-preparation');return true}catch(e){applied=true;after=signature();rollback();throw e}},rollback};}
+  window.sceneMapDebug={preparationPortVersion:'core-map-preparation-v1',beginPreparationProjection,applyCardState,getLocationState,recordExplicitLocationFace,explicitFogMemoryVersion:'core-explicit-fog-v1',refresh:()=>refresh(true),setExpanded,setFace,setLayout,destroy,maps:CORE,icons:ICONS,referenceEdges,get state(){return {expanded:ui.expanded,face:ui.face,ruleMode:ui.ruleMode,ruleStates:JSON.parse(JSON.stringify(ui.ruleStates)),context:ui.context,pending:ui.pending,lastActivation:ui.lastActivation,layout:JSON.parse(JSON.stringify(ui.layout)),displayedSides:{...ui.displayedSides},explicitFaces:JSON.parse(JSON.stringify(ui.explicitFaces))};}};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();

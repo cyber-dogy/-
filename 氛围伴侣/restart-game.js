@@ -19,7 +19,7 @@
  let restarting=false,serial=0,state={waiting:false,target:null,starting:false};
  try{const saved=JSON.parse(sessionStorage.getItem(KEY)||'null');if(saved?.version===1&&saved.waiting&&saved.target)state={waiting:true,target:saved.target,starting:false}}catch{}
  function save(){try{if(state.waiting)sessionStorage.setItem(KEY,JSON.stringify({version:1,waiting:true,target:state.target}));else sessionStorage.removeItem(KEY)}catch{}}
- function paintTitleState(){screen.classList.toggle('restart-title-standby',state.waiting);startButton.hidden=!state.waiting;startButton.disabled=state.starting;startButton.title=state.target?.openingId?'开始本章正式开场，不改变已选声音和联动偏好':'开始本章；未知开场路线由你按战役日志核对'}
+ function paintTitleState(){screen.classList.toggle('restart-title-standby',state.waiting);startButton.hidden=!state.waiting;startButton.disabled=state.starting;startButton.title=state.target?.librarySelection?'开始所选片段；本幕准备仍由原章节入口核验':state.target?.openingId?'开始本章正式开场，不改变已选声音和联动偏好':'开始本章；未知开场路线由你按战役日志核对'}
  function clearDisplay(){S.live=null;S.selected=null;S.subtitle='';S.fx=null;S.liveStart=performance.now();const T=window.storyboardDebug?.state;if(T){T.visual=null;T.previous=null;T.scenePrevious=null;T.sceneKey='';T.shotKey='';T.manual=null;T.presentationHold=null;T.pendingFx=[]}if($('liveName'))$('liveName').textContent='待开始';inspector();list()}
  function blockWaiting(){if(!state.waiting)return false;notify('本局已回到标题，点击画面中的“开始”进入剧情。');return true}
  const baseBranch=directorDebug.playBranch,baseSequence=directorDebug.playSequence,baseNarrate=narrate,baseEnter=enter;
@@ -28,11 +28,19 @@
  narrate=function(){if(blockWaiting())return Promise.resolve({status:'awaiting-title-start'});return baseNarrate()};$('narrate').onclick=()=>narrate();
  enter=async function(){if(blockWaiting())return false;return baseEnter()};if($('enter'))$('enter').onclick=()=>enter();
  // Native tree cues use a lexical director function; stop them before that call while waiting.
- document.addEventListener('click',event=>{if(!state.waiting||!event.target.closest('.library .cue-button'))return;event.preventDefault();event.stopImmediatePropagation();blockWaiting()},true);
+ function selectStandbyCue(id){
+  if(!state.waiting)return{status:'not-waiting'};if(S.live||['playing','paused'].includes(S.voice)||directorDebug.state.ids.length)return{status:'active-session'};
+  const cue=scene(id);if(!cue||!cue.campaign||cue.campaign==='*'){notify('此片段的章节源尚未就绪，请保留待开始状态。');return{status:'missing-source-cue'};}
+  S.campaign=cue.campaign;S.chapter=cue.chapter;S.selected=cue.id;$('campaign').value=S.campaign;chapters();$('chapter').value=S.chapter;
+  const target={campaign:cue.campaign,chapter:cue.chapter,openingId:cue.id,librarySelection:true};
+  serial++;state={waiting:true,target,starting:false};S.selected=cue.id;S.kind='all';inspector();list();if(typeof safeStorage==='function')safeStorage();save();paintTitleState();notify('已选择此片段。点击画面中的“开始”后才播放；不会自动登记纸面结果。');return{status:'selected-standby-cue',target:target?{...target}:null,mediaStarted:false,gameFactsChanged:false};
+ }
+ document.addEventListener('click',event=>{if(!state.waiting)return;const cue=event.target.closest('.library .cue-button');if(!cue)return;event.preventDefault();event.stopImmediatePropagation();const id=cue.dataset.sceneId;if(!id){notify('片段源标记尚未就绪，请刷新后再选择。');return;}selectStandbyCue(id);},true);
 
  function selectedStartTarget(explicit){
   if(explicit){const source=explicit.openingId?scene(explicit.openingId):null;if(source&&(source.campaign!==explicit.campaign||source.chapter!==explicit.chapter))return null;return source||explicit.campaign==='core'&&explicit.chapter==='arkham'?{...explicit}:null;}
   const campaign=S.campaign,chosen=selected(),chosenInCampaign=chosen?.campaign===campaign;
+  if(state.waiting&&state.target?.librarySelection&&chosenInCampaign&&chosen.id===state.target.openingId&&chosen.chapter===state.target.chapter)return{...state.target};
   let chapter=S.chapter&&S.chapter!=='all'?S.chapter:chosenInCampaign?chosen.chapter:state.waiting&&state.target?.campaign===campaign?state.target.chapter:null;
   if(!chapter)chapter=allScenes().find(s=>s.campaign===campaign&&s.kind==='story')?.chapter;
   if(!chapter)return null;const opening=openingFor(chapter,campaign);
@@ -53,7 +61,7 @@
    if(!await packageAllowed(target.campaign)){if(own===serial){state.starting=false;paintTitleState();notify('请先完整安装当前战役与共用资源包。');}return {status:'package-not-installed'};}
    if(own!==serial||!sameTarget(selection,selectedStartTarget())||S.live||['playing','paused'].includes(S.voice)||directorDebug.state.ids.length){if(own===serial){state.starting=false;syncWaitingSelection();paintTitleState();}return {status:'stale-selected-opening'};}
    state.waiting=false;save();paintTitleState();S.campaign=target.campaign;S.chapter=target.chapter;S.selected=id;$('campaign').value=S.campaign;chapters();$('chapter').value=S.chapter;inspector();list();
-   const result=await directorDebug.playBranch(id,{intent:'chapterStart'});if(own===serial)state.starting=false;return result;
+   const result=await directorDebug.playBranch(id,{intent:selection.librarySelection?'library-selection':'chapterStart'});if(own===serial)state.starting=false;return result;
   }catch(error){if(own===serial){state.waiting=true;state.starting=false;save();clearDisplay();paintTitleState();notify('本章开场暂未能开始，可稍后重试：'+error.message);}return {status:'start-failed'};}
  }
 
@@ -70,5 +78,5 @@
  }
 
  function leaveStandbyForCampaign(campaign){if(!state.waiting||state.target?.campaign===campaign)return true;if(state.starting||S.live||['playing','paused'].includes(S.voice)||directorDebug.state.ids.length)return false;serial++;state={waiting:false,target:null,starting:false};save();paintTitleState();return true}
- window.restartGameDebug={restart,openingFor,selectedStartTarget,syncWaitingSelection,start,prepareStart,leaveStandbyForCampaign,get standby(){return state.waiting},get starting(){return state.starting},get target(){return state.target?{...state.target}:null}};
+ window.restartGameDebug={restart,openingFor,selectStandbyCue,selectedStartTarget,syncWaitingSelection,start,prepareStart,leaveStandbyForCampaign,get standby(){return state.waiting},get starting(){return state.starting},get target(){return state.target?{...state.target}:null}};
 })();
