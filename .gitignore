@@ -226,3 +226,7 @@
 !/开发工作区/资源包任务互斥修订-v1/*.js
 !/开发工作区/资源包任务互斥修订-v1/*.cjs
 !/开发工作区/资源包任务互斥修订-v1/*.py
+
+!/开发工作区/全库覆盖数字对账/review_unseen_approved_v2.py
+!/开发工作区/全库覆盖数字对账/approve_lost_r2_translation.py
+!/开发工作区/全库覆盖数字对账/review_lost_map_candidate.cjs
