@@ -49,7 +49,7 @@
  function sameTarget(a,b){return !!a&&!!b&&a.campaign===b.campaign&&a.chapter===b.chapter&&a.openingId===b.openingId;}
  function syncWaitingSelection(){if(!state.waiting||S.live||['playing','paused'].includes(S.voice)||directorDebug.state.ids.length)return;const target=selectedStartTarget();if(!sameTarget(target,state.target)){serial++;state={waiting:true,target,starting:false};save();paintTitleState();}}
  document.addEventListener('change',event=>{if(['campaign','chapter'].includes(event.target?.id))syncWaitingSelection();});
- async function packageAllowed(campaign){if(window.AHLocalPacks){await window.AHLocalPacks.refresh();if(window.AHLocalPacks.get(campaign)?.installed!==true){window.AHLocalPacks.guide?.(campaign);return false;}}else if(window.AHPacks&&window.AHPacks.canPlay(campaign)!==true)return false;return true;}
+ async function packageAllowed(campaign){if(window.AHLocalPacks){await window.AHLocalPacks.refresh();if(window.AHLocalPacks.access(campaign)?.allowed!==true){window.AHLocalPacks.guide?.(campaign);return false;}}else if(window.AHPacks&&window.AHPacks.canPlay(campaign)!==true)return false;return true;}
 
  async function launch(id){
   if(!state.waiting||state.starting)return {status:'not-waiting'};
@@ -58,7 +58,7 @@
   if(!target||!selection||target.campaign!==selection.campaign||target.chapter!==selection.chapter||selection.openingId&&selection.openingId!==id){notify('所选章节已改变，请保留待开始状态并重新选择。');return {status:'selected-opening-mismatch'};}
   const own=++serial;state.starting=true;paintTitleState();
   try{
-   if(!await packageAllowed(target.campaign)){if(own===serial){state.starting=false;paintTitleState();notify('请先完整安装当前战役与共用资源包。');}return {status:'package-not-installed'};}
+   if(!await packageAllowed(target.campaign)){if(own===serial){state.starting=false;paintTitleState();notify('当前战役暂不可用，请联网或完成离线资源与播放器保存。');}return {status:'package-not-installed'};}
    if(own!==serial||!sameTarget(selection,selectedStartTarget())||S.live||['playing','paused'].includes(S.voice)||directorDebug.state.ids.length){if(own===serial){state.starting=false;syncWaitingSelection();paintTitleState();}return {status:'stale-selected-opening'};}
    state.waiting=false;save();paintTitleState();S.campaign=target.campaign;S.chapter=target.chapter;S.selected=id;$('campaign').value=S.campaign;chapters();$('chapter').value=S.chapter;inspector();list();
    const result=await directorDebug.playBranch(id,{intent:selection.librarySelection?'library-selection':'chapterStart'});if(own===serial)state.starting=false;return result;
