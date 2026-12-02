@@ -33,10 +33,13 @@
    window.directorDebug?.cancelQueue('presentation-skipped');
    cueRequest++;voiceStop();effectEpoch++;window.stopPhoneEffect?.();
    for(const n of effectNodes){try{n.stop()}catch{}}effectNodes=[];S.fx=null;
+   const skipScope={queueToken:window.directorDebug?.state.token,voiceToken:S.voiceToken,liveStart:S.liveStart,cueRequest,runId:window.coreProgression?.getState?.().runId};
+   const isCurrent=()=>window.directorDebug?.state.token===skipScope.queueToken&&S.voiceToken===skipScope.voiceToken&&S.liveStart===skipScope.liveStart&&cueRequest===skipScope.cueRequest&&live()?.id===current&&window.coreProgression?.getState?.().runId===skipScope.runId;
    await window.storyboardDebug?.holdLastFrame(current);
-   refreshAudio();const initialSkip=await window.coreProgression?.skipInitialPresentation(presentationPlan,{sceneId:current,queue:ids});window.immersiveDebug?.refreshDock(live());
+   if(!isCurrent())return;
+   refreshAudio();const initialSkip=await window.coreProgression?.skipInitialPresentation(presentationPlan,{sceneId:current,queue:ids,isCurrent});window.immersiveDebug?.refreshDock(live());
    document.dispatchEvent(new CustomEvent('companion:presentation-skipped',{detail:{sceneId:current,queue:ids,scope:'presentation-only',gameEffectsApplied:false}}));
-   notify(initialSkip?.continuingInitialAction?'开场已跳过，继续行动「被困于此」。':initialSkip?.handled?'已停留本节末镜；线下效果仍由你确认。':'已停留本节末镜；后续合法衔接与线下结算选项保留。');
+   notify(initialSkip?.continuingInitialAction?'开场已跳过，继续行动「被困于此」。':initialSkip?.continuingInitialPresentation?'本节已跳过，继续本幕尚未演出的起始剧情与卡牌。':initialSkip?.handled?'已停留本节末镜；线下效果仍由你确认。':'已停留本节末镜；后续合法衔接与线下结算选项保留。');
   }finally{skipping=false;refresh()}
  };
  document.addEventListener('companion:sequence-settled',refresh);

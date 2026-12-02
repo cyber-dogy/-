@@ -63,6 +63,34 @@
   if(plan?.kind!=='initial-chapter-presentation'||plan.runId!==state.runId||!CFG[plan.chapter])return {handled:false};
   const ch=plan.chapter,c=record(ch);if(plan.chapterRunId!==c.chapterRunId||c.terminal||c.pending||c.sharedFinal)return {handled:false};
   if(c.initialized&&(c.axes.act?.cardId!==CFG[ch].acts[0]||c.axes.agenda?.cardId!==CFG[ch].agendas[0]))return {handled:false};
+  if(!CFG[ch].opening.includes(plan.openingId)||detail.isCurrent?.()===false)return {handled:false};
+  if(ch!=='torch'){
+   const intro3='web:scenario:arkham:step:intro_3:text',current=detail.sceneId;
+   const openingIds=ch==='arkham'?[plan.openingId,intro3]:[plan.openingId];
+   const expected=[...openingIds,...initialCards(ch)];
+   if(!Array.isArray(detail.queue)||!detail.queue.includes(current)||!expected.includes(current)||detail.queue.some(id=>!expected.includes(id)))return {handled:false};
+   const run=state.runId,chapterRun=c.chapterRunId,operationEpoch=epoch;
+   const owns=()=>state.runId===run&&epoch===operationEpoch&&state.chapters[ch]?.chapterRunId===chapterRun;
+   const openingIndex=openingIds.indexOf(current);
+   let remainingOpenings=[];
+   if(!c.initialized){
+    if(openingIndex<0)return {handled:false};
+    remainingOpenings=openingIds.slice(openingIndex+1);
+    if(!remainingOpenings.length)initialize(ch,plan.openingId);
+   }
+   if(c.initialized&&c.initialReadPending?.includes(current)){
+    c.initialReadPending=c.initialReadPending.filter(id=>id!==current);
+    change('initial-card-explicitly-skipped',{chapter:ch,sceneId:current,naturalEnded:false});
+   }
+   const ids=[...remainingOpenings,...(c.initialized?(c.initialReadPending||[]):initialCards(ch))];
+   change('initial-presentation-skip-continue-unread',{chapter:ch,sceneId:current,nextSceneId:ids[0]||null,naturalEnded:false,entityMutation:false});
+   if(ids.length)Promise.resolve(play(ids,{presentationPlan:plan,onSceneComplete:({sceneId,reason})=>{
+    if(!owns())return;
+    if(remainingOpenings.includes(sceneId)&&sceneId===remainingOpenings[remainingOpenings.length-1]&&reason==='ended')initialize(ch,plan.openingId);
+    if(initialCards(ch).includes(sceneId))initialSceneRead(ch,sceneId,reason);
+   }})).catch(error=>notify('起始演出未能继续，请重试：'+error.message));
+   return {handled:true,chapter:ch,continuingInitialPresentation:ids.length>0,nextSceneId:ids[0]||null,initialAxesReady:c.initialized,entityMutation:false};
+  }
   if(!c.initialized)initialize(ch,plan.openingId);
   if(ch==='torch'&&detail.sceneId!==ACT_STUDY&&(c.initialReadPending||[]).includes(ACT_STUDY)){
    change('opening-explicitly-skipped-continue-act',{chapter:ch,sceneId:detail.sceneId,nextSceneId:ACT_STUDY,naturalEnded:false,entityMutation:false});
