@@ -122,6 +122,60 @@ def font_dependencies(root):
             else:names.add(path.as_posix())
     return names,errors
 
+def parse_update_marker(data,name):
+    """Parse one JSON assignment without executing JS; reject ambiguous/duplicate/non-JSON payloads."""
+    source=data.decode('utf-8-sig');match=re.fullmatch(r'\s*window\.'+re.escape(name)+r'\s*=\s*(\{.*\})\s*;\s*',source,re.S)
+    if not match:raise ValueError('Expected one window.'+name+' JSON assignment')
+    def unique_pairs(pairs):
+        value={}
+        for key,item in pairs:
+            if key in value:raise ValueError('Duplicate JSON key: '+key)
+            value[key]=item
+        return value
+    def invalid_constant(value):raise ValueError('Non-JSON constant: '+value)
+    value=json.loads(match[1],object_pairs_hook=unique_pairs,parse_constant=invalid_constant)
+    if not isinstance(value,dict)or not isinstance(value.get('id'),str)or not value['id']:raise ValueError('Marker payload requires a nonempty string id')
+    return value
+
+
+def verify_update_markers(app,pwa):
+    """Separate semantic check; never changes the existing shared-UI file set or writes compared trees."""
+    issues=[];endpoints={};unstable=False;canonical=lambda value:json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False)
+    names={'player-build.js':'PLAYER_BUILD','player-version.js':'PLAYER_AVAILABLE_BUILD'}
+    for label,root in [('APP',Path(app)),('PWA',Path(pwa))]:
+        markers={}
+        for filename,variable in names.items():
+            info,data=snapshot(root/filename);unstable|=not info['stableRead'];row={'file':info,'variable':variable,'payload':None}
+            if not info['exists']:issues.append('Update marker missing: '+label+' '+filename)
+            elif not info['stableRead']:issues.append('Update marker unstable: '+label+' '+filename)
+            if data is not None:
+                try:row['payload']=parse_update_marker(data,variable)
+                except (ValueError,UnicodeError)as error:row['parseError']=str(error);issues.append('Update marker format: '+label+' '+filename+': '+str(error))
+            markers[filename]=row
+        valid=all(row['payload']is not None for row in markers.values());equal=valid and len({canonical(row['payload'])for row in markers.values()})==1
+        if valid and not equal:
+            same_id=len({row['payload']['id']for row in markers.values()})==1
+            issues.append('Update marker payload mismatch within '+label+(' (same id, metadata differs)'if same_id else ''))
+        endpoints[label]={'completePayloadEqual':equal,'markers':markers}
+    all_valid=all(row['payload']is not None for endpoint in endpoints.values()for row in endpoint['markers'].values())
+    cross_equal=all_valid and all(canonical(endpoints['APP']['markers'][name]['payload'])==canonical(endpoints['PWA']['markers'][name]['payload'])for name in names)
+    if all_valid and not cross_equal:issues.append('Update marker payload mismatch across APP/PWA')
+    manifest_info,data=snapshot(Path(pwa)/'runtime-manifest.json');unstable|=not manifest_info['stableRead'];bindings=[];manifest={'file':manifest_info,'bindings':bindings}
+    if not manifest_info['exists']:issues.append('PWA runtime manifest missing for update-marker binding')
+    elif not manifest_info['stableRead']:issues.append('PWA runtime manifest unstable for update-marker binding')
+    if data is not None:
+        try:
+            value=json.loads(data.decode('utf-8-sig'))
+            if not isinstance(value,dict)or not isinstance(value.get('files'),list):raise ValueError('Expected manifest files array')
+            manifest.update(buildId=value.get('buildId'),displayVersion=value.get('displayVersion'))
+            for name in names:
+                matches=[row for row in value['files']if isinstance(row,dict)and row.get('path')==name];actual=endpoints['PWA']['markers'][name]['file'];ok=len(matches)==1 and actual['exists']and actual['stableRead']and type(matches[0].get('size'))is int and matches[0]['size']==actual['size']and matches[0].get('sha256')==actual['sha256']
+                bindings.append({'path':name,'entryCount':len(matches),'matchActualSizeAndSHA256':ok})
+                if not ok:issues.append('PWA runtime manifest update-marker binding missing/duplicate/hash-size mismatch: '+name)
+        except (ValueError,UnicodeError)as error:manifest['parseError']=str(error);issues.append('PWA runtime manifest format for update markers: '+str(error))
+    return {'ok':not issues,'method':'nonexecuting JSON assignment parse; complete typed canonical payload equality within and across endpoints; actual PWA marker size/SHA256 binding','endpoints':endpoints,'crossEndpointPayloadEqual':cross_equal,'runtimeManifest':manifest,'concurrentChangeObserved':unstable,'writesToAPPOrPWA':False,'issues':issues}
+
+
 def verify(dev,pwa,reference=None):
     dev=Path(dev).resolve();pwa=Path(pwa).resolve();files=set(BASE_FILES);issues=[]
     for root in [dev,pwa]:
@@ -165,12 +219,13 @@ def verify(dev,pwa,reference=None):
     for label,root in [('dev',dev),('installed',pwa)]:
         actual={p.relative_to(root).as_posix()for p in (root/'rules-reader').rglob('*')if p.is_file()};readers[label]={'missing':sorted(expected-actual),'extraNotCompared':sorted(actual-expected),'expectedPageImages':48}
         if expected-actual:issues.append(label+' reader is incomplete')
+    update_markers=verify_update_markers(dev,pwa);issues.extend(update_markers['issues']);unstable|=update_markers['concurrentChangeObserved']
     ref_info=None
     if reference and Path(reference).is_file():
         try:
             data=json.loads(Path(reference).read_text('utf-8-sig'));listed={r['path']for r in data.get('sharedFiles',[])};ref_info={'path':str(reference),'usedAsHistoricalNameReferenceOnly':True,'referenceBuildId':data.get('buildId'),'referenceHashesNotUsedAsCurrentTruth':True,'fixedRequiredPathsNotInReference':sorted(files-listed),'referencePathsOutsideCurrentScope':sorted(listed-files)}
         except (OSError,ValueError,TypeError,KeyError)as error:ref_info={'error':str(error)}
-    return {'ok':not issues,'checkedAt':datetime.datetime.now().astimezone().isoformat(),'mode':'read-only shared UI parity','devApp':str(dev),'installedPWA':str(pwa),'scope':'Only explicitly listed shared opening framework/runtime code plus shared UI scripts/styles/all actual title-assets/fonts files, the two explicitly listed core pronunciation hotfix files, 48 original page images, four rule PDFs, graph-return scripts/styles/refs, guide() and signature/reader HTML refs. This is NOT all assets/content-pack/campaign parity.','excluded':['whole title-screen.js campaign/start logic','content packs/audio/images/models','pack compatibility and game saves','browser cache/device installed build','actual visual/native browser QA'],'wholeContentPackParityClaimed':False,'writesToAPPOrPWA':False,'comparisonFiles':len(files),'files':rows,'guideFunction':{'equal':guide_equal,**functions},'entryReferences':refs,'readerInventory':readers,'concurrentChangeObserved':unstable,'reference':ref_info,'issues':issues}
+    return {'ok':not issues,'checkedAt':datetime.datetime.now().astimezone().isoformat(),'mode':'read-only shared UI parity','devApp':str(dev),'installedPWA':str(pwa),'scope':'Only explicitly listed shared opening framework/runtime code plus shared UI scripts/styles/all actual title-assets/fonts files, the two explicitly listed core pronunciation hotfix files, 48 original page images, four rule PDFs, graph-return scripts/styles/refs, guide() and signature/reader HTML refs, plus parsed update-marker payload closure and PWA manifest bindings for both marker files. This is NOT all assets/content-pack/campaign parity.','excluded':['whole title-screen.js campaign/start logic','content packs/audio/images/models','pack compatibility and game saves','browser cache/device installed build','actual visual/native browser QA'],'wholeContentPackParityClaimed':False,'writesToAPPOrPWA':False,'comparisonFiles':len(files),'files':rows,'guideFunction':{'equal':guide_equal,**functions},'entryReferences':refs,'readerInventory':readers,'updateMarkerClosure':update_markers,'concurrentChangeObserved':unstable,'reference':ref_info,'issues':issues}
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--dev-app',type=Path,default=ROOT/'氛围伴侣');parser.add_argument('--pwa-app',type=Path,default=ROOT/'交付版本/诡镇氛围伴侣-PWA-v0.1/app');parser.add_argument('--reference',type=Path,default=ROOT/'开发工作区/开始界面重整/PWA运行时集成-v6-署名与同步/本地与安装版共同文件核验.json');parser.add_argument('--report',type=Path,help='Optional explicit JSON report; default stdout only');args=parser.parse_args();report=verify(args.dev_app,args.pwa_app,args.reference);raw=json.dumps(report,ensure_ascii=False,indent=2)+'\n'
