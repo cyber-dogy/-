@@ -1132,3 +1132,31 @@
 /开发工作区/DWL六场整页晚装精确重基-v1/dwl-H53-remaining-focus-data.exact-late-parent.js
 
 /开发工作区/DWL六场整页晚装精确重基-v1/dwl-H62-semantic-reuse-data.exact-late-parent.js
+
+# V79 exact thirteen program paths; all other candidate files remain local
+# Review-only exact additions; do not replace existing ignore rules
+!/开发工作区/V79顶部提示与稳定入口最小框架-v9/
+/开发工作区/V79顶部提示与稳定入口最小框架-v9/*
+!/开发工作区/V79顶部提示与稳定入口最小框架-v9/build_minimal.cjs
+!/开发工作区/V79顶部提示与稳定入口最小框架-v9/serve_staging.py
+!/开发工作区/V79顶部提示与稳定入口最小框架-v9/start_isolated_candidate.ps1
+!/开发工作区/V79顶部提示与稳定入口最小框架-v9/sw.candidate.js
+!/开发工作区/DWL严格在线元数据有限缓存窄后继-v2/
+/开发工作区/DWL严格在线元数据有限缓存窄后继-v2/*
+!/开发工作区/DWL严格在线元数据有限缓存窄后继-v2/native-entry-response.cached-online.js
+!/开发工作区/DWL严格在线元数据有限缓存窄后继-v2/pack-manager.explicit-online.js
+!/开发工作区/小横屏完整地图与真实触控布局窄修-V79-v1/
+/开发工作区/小横屏完整地图与真实触控布局窄修-V79-v1/*
+!/开发工作区/小横屏完整地图与真实触控布局窄修-V79-v1/cinematic-control-layout.css
+!/开发工作区/小横屏完整地图与真实触控布局窄修-V79-v1/cinematic-control-layout.js
+!/开发工作区/小横屏完整地图与真实触控布局窄修-V79-v1/companion.js
+!/开发工作区/小横屏完整地图与真实触控布局窄修-V79-v1/storyboard-runtime.js
+!/开发工作区/小横屏完整地图与真实触控布局窄修-V79-v1/immersive-settings-entry.js
+!/开发工作区/顶部地点提示避开地图占区-V79-v5/
+/开发工作区/顶部地点提示避开地图占区-V79-v5/*
+!/开发工作区/顶部地点提示避开地图占区-V79-v5/cinematic-map-proportions.hint-footprint.css
+!/开发工作区/H49独立包接线候选-v2/
+/开发工作区/H49独立包接线候选-v2/*
+!/开发工作区/H49独立包接线候选-v2/serve_qa18834.py
+
+

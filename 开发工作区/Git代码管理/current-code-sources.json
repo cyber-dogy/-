@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "createdAt": "2026-12-03T22:05:18.792127+08:00",
-  "scope": "Program snapshots H62, H74 and independent PTC; local user preview H72, not a standalone content checkout or whole-DWL acceptance",
+  "scope": "Program snapshots H62/H74/PTC and V79 offline/online shared UI; local preview79, public remains .3; no complete content checkout or whole-DWL acceptance",
   "auditFreezeSHA256": "aac7682bbfb97c15e900f84d80ee33350cbbf1240f1d07713bfdb389f502e0d6",
   "H62FreezeSHA256": "cab5d3184378d4e20d309517bd0a00051719a7518bfa4f9af29d47948b6e513f",
   "PTCIndependentFreezeSHA256": "05e0c85349283184dc861053b10e7b30b2f3583408664f407abef911f45a4076",
@@ -4060,6 +4060,141 @@
         "H74-current-readonly-proposal"
       ],
       "urls": []
+    },
+    {
+      "path": "开发工作区/V79顶部提示与稳定入口最小框架-v9/build_minimal.cjs",
+      "sha256": "5d43a074a3b3abfd5abe334f1cbf0ad1f723a01b2678932f91ba36a40a08cd10",
+      "bytes": 4469,
+      "scopes": [
+        "V79-final-framework-offline-online"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/DWL严格在线元数据有限缓存窄后继-v2/native-entry-response.cached-online.js",
+      "sha256": "e176d923dd6d4de82a12311cc03cc5694e190b12efb73b43da0a065788bb6382",
+      "bytes": 5583,
+      "scopes": [
+        "V79-final-framework-offline-online"
+      ],
+      "urls": [
+        "native-entry-response.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL严格在线元数据有限缓存窄后继-v2/pack-manager.explicit-online.js",
+      "sha256": "0413933044ce271db9dc1592cc27c60057297bbc2008478b64a17d2e5e3d7bf8",
+      "bytes": 24407,
+      "scopes": [
+        "V79-final-framework-offline-online"
+      ],
+      "urls": [
+        "pack-manager.js"
+      ]
+    },
+    {
+      "path": "开发工作区/小横屏完整地图与真实触控布局窄修-V79-v1/cinematic-control-layout.css",
+      "sha256": "29cb8f30dd9c34805428901afd0321c647246997db6e5baff02f088014651aa0",
+      "bytes": 16283,
+      "scopes": [
+        "V79-final-framework-offline-online"
+      ],
+      "urls": [
+        "cinematic-control-layout.css"
+      ]
+    },
+    {
+      "path": "开发工作区/小横屏完整地图与真实触控布局窄修-V79-v1/cinematic-control-layout.js",
+      "sha256": "f7d97fd140b064c2e625591777be71128d545b7917359f3241f5f67a4c5e6a88",
+      "bytes": 11951,
+      "scopes": [
+        "V79-final-framework-offline-online"
+      ],
+      "urls": [
+        "cinematic-control-layout.js"
+      ]
+    },
+    {
+      "path": "开发工作区/小横屏完整地图与真实触控布局窄修-V79-v1/companion.js",
+      "sha256": "78dd8e3e60a27cad79371dab5a3cf71e2721dc5ebccdb5b9df5eb839188f851c",
+      "bytes": 31942,
+      "scopes": [
+        "V79-final-framework-offline-online"
+      ],
+      "urls": [
+        "companion.js"
+      ]
+    },
+    {
+      "path": "开发工作区/小横屏完整地图与真实触控布局窄修-V79-v1/storyboard-runtime.js",
+      "sha256": "0451927acb4c4ff7d83afe9f48074c6e6bba7047f66b34fba759fa47f43b5593",
+      "bytes": 22328,
+      "scopes": [
+        "V79-final-framework-offline-online"
+      ],
+      "urls": [
+        "storyboard-runtime.js"
+      ]
+    },
+    {
+      "path": "开发工作区/小横屏完整地图与真实触控布局窄修-V79-v1/immersive-settings-entry.js",
+      "sha256": "a7a89cd593c44235404fa79433938b7b4ca203366bc9ee8aa40264074ccea581",
+      "bytes": 1219,
+      "scopes": [
+        "V79-final-framework-offline-online"
+      ],
+      "urls": [
+        "immersive-settings-entry.js"
+      ]
+    },
+    {
+      "path": "开发工作区/顶部地点提示避开地图占区-V79-v5/cinematic-map-proportions.hint-footprint.css",
+      "sha256": "53a045427c1d11c3bed1063c378c768bc68ada104331743c0118ae25f5344d02",
+      "bytes": 16965,
+      "scopes": [
+        "V79-final-framework-offline-online"
+      ],
+      "urls": [
+        "cinematic-map-proportions.css"
+      ]
+    },
+    {
+      "path": "开发工作区/V79顶部提示与稳定入口最小框架-v9/serve_staging.py",
+      "sha256": "a7cf77a8f06e6e7940556812f6209ecc961e9ca1786f33453a2d5d5daa06899a",
+      "bytes": 4279,
+      "scopes": [
+        "V79-final-framework-offline-online"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/V79顶部提示与稳定入口最小框架-v9/start_isolated_candidate.ps1",
+      "sha256": "d3fcaf9eb579d5ab656012394b576ada15072843ceba13e8cd71be0559823927",
+      "bytes": 1472,
+      "scopes": [
+        "V79-final-framework-offline-online"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/H49独立包接线候选-v2/serve_qa18834.py",
+      "sha256": "fcde4701047db56d9b759c51deafe6a832e3e276d8eaaff20e2252bdd71cf9be",
+      "bytes": 4251,
+      "scopes": [
+        "V79-final-framework-offline-online"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/V79顶部提示与稳定入口最小框架-v9/sw.candidate.js",
+      "sha256": "73816adaa4308942cf5324f87ab5b56a9249a79edefbd3f15638c53ba7a776aa",
+      "bytes": 9048,
+      "scopes": [
+        "V79-final-framework-offline-online"
+      ],
+      "urls": [
+        "sw.js"
+      ]
     }
   ],
   "newlyTrackedProgramPaths": [
@@ -4326,7 +4461,20 @@
     "开发工作区/终局入口与博物馆迷雾显示整合-H65-v1/serve_checkpoint65.py",
     "开发工作区/博物馆迷雾门槛只读诊断整合-H64-v1/serve_checkpoint64.py",
     "开发工作区/DWL血色布置详情便捷入口整合-H74-v1/build_candidate74.cjs",
-    "开发工作区/DWL血色布置详情便捷入口整合-H74-v1/verify_freeze74.py"
+    "开发工作区/DWL血色布置详情便捷入口整合-H74-v1/verify_freeze74.py",
+    "开发工作区/V79顶部提示与稳定入口最小框架-v9/build_minimal.cjs",
+    "开发工作区/DWL严格在线元数据有限缓存窄后继-v2/native-entry-response.cached-online.js",
+    "开发工作区/DWL严格在线元数据有限缓存窄后继-v2/pack-manager.explicit-online.js",
+    "开发工作区/小横屏完整地图与真实触控布局窄修-V79-v1/cinematic-control-layout.css",
+    "开发工作区/小横屏完整地图与真实触控布局窄修-V79-v1/cinematic-control-layout.js",
+    "开发工作区/小横屏完整地图与真实触控布局窄修-V79-v1/companion.js",
+    "开发工作区/小横屏完整地图与真实触控布局窄修-V79-v1/storyboard-runtime.js",
+    "开发工作区/小横屏完整地图与真实触控布局窄修-V79-v1/immersive-settings-entry.js",
+    "开发工作区/顶部地点提示避开地图占区-V79-v5/cinematic-map-proportions.hint-footprint.css",
+    "开发工作区/V79顶部提示与稳定入口最小框架-v9/serve_staging.py",
+    "开发工作区/V79顶部提示与稳定入口最小框架-v9/start_isolated_candidate.ps1",
+    "开发工作区/H49独立包接线候选-v2/serve_qa18834.py",
+    "开发工作区/V79顶部提示与稳定入口最小框架-v9/sw.candidate.js"
   ],
   "excludedCurrentPaths": [
     "氛围伴侣/advance-conditions-dwl.js",
@@ -4774,43 +4922,26 @@
   "initialProgramCommit": "cc9d00179a2979ad5ee141299e91406958de255f",
   "supplementalExternalDataGuardReviewSHA256": "b1f5aafb72afa532db2cb07c76e2a01b2a15e6f780d402fd71fef5b6e0541572",
   "expectedStagedPaths": [
+    "开发工作区/V79顶部提示与稳定入口最小框架-v9/build_minimal.cjs",
+    "开发工作区/DWL严格在线元数据有限缓存窄后继-v2/native-entry-response.cached-online.js",
+    "开发工作区/DWL严格在线元数据有限缓存窄后继-v2/pack-manager.explicit-online.js",
+    "开发工作区/小横屏完整地图与真实触控布局窄修-V79-v1/cinematic-control-layout.css",
+    "开发工作区/小横屏完整地图与真实触控布局窄修-V79-v1/cinematic-control-layout.js",
+    "开发工作区/小横屏完整地图与真实触控布局窄修-V79-v1/companion.js",
+    "开发工作区/小横屏完整地图与真实触控布局窄修-V79-v1/storyboard-runtime.js",
+    "开发工作区/小横屏完整地图与真实触控布局窄修-V79-v1/immersive-settings-entry.js",
+    "开发工作区/顶部地点提示避开地图占区-V79-v5/cinematic-map-proportions.hint-footprint.css",
+    "开发工作区/V79顶部提示与稳定入口最小框架-v9/serve_staging.py",
+    "开发工作区/V79顶部提示与稳定入口最小框架-v9/start_isolated_candidate.ps1",
+    "开发工作区/H49独立包接线候选-v2/serve_qa18834.py",
+    "开发工作区/V79顶部提示与稳定入口最小框架-v9/sw.candidate.js",
     ".gitignore",
+    "README.md",
     "制作规范与问题追踪.md",
-    "开发工作区/Blood中央迷雾原账本与实际版本窄接-v1/blood-map-policy.presentation-face.js",
-    "开发工作区/Blood中央迷雾原账本与实际版本窄接-v1/dwl-location-map-dom.presentation-face.js",
-    "开发工作区/Blood初始公共空地环境终局Next窄修-v1/dwl-extra-chapter-offer.blood-initial-aux.js",
-    "开发工作区/DWL五十空面提示与六面应用布置-v1/presentation-controls.approved-empty-config.js",
-    "开发工作区/DWL六场现图分镜整合-H67-v1/serve_checkpoint67.py",
-    "开发工作区/DWL列车终局Next整合-H68-v1/serve_checkpoint68.py",
-    "开发工作区/DWL后半章短纸面显示-列车血色-v1/essex-native-source-runtime.short-paper.js",
-    "开发工作区/DWL后半章短纸面显示-幸存未见毁灭迷失-v1/doom-native-handoff.short-paper.js",
-    "开发工作区/DWL后半章短纸面显示-幸存未见毁灭迷失-v1/dwl-extra-progression.all-late-paper-display.js",
-    "开发工作区/DWL后半章短纸面显示-幸存未见毁灭迷失-v1/lost-paper-ui.short-paper.js",
-    "开发工作区/DWL后半章短纸面显示-幸存未见毁灭迷失-v1/survivors-native-handoff.short-paper.js",
-    "开发工作区/DWL后四章短确认与血色迷雾整合-H72-v1/serve_checkpoint72.py",
-    "开发工作区/DWL大厅空面与血色终局Next整合-H70-v1/serve_checkpoint70.py",
-    "开发工作区/DWL大厅空面与血色终局Next整合-H70-v2-日期元数据/serve_checkpoint70.py",
-    "开发工作区/DWL当前H53余四场原图焦点细镜-v1/dwl-H53-remaining-focus-install.js",
-    "开发工作区/DWL当前H62六场现图语义细化-v1/dwl-H62-semantic-reuse-install.js",
-    "开发工作区/DWL晚装分镜短确认与未见者Next整合-H71-v1/serve_checkpoint71.py",
-    "开发工作区/DWL空面布置与血色初始终局Next整合-H73-v1/serve_checkpoint73.py",
-    "开发工作区/DWL血色布置详情便捷入口整合-H74-v1/app-checkpoint74/诡镇氛围伴侣.html",
-    "开发工作区/DWL血色布置详情便捷入口整合-H74-v1/app-user74/诡镇氛围伴侣.html",
-    "开发工作区/DWL血色布置详情便捷入口整合-H74-v1/build_candidate74.cjs",
-    "开发工作区/DWL血色布置详情便捷入口整合-H74-v1/framework-version.preview.js",
-    "开发工作区/DWL血色布置详情便捷入口整合-H74-v1/serve_checkpoint74.py",
-    "开发工作区/DWL血色布置详情便捷入口整合-H74-v1/verify_freeze74.py",
-    "开发工作区/Git代码管理/README.md",
-    "开发工作区/Git代码管理/current-code-sources.json",
-    "开发工作区/Museum中央迷雾实际门槛只读诊断-v1/museum-fog-readonly-diagnostic.js",
-    "开发工作区/Museum实际布局移位后迷雾保留窄修-H66-v1/cinematic-control-layout.museum-issued-fog.js",
-    "开发工作区/Museum真空大厅应用布置与身份提示窄修-v1/dwl-museum-map-provider.empty-replay-hint.js",
-    "开发工作区/博物馆迷雾槽位与布局整合-H66-v1/serve_checkpoint66.py",
-    "开发工作区/博物馆迷雾门槛只读诊断整合-H64-v1/museum-fog-diagnostic-bootstrap.js",
-    "开发工作区/博物馆迷雾门槛只读诊断整合-H64-v1/serve_checkpoint64.py",
-    "开发工作区/终局入口与博物馆迷雾显示整合-H65-v1/serve_checkpoint65.py"
+    "开发工作区/Git代码管理/current-code-sources.json"
   ],
-  "updatedAt": "2026-12-04T02:36:18.047+08:00",
+  "updatedAt": "2026-12-04T07:09:30.791540+08:00",
   "H74FreezeSHA256": "ed2f63011b02e4b5265dee94bbb93a9fafd6489743ea83f48eb3be2a251877e6",
-  "H74PureCodeReviewSHA256": "7b826a1bce351f5978f0b2ac46f1bb1546d97a2fdda7a18ecf52de9be6a15640"
+  "H74PureCodeReviewSHA256": "7b826a1bce351f5978f0b2ac46f1bb1546d97a2fdda7a18ecf52de9be6a15640",
+  "V79ExactProgramProposalSHA256": "f2fc4d51e61fce1e0cbd6aabe81281c09c78904776379b8e5a80f793633254d0"
 }
