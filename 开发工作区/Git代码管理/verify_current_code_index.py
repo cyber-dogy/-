@@ -25,7 +25,7 @@ tracked = {x.decode('utf-8') for x in git('ls-files', '-z').split(b'\0') if x}
 expected_new = set(manifest['newlyTrackedProgramPaths'])
 assert expected_new <= tracked, 'Some program paths have not been staged/tracked'
 staged = {x.decode('utf-8') for x in git('diff', '--cached', '--name-only', '-z').split(b'\0') if x}
-expected = set(manifest['firstCommitExactPaths'])
+expected = set(manifest.get('expectedStagedPaths', manifest['firstCommitExactPaths']))
 if '--staged' in sys.argv:
     assert staged == expected, {'missing': sorted(expected-staged), 'unexpected': sorted(staged-expected)}
 else:

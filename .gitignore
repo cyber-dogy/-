@@ -270,7 +270,7 @@
 !/开发工作区/Git代码管理/README.md
 !/开发工作区/Git代码管理/verify_current_code_index.py
 !/开发工作区/Git代码管理/current-code-sources.json
-# REVIEW ONLY. Append only after ROOT approval; not applied by this audit.
+# Audited exact paths applied by ROOT; source/media exclusions remain below.
 # Exact implementation files; source text / C / narration / media are never blanket-unignored.
 !/开发工作区/Core分镜原生只读观测-v1/
 /开发工作区/Core分镜原生只读观测-v1/*
@@ -795,6 +795,15 @@
 !/开发工作区/百赌迷雾与VIP图标整合-H58-v1/serve_checkpoint58.py
 !/开发工作区/首三章短确认整合-H61-v1/run_one_report_isolated.cjs
 !/开发工作区/首三章短确认整合-H61-v1/serve_checkpoint61.py
+
+# Four individually reviewed external-data validation owners; no source payloads.
+!/开发工作区/H48严格水合链继承与尾声后继-v1/
+/开发工作区/H48严格水合链继承与尾声后继-v1/*
+!/开发工作区/H48严格水合链继承与尾声后继-v1/epilogue-approved-source-registration.js
+!/开发工作区/H48严格水合链继承与尾声后继-v1/lost-approved-source-registration.js
+!/开发工作区/PTC最后王者40原生ID唯一源媒体接续-v1/epilogue-approved-source-registration.js
+!/开发工作区/PTC最后王者40原生ID唯一源媒体接续-v1/lost-approved-source-registration.js
+
 # Absolute content/media/credential exclusions LAST; exact unignore above cannot bypass these.
 **/*-data.js
 **/companion-data.js
@@ -915,7 +924,6 @@
 /开发工作区/DWL三稀疏实录原声池接续-v1/dwl-three-real-foley-data.js
 /氛围伴侣/entity-sfx-data.js
 /开发工作区/DWL两尾声实际媒体与源注册-v1/epilogue-actual-media-data.js
-/开发工作区/H48严格水合链继承与尾声后继-v1/epilogue-approved-source-registration.js
 /开发工作区/DWL两尾声融合图与真实C分镜-v1/epilogue-visual-material-data.js
 /开发工作区/DWL急速列车空房间与车头停留融合接续-v1/essex-ambient-hold-data.js
 /开发工作区/DWL急速列车228新C十镜后继-v1/essex-defeat-fine-data.js
@@ -961,7 +969,6 @@
 /开发工作区/DWL迷失时空行动四归途补图-v1/lost-act4-material-data.js
 /开发工作区/DWL迷失时空密谋五源融合分镜-v1/lost-agenda-material-data.js
 /开发工作区/DWL迷失时空批准原位源注册-v1/lost-approved-source-data.js
-/开发工作区/H48严格水合链继承与尾声后继-v1/lost-approved-source-registration.js
 /开发工作区/DWL迷失时空七空地点融合环境-v1/首两空面/lost-empty-2-material-data.js
 /开发工作区/DWL迷失时空七空地点融合环境-v1/余五空面/lost-empty-5-material-data.js
 /开发工作区/DWL迷失时空未救学生条件融合分镜-v1/lost-failed-students-material-data.js
@@ -1022,9 +1029,7 @@
 /开发工作区/DWL未见者推进与结局第二批融合分镜-v1/unseen-progression-batch2-material-data.js
 /开发工作区/DWL未见者推进与结局第二批融合分镜-v1/unseen-progression-batch2-material-install.js
 /开发工作区/DWL未见者五固定旁白原native薄接续-v1/unseen-remaining30-native-media-data.js
-/开发工作区/PTC最后王者40原生ID唯一源媒体接续-v1/epilogue-approved-source-registration.js
 /开发工作区/PTC79双静态声表原刷新接续-v2/generated-narration.js
-/开发工作区/PTC最后王者40原生ID唯一源媒体接续-v1/lost-approved-source-registration.js
 /开发工作区/PTC79双静态声表原刷新接续-v2/role-narration.js
 /开发工作区/PTC谢幕R2单79实际修复-v1/原owner精确修复增量/ptc-approved-native-media-data.js
 /开发工作区/PTC最后王者40原生ID唯一源媒体接续-v1/ptc-approved-source-registration.js

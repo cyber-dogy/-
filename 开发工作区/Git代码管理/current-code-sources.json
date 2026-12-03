@@ -3701,6 +3701,50 @@
         "verification-helper-dependency"
       ],
       "urls": []
+    },
+    {
+      "path": "开发工作区/H48严格水合链继承与尾声后继-v1/epilogue-approved-source-registration.js",
+      "sha256": "6fc2ca729dfbf4b07339e1e0d9b84ee5f6aa8499376bfa963ee909dd558fd660",
+      "bytes": 6613,
+      "scopes": [
+        "H62"
+      ],
+      "urls": [
+        "epilogue-approved-source-registration.js"
+      ]
+    },
+    {
+      "path": "开发工作区/H48严格水合链继承与尾声后继-v1/lost-approved-source-registration.js",
+      "sha256": "d8bd3c70df5f36ca582e3c4211559abcf48e9681b3c10ef8c0762ca83857767b",
+      "bytes": 5732,
+      "scopes": [
+        "H62"
+      ],
+      "urls": [
+        "lost-approved-source-registration.js"
+      ]
+    },
+    {
+      "path": "开发工作区/PTC最后王者40原生ID唯一源媒体接续-v1/epilogue-approved-source-registration.js",
+      "sha256": "6b43792755534e6e59d39270e1c517773e169ce9b71f6214fb2aab11262cf1b8",
+      "bytes": 7195,
+      "scopes": [
+        "PTC-independent"
+      ],
+      "urls": [
+        "epilogue-approved-source-registration.js"
+      ]
+    },
+    {
+      "path": "开发工作区/PTC最后王者40原生ID唯一源媒体接续-v1/lost-approved-source-registration.js",
+      "sha256": "30891949d893945b75352b198addeacdcf97758c0a22ba3347cd5d15fd8e3359",
+      "bytes": 6314,
+      "scopes": [
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-approved-source-registration.js"
+      ]
     }
   ],
   "newlyTrackedProgramPaths": [
@@ -3853,6 +3897,8 @@
     "开发工作区/H48-Doom结算至Lost可见入口-v1/dwl-extra-chapter-offer.doom-lost-visible.js",
     "开发工作区/H48-Lost撤退地点名源一致-v1/lost-native-ui-install.source-card-name.js",
     "开发工作区/H48-Lost结算至尾声可见入口-v1/epilogue-native-ui-install.preview-footer.js",
+    "开发工作区/H48严格水合链继承与尾声后继-v1/epilogue-approved-source-registration.js",
+    "开发工作区/H48严格水合链继承与尾声后继-v1/lost-approved-source-registration.js",
     "开发工作区/H48字幕行首标点禁则-v1/subtitle-linebreak-kinsoku.js",
     "开发工作区/H48尾声同栈首图预置-v1/epilogue-first-frame-enter.js",
     "开发工作区/H48恢复态footer与地图标签窄修-v1/lost-map-compact.readable.css",
@@ -3891,6 +3937,8 @@
     "开发工作区/PTC序章谢幕原owner接续-v1/ptc-native-map.css",
     "开发工作区/PTC序章谢幕原owner接续-v1/ptc-native-ui-install.js",
     "开发工作区/PTC序章谢幕批准后实际执行-v3/test_ptc_owner.cjs",
+    "开发工作区/PTC最后王者40原生ID唯一源媒体接续-v1/epilogue-approved-source-registration.js",
+    "开发工作区/PTC最后王者40原生ID唯一源媒体接续-v1/lost-approved-source-registration.js",
     "开发工作区/PTC最后王者40原生ID唯一源媒体接续-v1/test_lastking_native_owner.cjs",
     "开发工作区/PTC谢幕R2单79实际修复-v1/test_repair_owner.cjs",
     "开发工作区/PTC谢幕R2新59秒真实C融合板窄后继-v1/ptc-native-fused-board-install.js",
@@ -4006,7 +4054,6 @@
     "开发工作区/DWL三稀疏实录原声池接续-v1/dwl-three-real-foley-data.js",
     "氛围伴侣/entity-sfx-data.js",
     "开发工作区/DWL两尾声实际媒体与源注册-v1/epilogue-actual-media-data.js",
-    "开发工作区/H48严格水合链继承与尾声后继-v1/epilogue-approved-source-registration.js",
     "开发工作区/DWL两尾声融合图与真实C分镜-v1/epilogue-visual-material-data.js",
     "开发工作区/DWL急速列车空房间与车头停留融合接续-v1/essex-ambient-hold-data.js",
     "开发工作区/DWL急速列车228新C十镜后继-v1/essex-defeat-fine-data.js",
@@ -4052,7 +4099,6 @@
     "开发工作区/DWL迷失时空行动四归途补图-v1/lost-act4-material-data.js",
     "开发工作区/DWL迷失时空密谋五源融合分镜-v1/lost-agenda-material-data.js",
     "开发工作区/DWL迷失时空批准原位源注册-v1/lost-approved-source-data.js",
-    "开发工作区/H48严格水合链继承与尾声后继-v1/lost-approved-source-registration.js",
     "开发工作区/DWL迷失时空七空地点融合环境-v1/首两空面/lost-empty-2-material-data.js",
     "开发工作区/DWL迷失时空七空地点融合环境-v1/余五空面/lost-empty-5-material-data.js",
     "开发工作区/DWL迷失时空未救学生条件融合分镜-v1/lost-failed-students-material-data.js",
@@ -4113,9 +4159,7 @@
     "开发工作区/DWL未见者推进与结局第二批融合分镜-v1/unseen-progression-batch2-material-data.js",
     "开发工作区/DWL未见者推进与结局第二批融合分镜-v1/unseen-progression-batch2-material-install.js",
     "开发工作区/DWL未见者五固定旁白原native薄接续-v1/unseen-remaining30-native-media-data.js",
-    "开发工作区/PTC最后王者40原生ID唯一源媒体接续-v1/epilogue-approved-source-registration.js",
     "开发工作区/PTC79双静态声表原刷新接续-v2/generated-narration.js",
-    "开发工作区/PTC最后王者40原生ID唯一源媒体接续-v1/lost-approved-source-registration.js",
     "开发工作区/PTC79双静态声表原刷新接续-v2/role-narration.js",
     "开发工作区/PTC谢幕R2单79实际修复-v1/原owner精确修复增量/ptc-approved-native-media-data.js",
     "开发工作区/PTC最后王者40原生ID唯一源媒体接续-v1/ptc-approved-source-registration.js",
@@ -4374,5 +4418,17 @@
   "mediaCopied": 0,
   "nativeAccepted": false,
   "servicesChanged": false,
-  "published": false
+  "published": false,
+  "initialProgramCommit": "cc9d00179a2979ad5ee141299e91406958de255f",
+  "supplementalExternalDataGuardReviewSHA256": "b1f5aafb72afa532db2cb07c76e2a01b2a15e6f780d402fd71fef5b6e0541572",
+  "expectedStagedPaths": [
+    ".gitignore",
+    "制作规范与问题追踪.md",
+    "开发工作区/Git代码管理/current-code-sources.json",
+    "开发工作区/Git代码管理/verify_current_code_index.py",
+    "开发工作区/H48严格水合链继承与尾声后继-v1/epilogue-approved-source-registration.js",
+    "开发工作区/H48严格水合链继承与尾声后继-v1/lost-approved-source-registration.js",
+    "开发工作区/PTC最后王者40原生ID唯一源媒体接续-v1/epilogue-approved-source-registration.js",
+    "开发工作区/PTC最后王者40原生ID唯一源媒体接续-v1/lost-approved-source-registration.js"
+  ]
 }
