@@ -1,0 +1,18 @@
+/* Seven positions keep the actual left-to-right train order. */
+.screen.core-navigation-active.scene-map-host.map-proportional #sceneMap.scene-map:has(.essex-track-list){width:39%!important;max-width:39%!important;min-width:0!important;max-height:34%;--sm-idle-opacity:.88;--sm-hover-opacity:1}
+.screen:has(#sceneMap .essex-track-list) .card-effect-hint{max-width:58%}
+.screen #sceneMap .essex-track-list{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;align-items:start;background:transparent!important;border:0!important;border-radius:0;color:inherit;padding:.25em 0;overflow:visible}
+.screen #sceneMap .essex-track-list .scene-map-list-item{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.12em;width:100%;min-width:0;min-height:44px;padding:.18em .08em;border:0;border-radius:.15em;background:transparent!important;color:#d4ccb7!important;text-align:center;text-shadow:0 1px 3px #000,0 0 8px #000;line-height:1.15;opacity:1}
+.screen #sceneMap .essex-track-list .essex-slot-index{font-size:.76em;opacity:.72}
+.screen #sceneMap .essex-track-list .essex-slot-name{display:block;max-width:100%;overflow-wrap:anywhere;white-space:normal;font-size:1em}
+.screen #sceneMap .essex-track-list .is-unrevealed{color:#b4b1a7!important}
+.screen #sceneMap .essex-track-list .is-current{color:#f1dfaa!important;text-decoration:none}
+.screen #sceneMap .essex-track-list .is-current .essex-slot-name{text-decoration:underline;text-underline-offset:.2em}
+.screen #sceneMap .essex-track-list button:hover,.screen #sceneMap .essex-track-list button:focus-visible{background:#d7c2911b!important;color:#fff0c1!important;outline:1px solid #d5bd764f;outline-offset:-1px}
+.screen #sceneMap .essex-track-list button:disabled{opacity:.42!important}
+.screen #sceneMap .essex-track-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;stroke:#e2c482;fill:none;stroke-width:2.1;stroke-opacity:.8;filter:drop-shadow(0 0 2px #caa56488)}
+.screen .essex-source-preparation .chapter-preparation-note{font-size:.84em;line-height:1.5;margin:.65em 0}
+.screen .essex-source-preparation .dwl-extra-set-list{gap:.65em}
+.screen .essex-source-preparation .chapter-preparation-actions{display:flex;flex-direction:column;align-items:center;gap:.5em;margin-top:1em}
+/* Preserve the existing scroll flow while reserving the renderer's caption area. */
+.screen.core-navigation-active .chapter-preparation-view{bottom:max(28%,calc(var(--core-caption-reserve,0px) + 1em))!important;max-height:58vh!important}

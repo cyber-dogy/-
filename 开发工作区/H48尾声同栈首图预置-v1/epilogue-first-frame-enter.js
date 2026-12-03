@@ -1,0 +1,5 @@
+/* Existing enter/narrate stack: idle seed before the original Audio begins. */
+(()=>{'use strict';const W=window;if(W.EpilogueFirstFrameEnter)return;if(typeof enter!=='function'||!W.EpilogueNativeVisualMaterial?.prepareFirstFrame||!W.DWLEpilogueNative?.ready)throw Error('same-approved-epilogue-visual-and-native-entry-required');const parent=enter,ids=new Set(W.EpilogueNativeVisualMaterial.sceneIds);let last=null;
+enter=async function(...args){const result=await parent.apply(this,args);if(result===false)return result;const s=typeof live==='function'?live():null;if(!ids.has(s?.id))return result;const chosen=typeof selected==='function'?selected():null;if(chosen?.id!==s.id||S.voice!=='idle'||typeof voiceAudio!=='undefined'&&voiceAudio||!W.DWLEpilogueNative.ready(s.id)){last={status:'blocked-current-idle-source-required',sceneId:s.id};return false;}last=W.EpilogueNativeVisualMaterial.prepareFirstFrame(s.id);return last?.status==='source-opening-first-frame-prepared'?result:false;};
+W.EpilogueFirstFrameEnter=Object.freeze({get status(){return last?{...last}:null;},createsAudio:false,createsTimer:false,changesSourceClock:false});
+})();

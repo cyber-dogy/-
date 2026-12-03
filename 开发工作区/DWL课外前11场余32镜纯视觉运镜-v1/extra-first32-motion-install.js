@@ -1,0 +1,7 @@
+/* Pure32-cue visual delta. Excludes OPEN and the separate54-cue delta. */
+(function(g){'use strict';if(g.DWLExtraFirst32Motion?.installed)return;
+ const X=g.DWLExtraFirst32MotionData,B=g.STORYBOARD_DATA,R=g.SourceOpeningCursor;if(!X||X.entries?.length!==32||!B?.scenes||!R)throw Error('first32-motion-parent-registry-required');
+ const pending=X.entries.map(e=>{const v=R.forScene(e.sceneId),q=B.scenes[e.sceneId]?.beats?.[e.sourceUnitIndex]?.shotCues?.[e.shotIndex];if(!v||v.contract.sourceFieldSHA256!==e.sourceFieldSHA256||v.contract.clips[0].sha256!==e.actualBodySHA256||!q||q.shotId!==e.shotId||q.charStart!==e.charStart||q.charEnd!==e.charEnd||q.backgroundAssetId!==e.backgroundAssetId||!q.camera)throw Error('first32-motion-parent-cue-source-drift');const c=q.camera,old=(c.minimumMotionSeconds??null)===e.before.minimumMotionSeconds&&(c.motionDurationSeconds??null)===e.before.motionDurationSeconds,done=c.minimumMotionSeconds===e.after.minimumMotionSeconds&&c.motionDurationSeconds===e.after.motionDurationSeconds;if(!old&&!done)throw Error('first32-motion-visual-policy-conflict');return{q,after:e.after};});
+ for(const{q,after}of pending)q.camera={...q.camera,...after};
+ g.DWLExtraFirst32Motion=Object.freeze({installed:true,shotCount:32,changedFields:['minimumMotionSeconds','motionDurationSeconds'],OPENOrRemaining54Changed:false,sourceAudioOrCutChanged:false,newAudioOrClockOwner:false,nativeQA:0});
+})(typeof window!=='undefined'?window:globalThis);

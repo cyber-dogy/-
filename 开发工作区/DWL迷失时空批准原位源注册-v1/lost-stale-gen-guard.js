@@ -1,0 +1,2 @@
+/* After original companion hydrator and ROLE327; before Lost material/entry. Reuse the single source-registration owner. */
+(function(g){'use strict';const R=g.LostApprovedSourceRegistration;if(!R)throw Error('Lost-source-registration-required-before-exact-GEN-guard');const s=R.installNarrationGuard();if(s.status!=='same-hydrator-exact-Lost-filter-installed')throw Error('Lost-original-companion-hydrator-required');})(typeof window!=='undefined'?window:globalThis);

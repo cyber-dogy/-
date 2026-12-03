@@ -1,0 +1,5 @@
+/* Blood's existing SceneMap only; scale and touch dimensions remain inherited. */
+.screen.dwl-blood-map-readable #sceneMap{--sm-idle-opacity:1;--sm-hover-opacity:1}
+.screen.dwl-blood-map-readable #sceneMap .scene-map-location-list{background:#e6d9bdee;color:#29251b;border:1px solid #a99670;border-radius:3px}
+.screen.dwl-blood-map-readable #sceneMap .scene-map-list-item{color:#29251b;opacity:1;background:transparent;text-shadow:none}
+.screen.dwl-blood-map-readable #sceneMap .scene-map-list-item:disabled{color:#514a3c;opacity:.85!important;cursor:default}

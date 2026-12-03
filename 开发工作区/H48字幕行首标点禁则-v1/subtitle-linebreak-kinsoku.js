@@ -1,0 +1,6 @@
+/* Existing canvas wrap only: preserve caption/source/timing and use measured width. */
+(()=>{'use strict';if(window.SubtitleLinebreakKinsoku)return;if(typeof wrap!=='function')throw Error('existing-caption-wrap-required');const parent=wrap,close=new Set(Array.from('，。！？；：、％‰℃…—～）】》〉」』〕］｝”’\u002c.!?;:%)]}')),open=new Set(Array.from('（【《〈「『〔［｛“‘([{'));
+function legal(chars,i){return i===chars.length||!close.has(chars[i])&&!open.has(chars[i-1]);}
+function measured(context,text,width){if(typeof text!=='string'||!Number.isFinite(width)||width<=0||typeof context?.measureText!=='function')return parent(context,text,width);const lines=[];for(const paragraph of text.split('\n')){const chars=Array.from(paragraph);let start=0;while(start<chars.length){let end=start+1;while(end<chars.length&&context.measureText(chars.slice(start,end+1).join('')).width<=width)end++;let at=end;while(at>start&&!legal(chars,at))at--;if(at===start){at=end;while(at<chars.length&&!legal(chars,at))at++;}lines.push(chars.slice(start,at).join(''));start=at;}}return lines;}
+wrap=measured;window.SubtitleLinebreakKinsoku=Object.freeze({version:1,parentRequired:true,changesText:false,changesTiming:false,createsTimer:false,wrap:measured});
+})();

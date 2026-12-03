@@ -1,0 +1,14 @@
+/* Lost only; retain common picture-relative font and original map interactions. */
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map:has(.lost-source-map){width:min(calc(var(--scene-picture-width,100vw) * .31),calc((var(--scene-picture-height,100vh) * .33 - var(--map-u) * 52) * 2.2))!important;max-height:calc(var(--scene-picture-height,100vh) * .33)!important;background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+#sceneMap.scene-map:has(.lost-source-map) .scene-map-body{background:transparent!important;overflow:visible!important}
+.lost-source-map{background:transparent!important;aspect-ratio:2.2/1;max-height:calc(var(--scene-picture-height,100vh) * .29);border:0;box-shadow:none}
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map:has(.lost-source-map[data-location-count="1"]){width:min(calc(var(--scene-picture-width,100vw) * .30),calc(var(--map-font) * 11))!important}
+.lost-source-map[data-location-count="1"]{aspect-ratio:auto;height:calc(var(--map-font) * 2.2);min-height:calc(var(--map-u) * 50)}
+.screen.core-navigation-active.map-proportional #sceneMap .lost-source-map[data-location-count="1"] .doom-place{left:50%!important;top:50%!important;width:100%!important;max-width:100%;padding:calc(var(--map-u) * 5)!important}
+.screen.core-navigation-active.map-proportional #sceneMap .lost-source-map .scene-map-label{font-size:var(--map-font)!important;white-space:normal!important;overflow-wrap:anywhere;word-break:normal;line-height:1.2!important}
+
+/* Two clear columns; shared font remains readable instead of four narrow vertical labels. */
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map:has(.lost-source-map) .scene-map-body{overflow:auto!important}
+.lost-source-map:not([data-location-count="1"]){min-height:calc(var(--map-u) * var(--lost-map-rows,1) * 50)}
+.screen.core-navigation-active.map-proportional #sceneMap .lost-source-map:not([data-location-count="1"]) .doom-place{width:48%!important;max-width:48%!important}
+.screen.core-navigation-active.map-proportional #sceneMap .lost-source-map .scene-map-label{width:100%;max-width:none!important;min-width:0;flex:0 1 auto;overflow-wrap:normal!important;word-break:normal!important}

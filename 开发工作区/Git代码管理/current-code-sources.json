@@ -1,0 +1,4378 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-03T22:05:18.792127+08:00",
+  "scope": "H62 and independent PTC candidate implementation only, not a released package",
+  "auditFreezeSHA256": "aac7682bbfb97c15e900f84d80ee33350cbbf1240f1d07713bfdb389f502e0d6",
+  "H62FreezeSHA256": "cab5d3184378d4e20d309517bd0a00051719a7518bfa4f9af29d47948b6e513f",
+  "PTCIndependentFreezeSHA256": "05e0c85349283184dc861053b10e7b30b2f3583408664f407abef911f45a4076",
+  "programFiles": [
+    {
+      "path": "开发工作区/地点限制括号前置原decorator窄后继-v1/advance-conditions.location-qualifier.js",
+      "sha256": "119483b882d48f1f442f184bc2fe75d0a7d33794e0f1bfe72bc182cf1c712f20",
+      "bytes": 28283,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "advance-conditions.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/ambient-native.js",
+      "sha256": "c2fcfd4c18839b6b928819237db1e3f78743a73ceeee2528d4a4c0edab4800ee",
+      "bytes": 5030,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "ambient-native.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/ambient-presets.js",
+      "sha256": "3f7b0499f2238e0dbfd59b8f8088f6e1f769d8959ba84029b01ab536f6b766ee",
+      "bytes": 3495,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "ambient-presets.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL血染祭坛余22场原native分镜接续-v1/blood-empty-location-visual.js",
+      "sha256": "bf74ebf2c0502c2da6df5d4cc107557a8e640e92e7bf0a4b3c1f298edf56bad5",
+      "bytes": 18263,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "blood-empty-location-visual.js"
+      ]
+    },
+    {
+      "path": "开发工作区/地图真实卡面与DOM接续-v2-DWL-血染祭坛/blood-face-evidence.js",
+      "sha256": "d6eebe7f727cae648f8593a713ac6acad34f233b9df5c9527636fb79379e741e",
+      "bytes": 20365,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "blood-face-evidence.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL血染祭坛现owner双轴原生接续-v1/blood-initial-native-guard.full-source.js",
+      "sha256": "00e0e2d840ab9f05a2bb19ad40cd20982b91edee75d1106916c977d29f135e2c",
+      "bytes": 3626,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "blood-initial-native-guard.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL血染祭坛现owner双轴原生接续-v1/blood-map-host-adapter.native.js",
+      "sha256": "bb0a1a24d3d1bd0725ca35849c68c157d2522ee12ac2219b88ce7ab443c55083",
+      "bytes": 6212,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "blood-map-host-adapter.native.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL血染祭坛现owner双轴原生接续-v1/blood-map-policy.native.js",
+      "sha256": "f309050fb68e7c3144a6a70b3a8ca132ae630af82ba411855dcfcae35b396bec",
+      "bytes": 10295,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "blood-map-policy.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL血染祭坛现native稀疏声景-v1/blood-native-defaults-install.js",
+      "sha256": "36f8596c8de1317853fb7ab7199987a8c750943723496f7cadfa7837e44c7bf7",
+      "bytes": 3618,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "blood-native-defaults-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL血染祭坛现owner双轴原生接续-v1/blood-native-handoff-bootstrap.js",
+      "sha256": "b9b02bbee2a9ca25c64cc9089b52ac86c79a23d03177599c759e952d7dad4ddd",
+      "bytes": 3954,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "blood-native-handoff-bootstrap.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL血染祭坛现native稀疏声景-v1/blood-native-literal-foley-install.js",
+      "sha256": "49fbb210e19a1374d1ffa94721803d824e1efe33343690d8338fd17b4438c89f",
+      "bytes": 3762,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "blood-native-literal-foley-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL血染祭坛现owner双轴原生接续-v1/blood-native-map-assets.js",
+      "sha256": "60962f6a72f681008507fadfbfdcefbebdd89123b0e5044ef9cef95ab2b1a37d",
+      "bytes": 3889,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "blood-native-map-assets.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL血色地图完整适配视口-v3/blood-native-map-inline.fit.css",
+      "sha256": "219a8ab6a06546d9b9964b5617e3f8a3c65142435ca021ffc64e97d95e870f13",
+      "bytes": 3898,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "blood-native-map-inline.css"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL血色纸面版本与生成显示-v1/blood-native-source-runtime.paper-display.js",
+      "sha256": "61cb4682861ec36387c6147bce2b3e0053e8be7c0a83646a37d04fe0c9403bd8",
+      "bytes": 26826,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "blood-native-source-runtime.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL血染祭坛现owner双轴原生接续-v1/blood-presentation-planner.native.js",
+      "sha256": "d6fa7d5a0b5eb1ce8b2c4e61c11fde2d4885f7e752b16501dfcd5e8720bf01e7",
+      "bytes": 7165,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "blood-presentation-planner.native.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL血染祭坛现owner双轴原生接续-v1/blood-source-driver.native.js",
+      "sha256": "db675f45196a8fe798baa834350fc89588be243ef6b462a819359d70fa918a77",
+      "bytes": 14230,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "blood-source-driver.native.js"
+      ]
+    },
+    {
+      "path": "开发工作区/地图真实卡面与DOM接续-v2-DWL-血染祭坛/blood-verified-map-policy.js",
+      "sha256": "57327788006ebfa867b69eb8c85dbee78110052a123d609460bc2820dee7bb4e",
+      "bytes": 4954,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "blood-verified-map-policy.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/campaign-music-policies.js",
+      "sha256": "9faf6ffc8d305da8a4d9edafc39c98ceed321508161eb285e056c6ec6930c225",
+      "bytes": 2144,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "campaign-music-policies.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/chapter-entry-gates.js",
+      "sha256": "0b6488c29c79a12a102dc538601ee2249e1593b9ffa9bff80eec1b36f7b271da",
+      "bytes": 5541,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "chapter-entry-gates.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/chapter-entry-transport.js",
+      "sha256": "8c3d0cb6f802b9cd2c5efe25484575d26a937e30be9a90d7f02e3471a909e201",
+      "bytes": 3867,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "chapter-entry-transport.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/chapter-preparation-view.css",
+      "sha256": "1a2e7f0f1c6d9d0682f64f641fddc1856dce17dbecc99abafadbd0725a35fcce",
+      "bytes": 7554,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "chapter-preparation-view.css"
+      ]
+    },
+    {
+      "path": "氛围伴侣/chapter-preparation-view.js",
+      "sha256": "41374d1de78b88171aa1f35e977f770f74aed6764fd2f62f7202de2572219a9f",
+      "bytes": 12606,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "chapter-preparation-view.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/cinematic-control-layout.css",
+      "sha256": "172f862282a0c1680156091626cf2b1c1195c1293fdbcb1f5a1d287d98545c2a",
+      "bytes": 15445,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "cinematic-control-layout.css"
+      ]
+    },
+    {
+      "path": "氛围伴侣/cinematic-control-layout.js",
+      "sha256": "26d28d88b9d205a96aaac71c6fb618810919560de27999529876e91f56edfa20",
+      "bytes": 9339,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "cinematic-control-layout.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/cinematic-location-fog.js",
+      "sha256": "8e789fe87e8ef034efb9444ff0067212f637b3251e34102728c08971f4150ec5",
+      "bytes": 1008,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "cinematic-location-fog.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/cinematic-map-focus.js",
+      "sha256": "735a7a0dd0b0a6878094cf9dd1428ce8595cf83ea18de6028148d6f0db012fe6",
+      "bytes": 1406,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "cinematic-map-focus.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/cinematic-map-proportions.css",
+      "sha256": "93f3d626ac684fc0ce80b2ed9ee92ef8db077a92b5bae89d35027cf7092b3225",
+      "bytes": 6546,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "cinematic-map-proportions.css"
+      ]
+    },
+    {
+      "path": "氛围伴侣/cinematic-map-proportions.js",
+      "sha256": "f488acc1e503e7c79a1b16689009c1a1efca57cf91991ca12ef8f3d597ca351f",
+      "bytes": 2798,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "cinematic-map-proportions.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL短分镜可选运镜-v1/cinematic-motion.js",
+      "sha256": "6729041a276d3e1fcd43c203eab0af3e49937b17ab9da7c5d77147086443f1bf",
+      "bytes": 5443,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "cinematic-motion.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/companion.css",
+      "sha256": "b34ee7bbf356eec14d170964ad04d6ea7a0f7ca9d34d093ea2fec55096d76152",
+      "bytes": 6291,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "companion.css"
+      ]
+    },
+    {
+      "path": "氛围伴侣/companion.js",
+      "sha256": "38c71730067f850dbbe7d8df5245f37866104b2cab728c266b3984ac1df257ab",
+      "bytes": 31771,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "companion.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/content-refresh.js",
+      "sha256": "71ece71cf99c69b9258ca015367f4270cbfc8addd9274d1634665ba56f310b6a",
+      "bytes": 1986,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "content-refresh.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/core-01105B-literal-clock-install.js",
+      "sha256": "ce340c1fc2c436aeebea8d439cccb3cadb98c72143e74332e3327c74ed0bcee1",
+      "bytes": 1454,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "core-01105B-literal-clock-install.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/core-attic-blood.js",
+      "sha256": "ddec6234b3e47883a13be7e1b231a88dc2ff55436eba6e40501b2c50bdcbeb87",
+      "bytes": 4425,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "core-attic-blood.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/core-attic-revealed-art.js",
+      "sha256": "a6a212023dd50ec19ece6b1e38a565dc0e898502615e0b9a74136e3de32598c3",
+      "bytes": 2715,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "core-attic-revealed-art.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/core-auto-music.js",
+      "sha256": "43de6cc1f78bff126777dbbef32a996712acebcadd6c3ddd764f8e6fa58db725",
+      "bytes": 11367,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "core-auto-music.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/core-bgm-candidates.js",
+      "sha256": "fe1922c611b62a8edd0fe39f5ffcacfc8af4198c65872109e8722c3c3ac4a392",
+      "bytes": 695,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "core-bgm-candidates.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/core-chapter-preparation-adapter.js",
+      "sha256": "5742d5c03be92fa3f932608c0c87e936972b8d36ab9e89281b84425b85b4699e",
+      "bytes": 12370,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "core-chapter-preparation-adapter.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL未见者本幕布置公共入口可达-v1/core-chapter-preparation-bootstrap.unseen-registry-port.js",
+      "sha256": "99eeba748af5e6480f20e93750e6e9efa4301e194b1844f298a53b2f08e3524a",
+      "bytes": 7127,
+      "scopes": [
+        "H62"
+      ],
+      "urls": [
+        "core-chapter-preparation-bootstrap.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/core-current-configuration.js",
+      "sha256": "1006b775563b98b95b77931512bf4a4b5cd50d01a2d1a1ce1e02aa063137c3f1",
+      "bytes": 8387,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "core-current-configuration.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/core-foley-v6.js",
+      "sha256": "9bbbb5f00dd3e22932a65d27db611bbd3bc046cc287ff831e5e68c427e52f65a",
+      "bytes": 2099,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "core-foley-v6.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/core-foley-v7.js",
+      "sha256": "1ec523a8684622a41f465e7bf6768c709e694c37fdcaff767fca87da2e5cd966",
+      "bytes": 2243,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "core-foley-v7.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/core-location-projections.js",
+      "sha256": "b6d2491cb6d88e5c50ff3122f9187d7a9fa6360183fe1b21dcb0e495407444ee",
+      "bytes": 4037,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "core-location-projections.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/core-music-phase.js",
+      "sha256": "3584574ddf70bf53b829cb8d8381ae09511ac7b606028401381fc0db7b9bc368",
+      "bytes": 2345,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "core-music-phase.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/core-next-chapter.css",
+      "sha256": "e61e99991be2b2b3218569565621fc83e9794ce273743931a94825de7a82ba62",
+      "bytes": 973,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "core-next-chapter.css"
+      ]
+    },
+    {
+      "path": "氛围伴侣/core-next-chapter.js",
+      "sha256": "788c0d76c4a2a6437f7f0d5fc461e9f0f2c257a1bd7d1e68a2dc20a55733e78c",
+      "bytes": 16262,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "core-next-chapter.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/core-opening-navigation.css",
+      "sha256": "314539b799793b13a8d9ebcd724ec4eb9f1e2fe5fd6e2ca7c04a12b65e1db342",
+      "bytes": 4388,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "core-opening-navigation.css"
+      ]
+    },
+    {
+      "path": "氛围伴侣/core-opening-navigation.js",
+      "sha256": "f363b8257e6f72ada94c4fad9750cdbc2eb0a3d9349cc3641c4658583e548d4f",
+      "bytes": 9272,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "core-opening-navigation.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/core-parlor-reveal-policy.js",
+      "sha256": "efd4f9b20da5ff80ab70b61a1cc63c300bc1e3c698eb1f6f780cc81829fe9b39",
+      "bytes": 3616,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "core-parlor-reveal-policy.js"
+      ]
+    },
+    {
+      "path": "开发工作区/Core午夜开场跳过续场修订-v1/core-progression.js",
+      "sha256": "522d42253359a70cf5ee643aec22d368dac9a6fbeec0fbd9ee65703329f4e849",
+      "bytes": 43299,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "core-progression.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/core-prologue-phone-barn-literal-install.js",
+      "sha256": "0730b917d8fa91d212cfc600e631697e05f19f04fbec08425425a28806f6a085",
+      "bytes": 1198,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "core-prologue-phone-barn-literal-install.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/core-prologue-sound-windows.js",
+      "sha256": "46a51d790b13b1463b9752a2066e4572a6b128283b3b7ff19995423f2e7a2b6c",
+      "bytes": 9242,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "core-prologue-sound-windows.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/core-rich-ambience.js",
+      "sha256": "de41d02eaab0a957eab78e8359c00750a794235b8831e8804747e09ccf274116",
+      "bytes": 1252,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "core-rich-ambience.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/core-sound-enrichment.js",
+      "sha256": "2509eee5e950a4744413f44ce862e46768afb4a1c500e5b33739989d3ce78666",
+      "bytes": 6043,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "core-sound-enrichment.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/core-torch-opening-literal-install.js",
+      "sha256": "99099c7f34155e10a23298dc191f69f31c87e4f437f5520d246ed2397422fd9e",
+      "bytes": 1007,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "core-torch-opening-literal-install.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/director-blackout.js",
+      "sha256": "b1845ab6554c02d6b0799c1982ee2293a9b90b20381397f7a25731ead2e04ae8",
+      "bytes": 6644,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "director-blackout.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL目录展开状态原owner窄修-H51-v1/director-runtime.expansion-state.js",
+      "sha256": "e09a0b228c9edce1a4ac435d8754d4bf636928643f123a3ab742596949817d7c",
+      "bytes": 17107,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "director-runtime.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL毁灭之地已批纸面与首两媒体精确接续-v2/doom-approved-paper-display.js",
+      "sha256": "5ba214191b80b9be281a912ae93dd4666c010e293e567ad780aa33f7054026db",
+      "bytes": 2059,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "doom-approved-paper-display.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL毁灭之地Act与山脚初始调查薄接续-v1/doom-base-empty-visual-install.js",
+      "sha256": "8e99778613b714b79d9bf43f7cb7022727ead1f402d7a07393f32833f24531c7",
+      "bytes": 4690,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "doom-base-empty-visual-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL毁灭之地十五地点与六空面融合分镜-v1/doom-empty6-visual-install.js",
+      "sha256": "b5f0baa9da5b8f99522b2218a88af599e8f6e7a151e1866ac417adc4ccfa636b",
+      "bytes": 16146,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "doom-empty6-visual-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL毁灭之地任意章原owner纸面入口-v1/doom-initial-entry-bootstrap.external-paper.js",
+      "sha256": "848cd29b176cca759699a7036275cdae7d0946f4144503b699072b2ef152f7ad",
+      "bytes": 10150,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "doom-initial-entry-bootstrap.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL毁灭之地完整现owner原生接续-v4/doom-map-policy.reveal-clues-unknown.js",
+      "sha256": "3ff59d88dc820989082247a2833dc6c9eb9e2fbe853e7aa966710c4995688f33",
+      "bytes": 12803,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "doom-map-policy.native.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL毁灭之地完整现owner原生接续-v4/doom-native-handoff.full-source.js",
+      "sha256": "a69acd2186765c7d68509f1bbc96ca983a3df6a2ffc469f3104abd16f7c4be87",
+      "bytes": 33710,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "doom-native-initial-handoff.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL毁灭地图原位接续ROOT-v1/doom-native-map.css",
+      "sha256": "ed015fc476fca989a10740817b222fc9953c39c2e842d8a2ac57780ad3072af0",
+      "bytes": 2596,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "doom-native-map.css"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL毁灭之地准备与原位源接续-v1/doom-planner.native.js",
+      "sha256": "be9f489d09556cc0c7fb012dd7ca48f195207022e26dc6757e37b7dcc0995d92",
+      "bytes": 6691,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "doom-planner.native.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL毁灭之地准备与原位源接续-v1/doom-preparation-rules.js",
+      "sha256": "d578dd5e847c594178341ada4e1e7bec153862ccdcc2179683d3d74ce1fc7a84",
+      "bytes": 4120,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "doom-preparation-rules.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL毁灭之地准备与原位源接续-v1/doom-source-driver.native.js",
+      "sha256": "b9aedfb57b66f0a71abdbef5e95e5528f32aceabdafce0b02ae8af07b5d0141c",
+      "bytes": 11867,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "doom-source-driver.native.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/durable-session.js",
+      "sha256": "1982b292b47f52756c181c9306dedf17724e84c9923a986a28d9627c2a44c9ae",
+      "bytes": 2453,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "durable-session.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/dwl-audio-director.js",
+      "sha256": "2e15759ae78b6b61c6cbfd65dd0484acfbfb0744fb36bf21a18551ccea35ab68",
+      "bytes": 2008,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-audio-director.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL血色任意章实牌冷载-v1/dwl-blood-initial-entry-bootstrap.cold-paper.js",
+      "sha256": "8a435bebc4a54e1fad4d1000834b7682d6f07d29815189ea24465ad9307c9ccd",
+      "bytes": 13892,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-blood-initial-entry-bootstrap.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL四章叙事地图显隐一致性-H50-v1/dwl-blood-map-provider.initial-hold.narrative-visibility.js",
+      "sha256": "8f086b97b9e909944dfc1fa19dfc6be1f7c9dd5e7072aaeecc5ad36ae35eac23",
+      "bytes": 8370,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-blood-map-provider.initial-hold.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL血染祭坛批准开场同owner接续-v1/dwl-blood-map-readability.css",
+      "sha256": "7fd25a9ba107bdad256c1f81b71b6918091424b2a84f581a0f1f48e47e0868d3",
+      "bytes": 562,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-blood-map-readability.css"
+      ]
+    },
+    {
+      "path": "开发工作区/校园地图按实牌直接进入窄后继-v1/dwl-campus-map-provider.direct-entry.js",
+      "sha256": "31220a1584abe2f98b72394435087c94bd220076db8c58ccc85f93c053daace4",
+      "bytes": 24917,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-campus-map-provider.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/dwl-campus-map.css",
+      "sha256": "9287b3d419ca1b126e2904aebc3f6a4355bfc7d4a584b495f76a6428b393126c",
+      "bytes": 4337,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-campus-map.css"
+      ]
+    },
+    {
+      "path": "氛围伴侣/dwl-campus-parchment.css",
+      "sha256": "21b266f515a5f4cfc99a87ca7ff20bd84283f9a1de56483f81f556b37d9a8ed6",
+      "bytes": 689,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-campus-parchment.css"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL毁灭地图原位接续ROOT-v1/dwl-doom-map-provider.js",
+      "sha256": "801da967d92da35076d0a1ff858701de7ab0cc655e619cd7f08b96a1296c4bc1",
+      "bytes": 5704,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-doom-map-provider.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL列车横向地图与布置简化-v1/dwl-essex-initial-entry-bootstrap.readable.js",
+      "sha256": "0e1dd9a1f0f7d16075feca4af8713953c0dd9b4f89b6ce482b226a118758b5ce",
+      "bytes": 13152,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-essex-initial-entry-bootstrap.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL急速列车现owner双轴原生接续-v1/dwl-essex-map-provider.native-axes.js",
+      "sha256": "edd2f82e921b37673dfe584021f97aaff9089632b140049082806332706610fe",
+      "bytes": 6212,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-essex-map-provider.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL急速列车初始地图可读性-v2/dwl-essex-map-readability.css",
+      "sha256": "53a268e9610f8b24ed384730ed57f5368771ff97fcd89df7334781338501bd24",
+      "bytes": 563,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-essex-map-readability.css"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL课外起始三牌最小接续-v3/dwl-extra-actual-quad-selector.js",
+      "sha256": "85f11fba63c2e16d90fe634c0e7baff5ea6501f7f75e02eb2f070bc3c25a8485",
+      "bytes": 1970,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-extra-actual-quad-selector.js"
+      ]
+    },
+    {
+      "path": "开发工作区/H48-Doom结算至Lost可见入口-v1/dwl-extra-chapter-offer.doom-lost-visible.js",
+      "sha256": "6a70701f918e4937bd528c1a5f0043dc74f3f3783615a9cbcfb0ad2023a5663d",
+      "bytes": 11544,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-extra-chapter-offer.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL首三章短确认原owner接续-H61-v1/dwl-extra-initial-drawer-bootstrap.human-paper.js",
+      "sha256": "63b6f411ad92bea64c5b798d4f99f71e728cb78c1b1d5c42007033e465b40a5b",
+      "bytes": 12010,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-extra-initial-drawer-bootstrap.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL课外准备清单补齐-v2/dwl-extra-initial-hold.css",
+      "sha256": "3c6780923167c175a91f96196965337531eef4142e497c950f051a299a004be0",
+      "bytes": 1599,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-extra-initial-hold.css"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL毁灭之地完整私有集成-H45-v1/ROOT-全33与真实音池只读状态-H45.js",
+      "sha256": "1d6a6814abd2eed0c4959198ac18052b343a22d0a2570eab7e8e60c117fd498e",
+      "bytes": 9520,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-extra-owner-status-probe.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL首三章短确认原owner接续-H61-v1/dwl-extra-progression.human-paper.js",
+      "sha256": "a2e9b5a34cbe60bb150c0cc1c42d95923c5de8f2813ce60d1c2922da9407857b",
+      "bytes": 112496,
+      "scopes": [
+        "H62"
+      ],
+      "urls": [
+        "dwl-extra-progression.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL六固定N疑词复核与四字段接续-H48-v1/dwl-extra-single-opening-install.js",
+      "sha256": "81e3872ee323538880c77573300ee48c239c82ac4bf2df7c0b407c13ec456186",
+      "bytes": 2315,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-extra-single-opening-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL首三章短确认原owner接续-H61-v1/dwl-following-entry-bootstrap.human-paper.js",
+      "sha256": "44db08e8b4c04499276c7ad9cd865573a3cc31267916bed5d1fc57a89b9f9fdd",
+      "bytes": 22047,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-following-entry-bootstrap.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL课外至百赌幕间博物馆准备-v1/dwl-following-entry.css",
+      "sha256": "3008d905672111f668e525143f3e049fc840e0cad88b842e74b77983378ab683",
+      "bytes": 182,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-following-entry.css"
+      ]
+    },
+    {
+      "path": "开发工作区/百赌主地图短提示窄后继-v1/dwl-house-map-provider.short-hints.js",
+      "sha256": "d559002c7f10f002c9c97209ca955f248f60fa43f92b4f47096f34413b99a7f0",
+      "bytes": 25073,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-house-map-provider.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/dwl-house-map.css",
+      "sha256": "9e170362bd28bdf6a1b8155c6445a3e1030b6c3ad42784453663010ecf13800c",
+      "bytes": 2355,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-house-map.css"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL血色地图实牌版本显示-v2/dwl-location-map-dom.blood-version-display.js",
+      "sha256": "36fd7e0d94d5c42250b9abd9e5c3c0ac29e7962f2c8ccc84017370f94164d784",
+      "bytes": 12558,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-location-map-dom.blood-native.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL地图实牌确认可读性ROOT小修-v1/dwl-location-map-dom.readable.css",
+      "sha256": "f45e601646e52cbabc320a7f5dd2a8af089446dc52e0ed4478f46547a86edc0e",
+      "bytes": 4774,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-location-map-dom.css"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL迷失时空同director界面接续-v2/dwl-lost-map-provider.js",
+      "sha256": "ce89c30d54fda19d5246c8f2ea6972e2a66be384f988fbee9fad36232cc01e1a",
+      "bytes": 2421,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-lost-map-provider.js"
+      ]
+    },
+    {
+      "path": "开发工作区/博物馆中央迷雾与原抽屉身份窄接-v3/dwl-museum-map-provider.native-fog.js",
+      "sha256": "8523f71e0a15e57a38b03d6f95dcd8d493d3882d96c33978c7ebcb00e04d90c9",
+      "bytes": 31452,
+      "scopes": [
+        "H62"
+      ],
+      "urls": [
+        "dwl-museum-map-provider.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/dwl-museum-map.css",
+      "sha256": "657fa3355cad034271c4b422b5970f899b5c7141fb114d3493df6ce6020fe4ba",
+      "bytes": 844,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-museum-map.css"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL全屏纸面确认版式-v1/dwl-paper-confirmation.css",
+      "sha256": "853dda49bae138d754c1d80e80d8f563fc555fd01d72b4a04175539ed7eca603",
+      "bytes": 2492,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-paper-confirmation.css"
+      ]
+    },
+    {
+      "path": "开发工作区/百赌先行真实序章同owner接续-v1/dwl-prologue-choice-install.js",
+      "sha256": "947d1ddc14fea85754d93fe8d466eaf80f09a289bb211a36b5492402ec28d525",
+      "bytes": 2069,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-prologue-choice-install.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/dwl-prologue-next.css",
+      "sha256": "92760d0ad4a4f427db45030611d680b97956ef043cf5d3dc2232577e06555cf0",
+      "bytes": 1872,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-prologue-next.css"
+      ]
+    },
+    {
+      "path": "氛围伴侣/dwl-prologue-next.js",
+      "sha256": "2299631eff7b3f8c5e8729efd72fa43d1c5cd4786eb1f61c185bef38ecadac85",
+      "bytes": 7259,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-prologue-next.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/dwl-prologue-opening-bootstrap.js",
+      "sha256": "790da56f50ca6f6e7e2dc3bf9889ce2ad937a6c050340fbf010543f977f67238",
+      "bytes": 3016,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-prologue-opening-bootstrap.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/dwl-prologue-opening-install.js",
+      "sha256": "8fe65b943e4b0de93d1310ed66e735d84d7a48daeaea305617cbb81426826e73",
+      "bytes": 361,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-prologue-opening-install.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/dwl-prologue-sound-bootstrap.js",
+      "sha256": "438e3e4876aecd7e2a388b1f295891f4452d90b2be05c92600d14ca9a56f9c07",
+      "bytes": 6982,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-prologue-sound-bootstrap.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL三稀疏实录原声池接续-v1/dwl-three-real-foley-install.js",
+      "sha256": "52742861fdaa8e14a190e21e5079b45123a8f7f3cda30fc0c453a1a976249cf7",
+      "bytes": 9674,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-three-real-foley-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL四章叙事地图显隐一致性-H50-v1/dwl-unseen-map-provider.native.narrative-visibility.js",
+      "sha256": "f99d3f88f655120df9e4b1a0021e31a9ee2f02d99b388d819425a6223862f4df",
+      "bytes": 5371,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-unseen-map-provider.native.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/eerie-chant-revision.js",
+      "sha256": "b86a05979016305017bf7f5c8744db54af20d698c079ae9fc6464d70798e46d7",
+      "bytes": 2832,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "eerie-chant-revision.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/effect-fades.js",
+      "sha256": "13588e24fc1ca902f0beeded35295979affc29f08510861a0d6a290633f3d813",
+      "bytes": 1130,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "effect-fades.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/entity-event-sfx.js",
+      "sha256": "28db89f1c2c07011d171a127b0a036508115657365bf7a7c3743272dd0a70395",
+      "bytes": 7773,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "entity-event-sfx.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/entity-sfx-integration.js",
+      "sha256": "c73e5849e811fc1ced6fdc4e4ec033cef8561b6816b5c5627a4fe4cc1ed4b8e5",
+      "bytes": 7974,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "entity-sfx-integration.js"
+      ]
+    },
+    {
+      "path": "开发工作区/H48尾声同栈首图预置-v1/epilogue-first-frame-enter.js",
+      "sha256": "faa3bdd8056f78903995c2fedb895bd65213ccdabaaa3f128535b3fc38bff4ec",
+      "bytes": 1149,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "epilogue-first-frame-enter.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL尾声同owner路由与界面-v1/epilogue-native-bridge.js",
+      "sha256": "0f21a1df5f138d3b3fd4e0e47b18fc481ff9f1d978d2dec153ed81b95e458688",
+      "bytes": 7055,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "epilogue-native-bridge.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL两尾声实际媒体与源注册-v1/epilogue-native-material-install.js",
+      "sha256": "de76a6a9bf9246f5cb48c7aebdd58bec16cd47c0494ca15aad335302fb9fc4eb",
+      "bytes": 3427,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "epilogue-native-material-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/H48-Lost结算至尾声可见入口-v1/epilogue-native-ui-install.preview-footer.js",
+      "sha256": "f5f691a0be726d7283f351a79056e512f642d0c130d3e7b0b57409c6b8e6e935",
+      "bytes": 4240,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "epilogue-native-ui-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/导演敦威治尾声实际接续-v2-批准中文/epilogue-planner.js",
+      "sha256": "c746f30bf245f382f5d03cbf11e3f427d26093a2f87b12d53c904502f88172b0",
+      "bytes": 3294,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "epilogue-planner.js"
+      ]
+    },
+    {
+      "path": "开发工作区/导演敦威治尾声实际接续-v2-批准中文/epilogue-runtime.js",
+      "sha256": "f13db646d93f9f99fe0bcc2d42ea179ed69c6f1a8f23718421eba787cbb07f2b",
+      "bytes": 5766,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "epilogue-runtime.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL尾声首帧与语义字幕薄修-v1/epilogue-semantic-subtitle-fix.js",
+      "sha256": "5f4d78891d5209cc2e3d475df2705f70051078740d0be603e8aadba9f59ec2d0",
+      "bytes": 3933,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "epilogue-semantic-subtitle-fix.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL两尾声融合图与真实C分镜-v1/epilogue-visual-material-install.js",
+      "sha256": "ae3ec548c8aa717be6cfe123e8a20a08c5ae09b075422a51f4f19351c8481426",
+      "bytes": 4910,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "epilogue-visual-material-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL急速列车空房间与车头停留融合接续-v1/essex-ambient-hold-install.js",
+      "sha256": "fe921d40598e1d9602deea164f781d1c7154e96bd74e1e64755f11eb057fc06a",
+      "bytes": 4052,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "essex-ambient-hold-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL急速列车228新C十镜后继-v1/essex-defeat-fine-install.js",
+      "sha256": "2b368c8b8938416d33693f3ed78de660ccc0496ebe91d99b470e04cd8091c51e",
+      "bytes": 3025,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "essex-defeat-fine-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL急速列车空房间与车头停留融合接续-v1/essex-map-policy.ambient.js",
+      "sha256": "00d29eda552d03186996d129510b19bd89595f3e5d5b1ab0842683d710519eaa",
+      "bytes": 11186,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "essex-map-policy.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL急速列车全章21源稀疏声景-v1/essex-native-defaults-install.js",
+      "sha256": "0fde0c49b8af204aed5f16d69ab416a2b78f723717ff16d2db65558b9799e91d",
+      "bytes": 3620,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "essex-native-defaults-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL急速列车现owner双轴原生接续-v1/essex-native-handoff-bootstrap.js",
+      "sha256": "b53ca0ea3bd858789ee2edc23d300f184a7f463da4ea229aaf3a9c5beea003b7",
+      "bytes": 4113,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "essex-native-handoff-bootstrap.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL急速列车全章21源稀疏声景-v1/essex-native-literal-foley-install.js",
+      "sha256": "ef034fe08f137e4c4a7221e1e5ee0db692da606f552167aed0a363c3d6995dce",
+      "bytes": 3661,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "essex-native-literal-foley-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL急速列车现owner双轴原生接续-v1/essex-native-source-runtime.js",
+      "sha256": "6a24bdf71f88d3003cf90eb4c00361686d9ac0d08ef938e4b6999decb24c421d",
+      "bytes": 16624,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "essex-native-source-runtime.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL急速列车现owner双轴原生接续-v1/essex-presentation-planner.native.js",
+      "sha256": "3fb542135ecb09f6ea6228e71e556f7d7a3f3b48c24e2f62125893114a4bb0dd",
+      "bytes": 6572,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "essex-presentation-planner.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL列车横向地图与布置简化-v1/essex-route-map-ui.css",
+      "sha256": "ff07fefb7c10bffed20ca3270fc345b1b278349f7418a70a7f3415cacac4bc0d",
+      "bytes": 2588,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "essex-route-map-ui.css"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL列车横向地图与布置简化-v1/essex-route-map-ui.js",
+      "sha256": "8d22b280b55d6948948c857cc91e71b8632e0fa5f185b8e7fd934cc01a8c23fd",
+      "bytes": 3153,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "essex-route-map-ui.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL急速列车现owner双轴原生接续-v1/essex-source-driver.native.js",
+      "sha256": "7e9010d22c66337efb8e4a34403afc896df3f56a272e7aed8d87d6dc529fec4a",
+      "bytes": 14025,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "essex-source-driver.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL课外六源ROLE刷新同源接续-v1/extra-02044b-approved-install.js",
+      "sha256": "515ce92c4b3a8447a329fc5054510940b2dfc86532092b054cd4f49c3f32d451",
+      "bytes": 3606,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "extra-02044b-approved-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL课外35场默认声景接续-v1/extra-35-default-soundscape-install.js",
+      "sha256": "4af1263f21737bd2c33644ec7c2eb038f02ccfcd83b9f5c16f80faf3a524865f",
+      "bytes": 2424,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "extra-35-default-soundscape-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL课外六源ROLE刷新同源接续-v1/extra-approved-five-scenes-install.js",
+      "sha256": "6a23efcbed5eb97e6d4f64bd7e67838b37b5a67b6eb2959b2307108160e4d829",
+      "bytes": 3515,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "extra-approved-five-scenes-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL课外前11场余32镜纯视觉运镜-v1/extra-first32-motion-install.js",
+      "sha256": "cfdc7451ad7d9ee0d3e6d7ec1f9d2bc30a60f1da371816a17e336c1bdfa491e6",
+      "bytes": 1467,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "extra-first32-motion-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL课外余24场纯视觉运镜后继-v1/extra-remaining24-motion-install.js",
+      "sha256": "2584c011ded29ad76ec345a37fd3cd654f17c6ccf8cc1ac63d6f5d785734fb01",
+      "bytes": 1516,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "extra-remaining24-motion-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL课外六修订稀疏Foley接续-v1/extra-six-literal-foley-install.js",
+      "sha256": "1f67c39956a7dcc5395847a868037a7b9b0374538eceabaa9aa57e3116a09785",
+      "bytes": 3034,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "extra-six-literal-foley-install.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/footer-layout.css",
+      "sha256": "3d428aad1341b6cafe4211fc9614e90e6b818542f7f54c6a9266e9a73366053e",
+      "bytes": 3119,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "footer-layout.css"
+      ]
+    },
+    {
+      "path": "开发工作区/博物馆直入与迷雾整合-H62-v1/framework-version.preview.js",
+      "sha256": "f8e3bcb8f84b5bd4b5e9b2709d32a58fb2131adbee9976e1cfbd35c3b025ca30",
+      "bytes": 144,
+      "scopes": [
+        "H62"
+      ],
+      "urls": [
+        "framework-version.js"
+      ]
+    },
+    {
+      "path": "开发工作区/Core本幕准备真实页面预览-v1/app-checkpoint2/fullscreen-evidence.js",
+      "sha256": "abc878e05d94443d3ff9d8a768b89c1d2fedfa718f2f69e64b7912137ca06cbc",
+      "bytes": 2963,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "fullscreen-evidence.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/home-guides.js",
+      "sha256": "e30e172c1efca285a223e7b3e79696f4668b3428ccaf3bd7802fd38b9cee2956",
+      "bytes": 2814,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "home-guides.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL百赌34场默认声景与原片Foley-v1/house-34-defaults-install.js",
+      "sha256": "1a2cc5d174e968ffb98c8ffcc44d2e39567c6645cdf35511dac03b7973be5fa0",
+      "bytes": 3333,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "house-34-defaults-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/百赌纯跳转去空确认-v2-批准纸面寿命/house-chapter-planner.js",
+      "sha256": "ba74cb84518b190aa1cbf7be721a6a72e8bce6519e5add430be320075b8b562c",
+      "bytes": 4114,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "house-chapter-planner.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL百赌H51两段原图焦点细镜-v1/house-H51-focus-board-install.js",
+      "sha256": "7a41ca45180dfaca18bb2488d879114bb8055ed64d6b5154853b53f5c94ff41d",
+      "bytes": 3087,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "house-H51-focus-board-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL百赌H53三房间原图焦点细镜-v1/house-H53-room-focus-install.js",
+      "sha256": "a34a57671350609f1dbe82f7c6c33abc690db549c313a07a05728086fc28bf55",
+      "bytes": 3132,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "house-H53-room-focus-install.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/house-map-state.js",
+      "sha256": "561aaa0e3c433700c457e8dfcb5e2c292d36b803e760d0e202048b5f33760232",
+      "bytes": 3392,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "house-map-state.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL百赌摩尔根R2逃离细镜补充-v1/house-morgan-r2-fine-install.js",
+      "sha256": "2a72d0ad78bca16daa4b278f4730b3622724a43328011e23eebf55c09487be88",
+      "bytes": 3031,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "house-morgan-r2-fine-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/百赌先行真实序章同owner接续-v1/house-native-handoff-bootstrap.js",
+      "sha256": "6bff533c7c25a30598c2cb2b4adcf66817040a1bb338a5194b5d29ae508b0097",
+      "bytes": 3264,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "house-native-handoff-bootstrap.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL百赌新源黑场与真词Foley窄继承-v3/house-native-literal-foley-install.js",
+      "sha256": "8dce5f1e35a83673f60bd530e8ca839bfb16ebb79144d3efafdfe2330c0689ba",
+      "bytes": 3464,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "house-native-literal-foley-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL百赌开场原native素材接续-v1/house-native-opening-install.js",
+      "sha256": "19558d03308fcb0f4287d463561ab3dfbc3874c91c3bea301895f5ed9584c42a",
+      "bytes": 4994,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "house-native-opening-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL百赌26固定N同owner接续-v1/house-native-remaining-install.js",
+      "sha256": "d2ce7556b4b38b731ede75140373cb36ce74b2ef8a91412cc94c08257b221db2",
+      "bytes": 5825,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "house-native-remaining-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL百赌新源黑场与真词Foley窄继承-v3/house-native-source-blackout.js",
+      "sha256": "053ba82546926456b9aa99970f679d1b2b4c54fc6b07addb7ebfd432367822e5",
+      "bytes": 1592,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "house-native-source-blackout.js"
+      ]
+    },
+    {
+      "path": "开发工作区/百赌纸面确认短文案原owner后继-v1/house-native-source-runtime.short-paper.js",
+      "sha256": "82de0794f310f706334b569252d58fe9b044b3e536b7929713d12ba834fc4da6",
+      "bytes": 26477,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "house-native-source-runtime.js"
+      ]
+    },
+    {
+      "path": "开发工作区/百赌现owner双轴原生接续-v1/house-native-ui.css",
+      "sha256": "dc7f69bc4f85173b58652ba2f7888c4e61bcaeec79049f6bb907228875c60a38",
+      "bytes": 3012,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "house-native-ui.css"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL首三章短确认原owner接续-H61-v1/house-source-branch-provider.human-display.js",
+      "sha256": "fd8b9ca591338d6b8b6a558a909fb826b3d56c98548530a285865c1c2f256d30",
+      "bytes": 23152,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "house-source-branch-provider.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL百赌围近两镜实图接续-v1/house-surround-art-install.js",
+      "sha256": "294dab55af62408d4c38ead20eb84e16c1c0cabe3e2618e4fce35578174aa632",
+      "bytes": 1712,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "house-surround-art-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL百赌三图新C原板精确接续-v1/house-three-fused-board-install.js",
+      "sha256": "4863ae7186ada6d6c0cf401197d7142dd7db9be200bb1c41775cbf7038bc9150",
+      "bytes": 3282,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "house-three-fused-board-install.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/immersive-controls.css",
+      "sha256": "d7f45a8c54a0d88a025b1cf1ad33c4639a0c4638394ef07dac6df60aa71ae584",
+      "bytes": 8648,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "immersive-controls.css"
+      ]
+    },
+    {
+      "path": "开发工作区/博物馆中央迷雾与原抽屉身份窄接-v3/immersive-controls.museum-native-fog.js",
+      "sha256": "2c3c70776ea643fe3655df524759bbab4b0e30b8a3d292faf2034d51d10af7a5",
+      "bytes": 41270,
+      "scopes": [
+        "H62"
+      ],
+      "urls": [
+        "immersive-controls.js"
+      ]
+    },
+    {
+      "path": "开发工作区/全屏二级设置入口-v1/immersive-settings-entry.js",
+      "sha256": "51e5c9ec19002956dabca9d2b0ebaca2f08bf3612002be0be13f5c65f27b89b7",
+      "bytes": 1039,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "immersive-settings-entry.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/linkage-runtime.js",
+      "sha256": "5fed3d92cfb9a609165820b8a51aaacf89adbd44dcaceaa76727925aecbeadc3",
+      "bytes": 10133,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "linkage-runtime.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL-H48三素材严格水合链兼容-v1/lost-act2-material-install.js",
+      "sha256": "110590e99f609cdb3ace37fa831aa6a089dc59760c3256589215baa6b964a9a8",
+      "bytes": 3873,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-act2-material-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL-H48三素材严格水合链兼容-v1/lost-act3-material-install.js",
+      "sha256": "a21d3e0cb2dabcd2a2efd1d4993838232fdf3afc0f0077b6559ebaca2dc0e952",
+      "bytes": 4286,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-act3-material-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL迷失时空行动四归途补图-v1/lost-act4-material-install.js",
+      "sha256": "1d8491f34e6b61c6acc74467aad9aa81c969b88696f7607ee8b7ed43dec260a4",
+      "bytes": 3873,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-act4-material-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/Lost推进条件与布置简化-v3/lost-advance-captions.css",
+      "sha256": "835cfe554dfeaa08002a5671be286d9e7c05916646c070425b0862c654bb6d1d",
+      "bytes": 890,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-advance-captions.css"
+      ]
+    },
+    {
+      "path": "开发工作区/Lost条件注释首次刷新窄后继-v4/lost-advance-captions.js",
+      "sha256": "c86f0523f2a1df938921875ba0edd5d819de787b17727000ad3b3a3a3503c70c",
+      "bytes": 2888,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-advance-captions.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL迷失时空密谋五源融合分镜-v1/lost-agenda-material-install.js",
+      "sha256": "860d01f76e0f912e8f16741b5d501edb6f2847d4450c07c2732d97c6e0897755",
+      "bytes": 4242,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-agenda-material-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/H48目录退役源与地点正反面审查-v1/lost-catalog-source-guard.js",
+      "sha256": "de78d2953c777869a9a7e8f24a20516a28b78472f68107406edba2f959d8149c",
+      "bytes": 2437,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-catalog-source-guard.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL迷失时空七空地点融合环境-v1/首两空面/lost-empty-2-material-install.js",
+      "sha256": "51cdda93c37a7a55e0d0c629bea5e6d0c5afdc5f8437cd85f1c13bd0bd2e2f2d",
+      "bytes": 3470,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-empty-2-material-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL迷失时空七空地点融合环境-v1/余五空面/lost-empty-5-material-install.js",
+      "sha256": "87faa94033116611b1538db8a7df28eec07d57e04587a113dd5f119002568af4",
+      "bytes": 3526,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-empty-5-material-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL迷失时空未救学生条件融合分镜-v1/lost-failed-students-material-install.js",
+      "sha256": "c3b9ed136205a89b90096f6b1165b7359d46c1adab6ef47c210798fa3953d241",
+      "bytes": 4277,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-failed-students-material-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL-H48三素材严格水合链兼容-v1/lost-first-material-install.js",
+      "sha256": "7e98597c7e6c15134635dbff312290407d2f9289b0dcb3f51f203ac5b71ac13a",
+      "bytes": 4700,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-first-material-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/Lost过场布置与空地图隐藏窄修-v1/lost-immersive-visibility.js",
+      "sha256": "9751f49aff8d6defbf2b86c06255ab31d053e0a696c9dd1e67fa06e37baadd82",
+      "bytes": 1888,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-immersive-visibility.js"
+      ]
+    },
+    {
+      "path": "开发工作区/H48恢复态footer与地图标签窄修-v1/lost-map-compact.readable.css",
+      "sha256": "7e82c0f874c58bb3ebce4c0bc0dac14ad0d9ca289b1e7dddff7b668a16182d23",
+      "bytes": 2251,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-map-compact.css"
+      ]
+    },
+    {
+      "path": "开发工作区/H48恢复态footer与地图标签窄修-v1/lost-map-compact.readable.js",
+      "sha256": "6eeefc13918cec57cd4fc48b3156a203dae188bbc0bfad5d0088e7c1dae6be6f",
+      "bytes": 1247,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-map-compact.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL迷失时空完整现owner原生接续-v1/lost-map-policy.actual-empty-scenes.js",
+      "sha256": "b8d72665d07a9ef8a40a0d4c10f885b56db7340f5ebf6f62fe931347b27f77c3",
+      "bytes": 9805,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-map-policy.actual-empty-scenes.js"
+      ]
+    },
+    {
+      "path": "开发工作区/Lost选播地图DOM隐藏窄后继-v2/lost-map-presentation-dom.css",
+      "sha256": "7aea77ea26d0abed7ce783abc109707cf8f4417bd052d1254f45cc29bfed7a6f",
+      "bytes": 218,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-map-presentation-dom.css"
+      ]
+    },
+    {
+      "path": "开发工作区/Lost选播地图DOM隐藏窄后继-v2/lost-map-presentation-dom.js",
+      "sha256": "8610b464b25ace1c8c8ef4a2fb403e9c4cc5ff47a4fed650a54835464e69c01e",
+      "bytes": 1274,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-map-presentation-dom.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL迷失时空同director界面接续-v2/lost-native-media-guard.js",
+      "sha256": "90808c152ad344038669af826f9b72f25aab8c65571a08b2e8726c11a295e045",
+      "bytes": 1867,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-native-media-guard.js"
+      ]
+    },
+    {
+      "path": "开发工作区/H48恢复态footer与地图标签窄修-v1/lost-native-transport.restored-map.js",
+      "sha256": "63b60b7319a15abb2907131ff7e1086d0b4eaffa171c7dc894c1cff5893bb3ef",
+      "bytes": 9637,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-native-transport.ui.js"
+      ]
+    },
+    {
+      "path": "开发工作区/H48-Lost撤退地点名源一致-v1/lost-native-ui-install.source-card-name.js",
+      "sha256": "6f392869da552c1037ce3dbd50cd6f1778a2bf4d53f234d8be250745d33c6c1f",
+      "bytes": 17368,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-native-ui-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/Lost推进条件与布置简化-v3/lost-paper-ui.readable-tokens.js",
+      "sha256": "60bc3a47feac3628f38ee299d5c269aa649080723d4242ba614510899d7056b2",
+      "bytes": 7328,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-paper-ui.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL迷失时空完整现owner原生接续-v1/lost-planner.native.js",
+      "sha256": "ebf071d0e0ce226a854d56d9bb4da21071da49b46455dd89ec7d5945b5cefd4f",
+      "bytes": 9588,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-planner.native.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL迷失时空R1归来村民融合分镜-v1/lost-r1-ending-material-install.js",
+      "sha256": "7e595b1f4a24f06e0543d99d6ad2733587bfd74bc816e240f01ac7733cb1dc92",
+      "bytes": 4195,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-r1-ending-material-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL迷失时空R2村民山顶融合分镜-v1/lost-r2-ending-material-install.js",
+      "sha256": "3144d67e28d3bc883ed1e4ea02888f766498a46810b1e6e6064cad4c6e874d66",
+      "bytes": 4195,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-r2-ending-material-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL迷失时空R3撕裂终局融合分镜-v1/lost-r3-ending-material-install.js",
+      "sha256": "41114237a5de643c447cb302ce0b4d54656ebe44086258322fccc5c97ac670b9",
+      "bytes": 4212,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-r3-ending-material-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL迷失时空迷失与R4精确复用分镜-v1/lost-reuse-ending-material-install.js",
+      "sha256": "770819ce9f087b8003602f821468a44cc845d894ef82d89427e079297511d22c",
+      "bytes": 4328,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-reuse-ending-material-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL迷失时空地点首访朗读-v3/lost-room-arrival-install.js",
+      "sha256": "e7860b1bc4ab8201b8bc6fdd7901e018ea0ed515367b13c554f72a2a8a008794",
+      "bytes": 701,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-room-arrival-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL迷失时空地点首访朗读-v3/lost-room-arrival.js",
+      "sha256": "0f29ff3198c3dbdf066ad7d3cac0d7d2ecca66b8bd9751b3bf5918e40f09c566",
+      "bytes": 4694,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-room-arrival.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL迷失时空三地点背叙事共享融合镜-v1/lost-room-backs-material-install.js",
+      "sha256": "6e7501081095eb32dc791dffd30fe454fe6c63109b70d54a3fcda54a64cfdd1f",
+      "bytes": 4261,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-room-backs-material-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL迷失时空献祭姓名条件融合分镜-v1/lost-sacrificed-names-material-install.js",
+      "sha256": "08b2b57682eeaa29d03ab333c6ea141f1abf140d6a59c9f85b0ebabf4e8290d9",
+      "bytes": 4291,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-sacrificed-names-material-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL迷失时空地点首访朗读-v3/lost-source-driver.arrival.js",
+      "sha256": "af08e192b8a6bd6b188e6019993858890ddd8202d63412ad6408c74b02bdb79c",
+      "bytes": 14738,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-source-driver.native.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL迷失时空批准原位源注册-v1/lost-stale-gen-guard.js",
+      "sha256": "02236f6d737eff633140f78c9c20975b5ee7d62b2082834f212eab7e4a0884d1",
+      "bytes": 471,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost-stale-gen-guard.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL迷失时空32源默认与稀疏声景-v1/lost32-native-soundscape-install.js",
+      "sha256": "afd8c6f11e585ef4b1e7e20fc34649a969005df1a41396fd4dfe9dca3d92cc13",
+      "bytes": 5512,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "lost32-native-soundscape-install.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/map-direction-hints.js",
+      "sha256": "fc6707eaacaf47731898ee83d9966f6891f1f7af673ea0cd2c4d2e5e9eb0b834",
+      "bytes": 10001,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "map-direction-hints.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/mobile-fullscreen.css",
+      "sha256": "fb62fd09c69b179a910a9a237944e445ae71f107fe994ac72114c31fb7d2010c",
+      "bytes": 2271,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "mobile-fullscreen.css"
+      ]
+    },
+    {
+      "path": "氛围伴侣/mobile-fullscreen.js",
+      "sha256": "8fea572d7cc40ba43d8e18635b9c5962a5cbcdc14e7d64b7f7e8b845d4f96171",
+      "bytes": 3195,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "mobile-fullscreen.js"
+      ]
+    },
+    {
+      "path": "开发工作区/博物馆两空面环境停留-v1/museum-empty-hall-visual.js",
+      "sha256": "0fee1b32dece3ac4b3cfaf6a10572ee0424d53837d1d956e4a7dee2043ca293a",
+      "bytes": 2434,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "museum-empty-hall-visual.js"
+      ]
+    },
+    {
+      "path": "开发工作区/博物馆现owner双轴原生接续-v1/museum-hold-policy.js",
+      "sha256": "7d61be33393be93a1f2857c5f6111b20f1515a52ec2aa88a1ad6ee5b12037712",
+      "bytes": 2527,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "museum-hold-policy.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/museum-map-state.js",
+      "sha256": "fdef6a12e5395a4d274fb2264f2d8cabb47067bf41c0c9888d6c4e6fff5e4052",
+      "bytes": 3828,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "museum-map-state.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL博物馆现native稀疏声景-v1/museum-native-defaults-install.js",
+      "sha256": "b64dd975d089d776b3d705e7918226eaeba558e95276799e4aab9ba389717070",
+      "bytes": 3625,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "museum-native-defaults-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL博物馆外部纸面冷载-v1/museum-native-handoff-bootstrap.cold-paper.js",
+      "sha256": "3fd82d45b28298808a1988ea2f6529a8f320da6a1f5f921aef76d6035ff58193",
+      "bytes": 4930,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "museum-native-handoff-bootstrap.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL博物馆32固定N同owner接续-v1/museum-native-literal-foley-install.js",
+      "sha256": "1642d8e10186f8f6fdcffa1d05db0494901820cbeba1df50e437c828fe3151a6",
+      "bytes": 3974,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "museum-native-literal-foley-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL首三章短确认原owner接续-H61-v1/museum-native-source-runtime.human-paper.js",
+      "sha256": "5609bca57030f5481180b39148da0a8146ee81e21d9d65b367c0669ba4a51956",
+      "bytes": 15815,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "museum-native-source-runtime.js"
+      ]
+    },
+    {
+      "path": "开发工作区/博物馆现owner双轴原生接续-v1/museum-presentation-planner.js",
+      "sha256": "e1be098facafd40d66b6e80dc134172838bcbb5d1941a3502d210d8af4388a97",
+      "bytes": 6510,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "museum-presentation-planner.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL博物馆R1准备镜真实新C接续-v1/museum-R1-prepared-board-install.js",
+      "sha256": "af4be292bbcc077cfec065cd2d593423e27377c7e33313c5336be00402e7ac4a",
+      "bytes": 3261,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "museum-R1-prepared-board-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/博物馆现owner双轴原生接续-v1/museum-step-runner.native.js",
+      "sha256": "f9f52731e98638c97825e83e5ed0a53d2f215460b80a9da5a8ecd835c4cb213e",
+      "bytes": 14353,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "museum-step-runner.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/offline-rules.js",
+      "sha256": "d8e48d5abfa62e0384c5aefb782e88a9a65b66b8e1fa6dc053d110b0f9a205ff",
+      "bytes": 3347,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "offline-rules.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL开场补镜可见集成-H47-v1/opening-empty-map.css",
+      "sha256": "d20e7959b91af8e71d278e0ff446796d10feb6bcdf0687478625a3ca3a33eac7",
+      "bytes": 223,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "opening-empty-map.css"
+      ]
+    },
+    {
+      "path": "氛围伴侣/player-features.js",
+      "sha256": "d06c3f73870ac893fa8c6be9b5f86e42c07d3e639017cad833e8a57a168e079e",
+      "bytes": 391,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "player-features.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/player-updates.js",
+      "sha256": "88ec785ec96ef981da8aae1d0d1675dd269f338a8b7c6feb6b57665bd04929a4",
+      "bytes": 3390,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "player-updates.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/preparation-entry-visibility.css",
+      "sha256": "2d5bee593b864657c8810e0d225b4a94440d2bbe5936839aad8612af4ad896a8",
+      "bytes": 59,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "preparation-entry-visibility.css"
+      ]
+    },
+    {
+      "path": "氛围伴侣/preparation-entry-visibility.js",
+      "sha256": "854f16491cd6522757c21d5a93a3ec33c8ea2528d170465befe258f1746a1f24",
+      "bytes": 3103,
+      "scopes": [
+        "H62"
+      ],
+      "urls": [
+        "preparation-entry-visibility.js"
+      ]
+    },
+    {
+      "path": "开发工作区/Core分镜原生只读观测-v1/preparation-native-status.js",
+      "sha256": "094d84bbca3a26a6439e0e838a4451f7a7593b1d00ed343128aed451cce3e75e",
+      "bytes": 5344,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "preparation-native-status.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/presentation-controls.css",
+      "sha256": "c9c3f8b61b8ab372f46613dea95a43d8e591d80feeee0125e0ae01c87189c1cb",
+      "bytes": 2780,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "presentation-controls.css"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL列车横向地图与布置简化-v1/presentation-controls.approved-empty.js",
+      "sha256": "39ed6bd146f019e2c865a55c6d4fcded78636eca74ae4df69815f808058578e1",
+      "bytes": 8597,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "presentation-controls.js"
+      ]
+    },
+    {
+      "path": "开发工作区/百赌现owner双轴原生接续-v1/presentation-step-runner.js",
+      "sha256": "3eb3af66124592d9e0677abc190513516e5cde7908eb4561b2f8e0ccd75569fd",
+      "bytes": 9276,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "presentation-step-runner.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/progression-ui.js",
+      "sha256": "cf006e9bb2196bf95e9922bbb0cb5b1480b4bd3da9dd9fee81c7ac502c250c4b",
+      "bytes": 8409,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "progression-ui.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/prologue-source-soundscape-v2.js",
+      "sha256": "6daf8bc05ca49f61019ed78443c8a9471d19247196538829eec6b6dec79fb26e",
+      "bytes": 7746,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "prologue-source-soundscape-v2.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/responsive-map.css",
+      "sha256": "f26a54b06dd4a372693cfd2687ab4085de9b044fd592d3f846139c2f74c078fb",
+      "bytes": 937,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "responsive-map.css"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL毁灭之地任意章原owner纸面入口-v1/restart-game.doom-explicit-paper-title.js",
+      "sha256": "a9ab84db87bc29f23e2fbcd8b471b2cd14af5d502c31a9fcb4e7cd09ed0244d4",
+      "bytes": 14416,
+      "scopes": [
+        "H62"
+      ],
+      "urls": [
+        "restart-game.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/restart-title.css",
+      "sha256": "d46948162f9dc0b581e445ce701b5455aa19b84b56c93b2448b0f476d74ea0ad",
+      "bytes": 1019,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "restart-title.css"
+      ]
+    },
+    {
+      "path": "氛围伴侣/role-icons-runtime.css",
+      "sha256": "b621d1d0b7a3ca4714f5b43dfa90238fe6fbe5e69a350a6b47055e7d0ca1d57f",
+      "bytes": 380,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "role-icons-runtime.css"
+      ]
+    },
+    {
+      "path": "氛围伴侣/role-icons.js",
+      "sha256": "dda37aaeb64e254c0527dff816b2ae28373bd8b6246ffd83cbbb1f802503899d",
+      "bytes": 6148,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "role-icons.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL固定开场与迷失首批聚合-H48-v1/ROOT-H48-lost-source-evidence.js",
+      "sha256": "96d9cf12df2da818c4805f81545a4d0143bc5702f6ca3d29c17d3060f03d88af",
+      "bytes": 2229,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "ROOT-H48-lost-source-evidence.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL百赌融合固定声-H51-v1/ROOT-H51-readonly-evidence.js",
+      "sha256": "c93e4fbb28464dd0eea062e83e7a9c9b6ab77cd519771bdd5e7a4394e91a9aa3",
+      "bytes": 2250,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "ROOT-H50-readonly-evidence.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL课外原生顺序联调-v1/ROOT-现音效池被动事件证据-v2-结束清理.js",
+      "sha256": "26bf08439f0099fa9c311b64fccf1b1ad09bb7b4e8b0ea7b751755208b1980a0",
+      "bytes": 2047,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "ROOT-现音效池被动事件证据.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/scene-audio-details.js",
+      "sha256": "e710d9f0b51165b1f407fde0e56efb0e847c84544648b2ceb239836b86fd3b48",
+      "bytes": 1911,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "scene-audio-details.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/scene-decision.css",
+      "sha256": "9b77ad148d5141ec3e3768573b1bd9f9e1933aaf4e287f9184b2e97b02270d99",
+      "bytes": 2478,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "scene-decision.css"
+      ]
+    },
+    {
+      "path": "氛围伴侣/scene-decision.js",
+      "sha256": "1bfc8a1146f26336ddcd900807a2387c69d1b91841063827b403931bd30e6645",
+      "bytes": 3809,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "scene-decision.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL课外六修订稀疏Foley接续-v1/extra-six-literal-scene-effects-runtime.js",
+      "sha256": "55a79e5f03aa9ca2c8e84bad3d71ae2dcf3a4fe235732bde822726ebc03086ad",
+      "bytes": 2236,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "scene-effects-runtime.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/scene-map.css",
+      "sha256": "0c07a651eb4c1f46492f92944d793e38303327f5e7b836b784989ce777e94f1f",
+      "bytes": 10820,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "scene-map.css"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL毁灭地图原位接续ROOT-v1/scene-map.provider-visibility.js",
+      "sha256": "49e2a83dbd944e7746ff80f00a87c46cbe87510c3094b0b6b9d9c98890a7ad1b",
+      "bytes": 44718,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "scene-map.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/scene-music-presets.js",
+      "sha256": "2b4a14398034ac7c9a44ef493164a73573e9db7e8c43cdbd3e43019825a91f3f",
+      "bytes": 9268,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "scene-music-presets.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/seamless-audio.js",
+      "sha256": "2068d900513a9582263ce16a29f33162aa7973068335766db87f7e6009666851",
+      "bytes": 1986,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "seamless-audio.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/selfmade-policy.js",
+      "sha256": "382999e5ed0d7fab7a1f646871c9d262741237a5bfb2b16ed23b3cae290c3c23",
+      "bytes": 475,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "selfmade-policy.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/session-cast.css",
+      "sha256": "6fa15c7a1630b793a53022bb3a6bc4ebb672cbeb3f5491feaea973c145072498",
+      "bytes": 5748,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "session-cast.css"
+      ]
+    },
+    {
+      "path": "氛围伴侣/source-branch-guards.js",
+      "sha256": "0c5e55736f67d5e8557634caea64e6e95380cba7d74d5d71119c8f3443b83adf",
+      "bytes": 905,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "source-branch-guards.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/source-opening-completion.js",
+      "sha256": "09087ada460ea925a42b12fffbfba987c558f067e490bde3c19587743d0c76a0",
+      "bytes": 5708,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "source-opening-completion.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL课外73字开场最小接续-v3/source-opening-cursor.js",
+      "sha256": "99e419499ffdf81299b06c5693a1983a1dbc5ba59e10477520b0d97258356879",
+      "bytes": 6264,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "source-opening-cursor.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/story-graph-entry.js",
+      "sha256": "c6522b6e2ab3fd061eb873c40c3e82b428159bb06609db8be4a2af4734fe8a5c",
+      "bytes": 277,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "story-graph-entry.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL真词Foley停顿后运行时窄继承-v1/literal-token-start-storyboard-runtime.js",
+      "sha256": "4f93da74d71d068f2033d33858ad7ce4cb4eeb961675795d2302268cd0e1c0ee",
+      "bytes": 22162,
+      "scopes": [
+        "H62"
+      ],
+      "urls": [
+        "storyboard-runtime.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/study-quiet-policy.js",
+      "sha256": "55289e1f453be033df02c34931a47c775bf89cc75ed57ebbd2c4beb29cc0de81",
+      "bytes": 1342,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "study-quiet-policy.js"
+      ]
+    },
+    {
+      "path": "开发工作区/H48字幕行首标点禁则-v1/subtitle-linebreak-kinsoku.js",
+      "sha256": "3fe6820748fdaa9f98c6b45d95db314515ed14abadb47311cf9e8350d8c1189d",
+      "bytes": 1293,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "subtitle-linebreak-kinsoku.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL幸存者批准源与同owner日志选择-v1/survivors-actual-log-selector.js",
+      "sha256": "56b31284ed0eb3e09247cc39d9bb6b4401de4dd13a750b3acbfe582b6359dac4",
+      "bytes": 1798,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "survivors-actual-log-selector.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL幸存者六段现owner原生接续-v1/survivors-native-handoff.js",
+      "sha256": "ad679e86e2dbeba44ec3e34b3eea116cb21359a3e27820e103dabc9a859bf991",
+      "bytes": 11840,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "survivors-native-handoff.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL幸存者六段现owner原生接续-v1/survivors-planner.native.js",
+      "sha256": "e52723aa76ad5cf23b238a31b1b97f145bbe5a9c0da19989ec982bfd63b3c0fe",
+      "bytes": 3689,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "survivors-planner.native.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL幸存者六段现owner原生接续-v1/survivors-source-driver.native.js",
+      "sha256": "90658cadab94e26e6e8cae9a0087cd63bd3eb467e6e6de1b98da8f9f289a8217",
+      "bytes": 5394,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "survivors-source-driver.native.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/table-state-facts.js",
+      "sha256": "13990de640ca86372564dc2f8f999d178b5d615b1e5dfcf84b354ba4e6f3cafb",
+      "bytes": 20997,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "table-state-facts.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/title-credit.css",
+      "sha256": "7dda2cf56656095571e3d4a7a8711b50a399c4c7bb294a7206b31a64d80b92d9",
+      "bytes": 1373,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "title-credit.css"
+      ]
+    },
+    {
+      "path": "氛围伴侣/title-credit.js",
+      "sha256": "348f8086abe1f2da9c3dcbce1d1683db7c8212906660f9970c02e5fc4c8a28f4",
+      "bytes": 766,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "title-credit.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/title-screen.css",
+      "sha256": "28d7532941d66f8ae52f44a713f1e518956c39bc20d6b227474e13c93f63b13d",
+      "bytes": 7772,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "title-screen.css"
+      ]
+    },
+    {
+      "path": "开发工作区/公网首页在线与离线下载UX-v2/title-screen.js",
+      "sha256": "ffdb9a9799b7105415c0878b0cf2d4fa0cf42fd9ccafb89865cd78cbb914e042",
+      "bytes": 9479,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "title-screen.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL未见者余30场原native素材接续-v1/unseen-empty-location-visual.js",
+      "sha256": "9c403f6b0501b2c36b97ae25579f43ca31bc949bf9076793a2694cb7ae2f7039",
+      "bytes": 9388,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "unseen-empty-location-visual.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL未见者找牌与空面提示窄后继-v1/unseen-initial-entry-bootstrap.ux.js",
+      "sha256": "010eeabe76feccb829762c8799ce04dab043ed0a4e64451a503f4fcfb2161adc",
+      "bytes": 10038,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "unseen-initial-entry-bootstrap.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL未见者准备与原位源接续-v1/unseen-map-policy.native.js",
+      "sha256": "e6a656ce95152cdd6f7a8e8214035cf3432cc6bc00fb306fd7a74603f89cf8e3",
+      "bytes": 15666,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "unseen-map-policy.native.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL未见者34源稀疏声景-v1/unseen-native-defaults-install.js",
+      "sha256": "89da5af2cf8da63db2e8be10d790043c48128bd9ed6eab46cfadf39f744b9957",
+      "bytes": 3154,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "unseen-native-defaults-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL未见者找牌与空面提示窄后继-v1/unseen-native-handoff.ux.js",
+      "sha256": "2849c0b0bb064080863e98cbeefb75e115a159c695110d883457e37da319fd92",
+      "bytes": 26385,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "unseen-native-handoff.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL未见者34源稀疏声景-v1/unseen-native-literal-foley-install.js",
+      "sha256": "c1def872c9aa7665fd913623818411e5d73bc0c9823d342a1dd6d901b5f044ba",
+      "bytes": 4204,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "unseen-native-literal-foley-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL未见者地图艺术与直线提示ROOT-v1/unseen-native-map.art-v2.css",
+      "sha256": "7f189350b4f03f5d5405cf9dec8ec506011f1d4a71a57c15955247b4540a798a",
+      "bytes": 2617,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "unseen-native-map.css"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL未见者完整现owner原生接续-v2/unseen-planner.native.js",
+      "sha256": "cb15a0c6a52ea0940f41aae9c90bb41f41bb217dbc71ea7c2dcdb4d323f37f67",
+      "bytes": 6868,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "unseen-planner.native.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL未见者完整现owner原生接续-v2/unseen-source-driver.native.js",
+      "sha256": "29b8346aabc384ced2711feda40f197557f862ace60fc8f360bee084594ba844",
+      "bytes": 12183,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "unseen-source-driver.native.js"
+      ]
+    },
+    {
+      "path": "氛围伴侣/voice-timing.js",
+      "sha256": "7ddc413dc06f158c5e8719131ae1d5f1ffe007492ba091de5aa8e533007b3148",
+      "bytes": 2357,
+      "scopes": [
+        "H62",
+        "PTC-independent"
+      ],
+      "urls": [
+        "voice-timing.js"
+      ]
+    },
+    {
+      "path": "开发工作区/博物馆直入与迷雾整合-H62-v1/app-checkpoint62/诡镇氛围伴侣.html",
+      "sha256": "cde1c6535f6529bebc669b4b9e4bd2d030692269166f1457f507ff720f459d11",
+      "bytes": 29531,
+      "scopes": [
+        "H62"
+      ],
+      "urls": [
+        "诡镇氛围伴侣.html"
+      ]
+    },
+    {
+      "path": "开发工作区/博物馆直入与迷雾整合-H62-v1/app-user62/诡镇氛围伴侣.html",
+      "sha256": "773705ef18e4ada4fe883a892becc98d3636ce5b54aa595d9535bcb3f6d3f1c3",
+      "bytes": 29698,
+      "scopes": [
+        "H62-user"
+      ],
+      "urls": [
+        "诡镇氛围伴侣.html"
+      ]
+    },
+    {
+      "path": "开发工作区/博物馆直入与迷雾整合-H62-v1/serve_checkpoint62.py",
+      "sha256": "3371eb2a3b0071a72d900318489b7ae9f9a1ea3a395c15ae9ff509e319471057",
+      "bytes": 1328,
+      "scopes": [
+        "H62-launch-build",
+        "local-python-import-or-tool-dependency"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/博物馆直入与迷雾整合-H62-v1/build_candidate62.py",
+      "sha256": "a71eb2d832f11cc08effc5338ce0dcb2029b7af918e99f7b03e8cf3cbc364d77",
+      "bytes": 7393,
+      "scopes": [
+        "H62-launch-build"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/博物馆直入与迷雾整合-H62-v1/freeze_candidate62.py",
+      "sha256": "55b58dc4efd6d3da0ef57d5778796dba335b34b51c63a33501e5ea7a8938e0a6",
+      "bytes": 1567,
+      "scopes": [
+        "H62-launch-build"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/PTC双章原owner独立组合预览候选-v1/core-chapter-preparation-bootstrap.ptc-H61.js",
+      "sha256": "a859dfd77f875f2975d16ad08da0f6fda93ded5a636af35f1822ba6207a64159",
+      "bytes": 7308,
+      "scopes": [
+        "PTC-independent"
+      ],
+      "urls": [
+        "core-chapter-preparation-bootstrap.js"
+      ]
+    },
+    {
+      "path": "开发工作区/PTC双章原owner独立组合预览候选-v1/dwl-extra-progression.ptc-H61.js",
+      "sha256": "d26d890050d829eb77e2fb512d5d461b49b37d98929698951cb8f6d95c1d85b7",
+      "bytes": 115936,
+      "scopes": [
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-extra-progression.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL首三章短确认原owner接续-H61-v1/dwl-museum-map-provider.human-paper.js",
+      "sha256": "f63c049ab63e6265b41b054f6b046548782bf7052c9d7a6fac577a3e46766a50",
+      "bytes": 23314,
+      "scopes": [
+        "PTC-independent"
+      ],
+      "urls": [
+        "dwl-museum-map-provider.js"
+      ]
+    },
+    {
+      "path": "开发工作区/PTC双章原owner独立组合预览候选-v1/framework-version.preview.js",
+      "sha256": "4f1fa4afccc4e37f9ca16f5e857c4056a0fc973b7931c8a70d89e4c8df6cd71d",
+      "bytes": 160,
+      "scopes": [
+        "PTC-independent"
+      ],
+      "urls": [
+        "framework-version.js"
+      ]
+    },
+    {
+      "path": "开发工作区/DWL课外中央迷雾原地图事实窄修-H58-v1/immersive-controls.campus-and-house-actual-fog.js",
+      "sha256": "a79a4082b22bc02bf4e580a88aebfdbfee1e542ed5339226f35413355b8b6031",
+      "bytes": 40107,
+      "scopes": [
+        "PTC-independent"
+      ],
+      "urls": [
+        "immersive-controls.js"
+      ]
+    },
+    {
+      "path": "开发工作区/PTC双章原owner独立组合预览候选-v1/preparation-entry-visibility.ptc-H61.js",
+      "sha256": "403ddd33706f54c166d60b32a1ec273b101b4638985e9be5d5e2b64e58fb6e3a",
+      "bytes": 3229,
+      "scopes": [
+        "PTC-independent"
+      ],
+      "urls": [
+        "preparation-entry-visibility.js"
+      ]
+    },
+    {
+      "path": "开发工作区/PTC双章原owner独立组合预览候选-v1/restart-game.ptc-H61.js",
+      "sha256": "af37512a11d298d8c31a8e08159572d2574a5b4e2a5e4924f9c2ac9419dcaa33",
+      "bytes": 14870,
+      "scopes": [
+        "PTC-independent"
+      ],
+      "urls": [
+        "restart-game.js"
+      ]
+    },
+    {
+      "path": "开发工作区/PTC39真实C融合分镜原owner接续-v1/storyboard-runtime.ptc-physical-prefix.js",
+      "sha256": "46db239e54fd44eff43266e806b7d46d759e53db6937015ff24011ce886a4633",
+      "bytes": 23892,
+      "scopes": [
+        "PTC-independent"
+      ],
+      "urls": [
+        "storyboard-runtime.js"
+      ]
+    },
+    {
+      "path": "开发工作区/PTC双章原owner独立组合预览候选-v1/app/诡镇氛围伴侣.html",
+      "sha256": "84b64f125ddb5b7d249a2af3c273e4b2c3a2d5cc6131e3fd9e8a001303ede256",
+      "bytes": 30340,
+      "scopes": [
+        "PTC-independent"
+      ],
+      "urls": [
+        "诡镇氛围伴侣.html"
+      ]
+    },
+    {
+      "path": "开发工作区/PTC谢幕R2新59秒真实C融合板窄后继-v1/ptc-native-fused-board-install.js",
+      "sha256": "683d9199dc97867ef074a27d4fa22d69049af2ae64824f888902682b28e9a584",
+      "bytes": 5178,
+      "scopes": [
+        "PTC-independent"
+      ],
+      "urls": [
+        "ptc-native-fused-board-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/PTC序章谢幕原owner接续-v1/ptc-curtain-progression.native.js",
+      "sha256": "8ea8f2cce866e554c9c6492727dc3b28ae58b17c45a691311b8a374d0f5fbd32",
+      "bytes": 11433,
+      "scopes": [
+        "PTC-independent"
+      ],
+      "urls": [
+        "ptc-curtain-progression-native.js"
+      ]
+    },
+    {
+      "path": "开发工作区/PTC序章谢幕原owner接续-v1/ptc-native-bridge.js",
+      "sha256": "c1bcae7fca454fa8e1853a7cb841e8533e72d83f79f4207ae2b35c6a81b21453",
+      "bytes": 7113,
+      "scopes": [
+        "PTC-independent"
+      ],
+      "urls": [
+        "ptc-native-bridge.js"
+      ]
+    },
+    {
+      "path": "开发工作区/PTC序章谢幕原owner接续-v1/ptc-native-ui-install.js",
+      "sha256": "fabe12c4ba9a5e3cb19e9531e66b4f8d4a727e14a4cc272ce6685a47b0062a51",
+      "bytes": 24587,
+      "scopes": [
+        "PTC-independent"
+      ],
+      "urls": [
+        "ptc-native-ui-install.js"
+      ]
+    },
+    {
+      "path": "开发工作区/PTC序章谢幕原owner接续-v1/ptc-native-map.css",
+      "sha256": "cac587e102f1faf7aa924254b0e72f0909ae570547d220723e9c4ce63250286c",
+      "bytes": 1248,
+      "scopes": [
+        "PTC-independent"
+      ],
+      "urls": [
+        "ptc-native-map.css"
+      ]
+    },
+    {
+      "path": "开发工作区/扩展后续源审/地图运行时接入-v2-PTC/ptc-curtain-state.js",
+      "sha256": "1823753e4a60ab75aabe5da9da2e7820817d82cd3aba1f56a4b1d0adf509f3a1",
+      "bytes": 5818,
+      "scopes": [
+        "PTC-independent"
+      ],
+      "urls": [
+        "ptc-curtain-state.js"
+      ]
+    },
+    {
+      "path": "开发工作区/PTC双章原owner独立组合预览候选-v1/lastking-preview-readiness-gate.js",
+      "sha256": "1221c0af115443fe3f33e98b761ad2cb794ba53984dec2cb5c9972c98c2bd9fa",
+      "bytes": 875,
+      "scopes": [
+        "PTC-independent"
+      ],
+      "urls": [
+        "lastking-preview-readiness-gate.js"
+      ]
+    },
+    {
+      "path": "开发工作区/PTC双章原owner独立组合预览候选-v1/app-user/诡镇氛围伴侣.html",
+      "sha256": "c8874e1901da4daa6c59e05eabdcdfcb1558d58ad8b3b87a4d6bc98bba76abef",
+      "bytes": 30533,
+      "scopes": [
+        "PTC-independent-user"
+      ],
+      "urls": [
+        "诡镇氛围伴侣.html"
+      ]
+    },
+    {
+      "path": "开发工作区/PTC双章原owner独立组合预览候选-v1/serve_ptc_preview.py",
+      "sha256": "eab9f651a668000d5b7783eeebf5a7498f87233e9a6a5b0d37e2938da5528e3a",
+      "bytes": 1209,
+      "scopes": [
+        "PTC-independent-launch-build",
+        "local-python-import-or-tool-dependency"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/PTC双章原owner独立组合预览候选-v1/build_preview.py",
+      "sha256": "90abd9aa94c46e1106dcd65299ca581841d30bd098e80e9b9d9ff27f1d741072",
+      "bytes": 9396,
+      "scopes": [
+        "PTC-independent-launch-build"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/PTC双章原owner独立组合预览候选-v1/derive_four_owners.py",
+      "sha256": "5c4ba55f3daf34a3a4eaced0d60954614edaa021373eadacca600534df2f1e9a",
+      "bytes": 3542,
+      "scopes": [
+        "PTC-independent-launch-build"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/首三章短确认整合-H61-v1/serve_checkpoint61.py",
+      "sha256": "c18c9d532a733d8a5faa9e8bc5d38ba55ae9e80cbfcfffe5b34de7547da48cb3",
+      "bytes": 1374,
+      "scopes": [
+        "local-python-import-or-tool-dependency"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/校园地图与地点限制整合-H60-v1/serve_checkpoint60.py",
+      "sha256": "5a06405c2b0e2e3039398e55d7f953bd3e9199c2e514fc72e0d197e28806069d",
+      "bytes": 1383,
+      "scopes": [
+        "local-python-import-or-tool-dependency"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/百赌地图短确认与课外迷雾整合-H59-v1/serve_checkpoint59.py",
+      "sha256": "96aec6a65cd906382fce40cd7ed63242b4ae8a7496adeeec682f89cabe9202a8",
+      "bytes": 1371,
+      "scopes": [
+        "local-python-import-or-tool-dependency"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/百赌迷雾与VIP图标整合-H58-v1/serve_checkpoint58.py",
+      "sha256": "3e0f9e3a7c25ea0de5c1e929a9d3aa7ebf287c804106b2ce5151a001b070943d",
+      "bytes": 1377,
+      "scopes": [
+        "local-python-import-or-tool-dependency"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/DWL百赌揭示与后门同源修复-H57-v1/serve_checkpoint57.py",
+      "sha256": "16be1f9746dedd6b1fd51b25e6447b592cf3eb32f1c4c508b371831ba2613ca2",
+      "bytes": 1374,
+      "scopes": [
+        "local-python-import-or-tool-dependency"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/DWL后续入口与三房间细镜-H56-v1/serve_checkpoint56.py",
+      "sha256": "9387a6c01e5b50e27abcb35893b598f7fbc0dfbcaf2cdc8ce9c4d7343626d84b",
+      "bytes": 1368,
+      "scopes": [
+        "local-python-import-or-tool-dependency"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/DWL顶部规则提示去重-H53-v1/serve_checkpoint53.py",
+      "sha256": "574bbc11df76a38c50d106101574242846cd253a094db2258be1241bda56ba2f",
+      "bytes": 1383,
+      "scopes": [
+        "local-python-import-or-tool-dependency"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/DWL博物馆固定声与独立章节入口-H52-v1/serve_checkpoint52.py",
+      "sha256": "8f1b4e8c02a4168525bd487d8f7cc03ec421a275fcfe7e9747daba1fdd1a576d",
+      "bytes": 1365,
+      "scopes": [
+        "local-python-import-or-tool-dependency"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/DWL百赌融合固定声-H51-v1/serve_checkpoint51.py",
+      "sha256": "556e2d05fa8ed625fa12319ea6efd0bd8d0dc8a3b8a9675cddde455ed10616f3",
+      "bytes": 1352,
+      "scopes": [
+        "local-python-import-or-tool-dependency"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/DWL课外固定声与真实音效-H50-v1/serve_checkpoint50.py",
+      "sha256": "0b5e2505ff8b8f95374d706fb6f88d205142cd6288d888ee82e613971ebb3924",
+      "bytes": 1114,
+      "scopes": [
+        "local-python-import-or-tool-dependency"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/DWL列车固定声与地图整合-H49-v1/serve_checkpoint49.py",
+      "sha256": "d28a999624872f6b6881de6d538c25d60e19de2e3736418cd3b6c514b67972ec",
+      "bytes": 1137,
+      "scopes": [
+        "local-python-import-or-tool-dependency"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/DWL固定开场与迷失首批聚合-H48-v1/serve_checkpoint48.py",
+      "sha256": "2a61614811d6f5f8f9f27e91e866e575d7ac5ed50923d14d72e1d483c1818e06",
+      "bytes": 1330,
+      "scopes": [
+        "local-python-import-or-tool-dependency"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/PTC双章原owner独立组合预览候选-v1/run_rebased_native_module.cjs",
+      "sha256": "920b7f6eb6235c3d9465a0719b6ab1fc3443b50685e73c3839cb2221cbcdcd51",
+      "bytes": 987,
+      "scopes": [
+        "current-verification-tool"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/PTC双章原owner独立组合预览候选-v1/test_preview_composition.cjs",
+      "sha256": "a0d59d791e648f8dc9d2a7c45c147e3ffd0a7eec1b9057f4fe087016e75c4f2d",
+      "bytes": 4892,
+      "scopes": [
+        "current-verification-tool"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/PTC双章原owner独立组合预览候选-v1/verify_preview_readonly.cjs",
+      "sha256": "3a8b8ae5294e42218af8d1b06ada8acf9baffbcbac57b9b72f24a03556bfc743",
+      "bytes": 1737,
+      "scopes": [
+        "current-verification-tool"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/PTC79双静态声表原刷新接续-v2/make_reference_wiring.cjs",
+      "sha256": "dd4d56bb019e3140cd5257d678cb0471175a109bd240bc21b0af2167faf37f7e",
+      "bytes": 2914,
+      "scopes": [
+        "current-verification-tool"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/PTC79双静态声表原刷新接续-v2/probe_setup.cjs",
+      "sha256": "5f87f29048cc0298d4ccdc7cd1905397d09b5b34e51fd2b5978ed2867a9ecdd1",
+      "bytes": 614,
+      "scopes": [
+        "current-verification-tool"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/PTC79双静态声表原刷新接续-v2/setup_composed_owner.cjs",
+      "sha256": "c0d5f12406210173e1128d8cfa0ceb10f5ac98555588999bb5e4870a09ca4bbe",
+      "bytes": 862,
+      "scopes": [
+        "current-verification-tool",
+        "verification-helper-dependency"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/PTC79双静态声表原刷新接续-v2/test_actual_refresh_owners.cjs",
+      "sha256": "90df87782a1cfb84fafb458c1751f6a0fe2cf8eb80c026cd4d6beab9ff2946aa",
+      "bytes": 9143,
+      "scopes": [
+        "current-verification-tool"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/PTC79双静态声表原刷新接续-v2/verify_static_readonly.cjs",
+      "sha256": "bd28335e19a497ce6fbe27e9a74c92562915f33d3cc40203bc0be4c6527f3ff7",
+      "bytes": 2585,
+      "scopes": [
+        "current-verification-tool"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/首三章短确认整合-H61-v1/run_one_report_isolated.cjs",
+      "sha256": "e83f10070c5a849c80664c40de034228dcda99eacda75de0198d412d7850e266",
+      "bytes": 1873,
+      "scopes": [
+        "current-verification-tool"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/博物馆中央迷雾与原抽屉身份窄接-v3/build_candidate.cjs",
+      "sha256": "49d64901d1b3ae9b45fe1686b125c9bf350c436b12d57aa0ab7c34e547896a65",
+      "bytes": 2635,
+      "scopes": [
+        "current-verification-tool",
+        "verification-helper-dependency"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/博物馆中央迷雾与原抽屉身份窄接-v3/fixture_fog.cjs",
+      "sha256": "46f3fb5f374c5d764ee71ebafc752de245e42546e9fc1b809f164f4117097b53",
+      "bytes": 1507,
+      "scopes": [
+        "current-verification-tool",
+        "verification-helper-dependency"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/博物馆中央迷雾与原抽屉身份窄接-v3/fixture_restore.cjs",
+      "sha256": "92a0067b28176749388b50177659f9e0aa917d4cd4fd469162ed1d9911c09939",
+      "bytes": 2461,
+      "scopes": [
+        "current-verification-tool",
+        "verification-helper-dependency"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/博物馆中央迷雾与原抽屉身份窄接-v3/test_fog.cjs",
+      "sha256": "567c5d8db3892eac054228e8c45bdd54f29ea8db51e11c5646d6bb31914be485",
+      "bytes": 11519,
+      "scopes": [
+        "current-verification-tool",
+        "verification-helper-dependency"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/博物馆中央迷雾与原抽屉身份窄接-v3/verify_delta.cjs",
+      "sha256": "d021990f1ea1814ceedcfd6eea9853a5410b7f43bed74c5ef082e250e5937b84",
+      "bytes": 2285,
+      "scopes": [
+        "current-verification-tool",
+        "verification-helper-dependency"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/博物馆中央迷雾与原抽屉身份窄接-v3/freeze_candidate.cjs",
+      "sha256": "44acc0b9c08fbdfbded868fc3b8d6ea46594dc121de3e9e96855a64ac3bfb95e",
+      "bytes": 3053,
+      "scopes": [
+        "current-verification-tool",
+        "verification-helper-dependency"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/PTC最后王者40原生ID唯一源媒体接续-v1/test_lastking_native_owner.cjs",
+      "sha256": "0114a43c7860a91403e6b06026f7d33e058f40c042f22ff2548e5a62a68cffda",
+      "bytes": 7135,
+      "scopes": [
+        "verification-helper-dependency"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/DWL中央迷雾逐章同owner只读审计-H57-v1/mount_controls.cjs",
+      "sha256": "def6993e7b0512dfc3588a9d25e1e7687c43257a5bb7ca65c83b3cf9e1581910",
+      "bytes": 1354,
+      "scopes": [
+        "verification-helper-dependency"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/PTC地图唯一轴接续-v1/fixture-dom.cjs",
+      "sha256": "7010618f70ad87fe0dfc54936d01b65525aa690fd4c039489153d0c93c389044",
+      "bytes": 5546,
+      "scopes": [
+        "verification-helper-dependency"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/PTC谢幕R2单79实际修复-v1/test_repair_owner.cjs",
+      "sha256": "fd3f6c7a19d5249c80a0c8ac13124c79e7e906fdf94dc1ca1027b4097f38810a",
+      "bytes": 2870,
+      "scopes": [
+        "verification-helper-dependency"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/PTC序章谢幕批准后实际执行-v3/test_ptc_owner.cjs",
+      "sha256": "ae082c91bb7002a96d293ae106c65c01f651e57666609d71a362eb47bbf35a0a",
+      "bytes": 6331,
+      "scopes": [
+        "verification-helper-dependency"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/DWL博物馆固定声H52精确聚合候选-v1/test_h52_owner_renderer.cjs",
+      "sha256": "2b87bfa95d35ec2d25158b092b93ec8bf27d0a7c649daa53812357911226c09b",
+      "bytes": 2729,
+      "scopes": [
+        "verification-helper-dependency"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/DWL博物馆32固定N同owner接续-v1/test_museum_renderer.cjs",
+      "sha256": "c46c7da053208b092b4d60cc0e8edb0617ecfafcd2d1eac3e9bf92f0e8b675f7",
+      "bytes": 2508,
+      "scopes": [
+        "verification-helper-dependency"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/DWL后续固定身份与精确复用盘点-v1/setup_actual_scope.cjs",
+      "sha256": "9bca4fcb8c17fd903cdd44bc84868521839a5a223b6d70980b427a1c3f90e42a",
+      "bytes": 3158,
+      "scopes": [
+        "verification-helper-dependency"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/DWL迷失时空献祭姓名条件融合分镜-v1/verify_all24_and_dwl_field_coverage.cjs",
+      "sha256": "b6803a4be738690a2c64ef8c0eef65a9ae6fceaa0677643b2ab8c837441abc6f",
+      "bytes": 9063,
+      "scopes": [
+        "verification-helper-dependency"
+      ],
+      "urls": []
+    }
+  ],
+  "newlyTrackedProgramPaths": [
+    "开发工作区/Core分镜原生只读观测-v1/preparation-native-status.js",
+    "开发工作区/Core午夜开场跳过续场修订-v1/core-progression.js",
+    "开发工作区/Core本幕准备真实页面预览-v1/app-checkpoint2/fullscreen-evidence.js",
+    "开发工作区/DWL-H48三素材严格水合链兼容-v1/lost-act2-material-install.js",
+    "开发工作区/DWL-H48三素材严格水合链兼容-v1/lost-act3-material-install.js",
+    "开发工作区/DWL-H48三素材严格水合链兼容-v1/lost-first-material-install.js",
+    "开发工作区/DWL三稀疏实录原声池接续-v1/dwl-three-real-foley-install.js",
+    "开发工作区/DWL两尾声实际媒体与源注册-v1/epilogue-native-material-install.js",
+    "开发工作区/DWL两尾声融合图与真实C分镜-v1/epilogue-visual-material-install.js",
+    "开发工作区/DWL中央迷雾逐章同owner只读审计-H57-v1/mount_controls.cjs",
+    "开发工作区/DWL全屏纸面确认版式-v1/dwl-paper-confirmation.css",
+    "开发工作区/DWL六固定N疑词复核与四字段接续-H48-v1/dwl-extra-single-opening-install.js",
+    "开发工作区/DWL列车固定声与地图整合-H49-v1/serve_checkpoint49.py",
+    "开发工作区/DWL列车横向地图与布置简化-v1/dwl-essex-initial-entry-bootstrap.readable.js",
+    "开发工作区/DWL列车横向地图与布置简化-v1/essex-route-map-ui.css",
+    "开发工作区/DWL列车横向地图与布置简化-v1/essex-route-map-ui.js",
+    "开发工作区/DWL列车横向地图与布置简化-v1/presentation-controls.approved-empty.js",
+    "开发工作区/DWL博物馆32固定N同owner接续-v1/museum-native-literal-foley-install.js",
+    "开发工作区/DWL博物馆32固定N同owner接续-v1/test_museum_renderer.cjs",
+    "开发工作区/DWL博物馆R1准备镜真实新C接续-v1/museum-R1-prepared-board-install.js",
+    "开发工作区/DWL博物馆固定声H52精确聚合候选-v1/test_h52_owner_renderer.cjs",
+    "开发工作区/DWL博物馆固定声与独立章节入口-H52-v1/serve_checkpoint52.py",
+    "开发工作区/DWL博物馆外部纸面冷载-v1/museum-native-handoff-bootstrap.cold-paper.js",
+    "开发工作区/DWL博物馆现native稀疏声景-v1/museum-native-defaults-install.js",
+    "开发工作区/DWL后续入口与三房间细镜-H56-v1/serve_checkpoint56.py",
+    "开发工作区/DWL后续固定身份与精确复用盘点-v1/setup_actual_scope.cjs",
+    "开发工作区/DWL四章叙事地图显隐一致性-H50-v1/dwl-blood-map-provider.initial-hold.narrative-visibility.js",
+    "开发工作区/DWL四章叙事地图显隐一致性-H50-v1/dwl-unseen-map-provider.native.narrative-visibility.js",
+    "开发工作区/DWL固定开场与迷失首批聚合-H48-v1/ROOT-H48-lost-source-evidence.js",
+    "开发工作区/DWL固定开场与迷失首批聚合-H48-v1/serve_checkpoint48.py",
+    "开发工作区/DWL地图实牌确认可读性ROOT小修-v1/dwl-location-map-dom.readable.css",
+    "开发工作区/DWL尾声同owner路由与界面-v1/epilogue-native-bridge.js",
+    "开发工作区/DWL尾声首帧与语义字幕薄修-v1/epilogue-semantic-subtitle-fix.js",
+    "开发工作区/DWL幸存者六段现owner原生接续-v1/survivors-native-handoff.js",
+    "开发工作区/DWL幸存者六段现owner原生接续-v1/survivors-planner.native.js",
+    "开发工作区/DWL幸存者六段现owner原生接续-v1/survivors-source-driver.native.js",
+    "开发工作区/DWL幸存者批准源与同owner日志选择-v1/survivors-actual-log-selector.js",
+    "开发工作区/DWL开场补镜可见集成-H47-v1/opening-empty-map.css",
+    "开发工作区/DWL急速列车228新C十镜后继-v1/essex-defeat-fine-install.js",
+    "开发工作区/DWL急速列车全章21源稀疏声景-v1/essex-native-defaults-install.js",
+    "开发工作区/DWL急速列车全章21源稀疏声景-v1/essex-native-literal-foley-install.js",
+    "开发工作区/DWL急速列车初始地图可读性-v2/dwl-essex-map-readability.css",
+    "开发工作区/DWL急速列车现owner双轴原生接续-v1/dwl-essex-map-provider.native-axes.js",
+    "开发工作区/DWL急速列车现owner双轴原生接续-v1/essex-native-handoff-bootstrap.js",
+    "开发工作区/DWL急速列车现owner双轴原生接续-v1/essex-native-source-runtime.js",
+    "开发工作区/DWL急速列车现owner双轴原生接续-v1/essex-presentation-planner.native.js",
+    "开发工作区/DWL急速列车现owner双轴原生接续-v1/essex-source-driver.native.js",
+    "开发工作区/DWL急速列车空房间与车头停留融合接续-v1/essex-ambient-hold-install.js",
+    "开发工作区/DWL急速列车空房间与车头停留融合接续-v1/essex-map-policy.ambient.js",
+    "开发工作区/DWL未见者34源稀疏声景-v1/unseen-native-defaults-install.js",
+    "开发工作区/DWL未见者34源稀疏声景-v1/unseen-native-literal-foley-install.js",
+    "开发工作区/DWL未见者余30场原native素材接续-v1/unseen-empty-location-visual.js",
+    "开发工作区/DWL未见者准备与原位源接续-v1/unseen-map-policy.native.js",
+    "开发工作区/DWL未见者地图艺术与直线提示ROOT-v1/unseen-native-map.art-v2.css",
+    "开发工作区/DWL未见者完整现owner原生接续-v2/unseen-planner.native.js",
+    "开发工作区/DWL未见者完整现owner原生接续-v2/unseen-source-driver.native.js",
+    "开发工作区/DWL未见者找牌与空面提示窄后继-v1/unseen-initial-entry-bootstrap.ux.js",
+    "开发工作区/DWL未见者找牌与空面提示窄后继-v1/unseen-native-handoff.ux.js",
+    "开发工作区/DWL未见者本幕布置公共入口可达-v1/core-chapter-preparation-bootstrap.unseen-registry-port.js",
+    "开发工作区/DWL毁灭之地Act与山脚初始调查薄接续-v1/doom-base-empty-visual-install.js",
+    "开发工作区/DWL毁灭之地任意章原owner纸面入口-v1/doom-initial-entry-bootstrap.external-paper.js",
+    "开发工作区/DWL毁灭之地任意章原owner纸面入口-v1/restart-game.doom-explicit-paper-title.js",
+    "开发工作区/DWL毁灭之地准备与原位源接续-v1/doom-planner.native.js",
+    "开发工作区/DWL毁灭之地准备与原位源接续-v1/doom-preparation-rules.js",
+    "开发工作区/DWL毁灭之地准备与原位源接续-v1/doom-source-driver.native.js",
+    "开发工作区/DWL毁灭之地十五地点与六空面融合分镜-v1/doom-empty6-visual-install.js",
+    "开发工作区/DWL毁灭之地完整现owner原生接续-v4/doom-map-policy.reveal-clues-unknown.js",
+    "开发工作区/DWL毁灭之地完整现owner原生接续-v4/doom-native-handoff.full-source.js",
+    "开发工作区/DWL毁灭之地完整私有集成-H45-v1/ROOT-全33与真实音池只读状态-H45.js",
+    "开发工作区/DWL毁灭之地已批纸面与首两媒体精确接续-v2/doom-approved-paper-display.js",
+    "开发工作区/DWL毁灭地图原位接续ROOT-v1/doom-native-map.css",
+    "开发工作区/DWL毁灭地图原位接续ROOT-v1/dwl-doom-map-provider.js",
+    "开发工作区/DWL毁灭地图原位接续ROOT-v1/scene-map.provider-visibility.js",
+    "开发工作区/DWL百赌26固定N同owner接续-v1/house-native-remaining-install.js",
+    "开发工作区/DWL百赌34场默认声景与原片Foley-v1/house-34-defaults-install.js",
+    "开发工作区/DWL百赌H51两段原图焦点细镜-v1/house-H51-focus-board-install.js",
+    "开发工作区/DWL百赌H53三房间原图焦点细镜-v1/house-H53-room-focus-install.js",
+    "开发工作区/DWL百赌三图新C原板精确接续-v1/house-three-fused-board-install.js",
+    "开发工作区/DWL百赌围近两镜实图接续-v1/house-surround-art-install.js",
+    "开发工作区/DWL百赌开场原native素材接续-v1/house-native-opening-install.js",
+    "开发工作区/DWL百赌揭示与后门同源修复-H57-v1/serve_checkpoint57.py",
+    "开发工作区/DWL百赌摩尔根R2逃离细镜补充-v1/house-morgan-r2-fine-install.js",
+    "开发工作区/DWL百赌新源黑场与真词Foley窄继承-v3/house-native-literal-foley-install.js",
+    "开发工作区/DWL百赌新源黑场与真词Foley窄继承-v3/house-native-source-blackout.js",
+    "开发工作区/DWL百赌融合固定声-H51-v1/ROOT-H51-readonly-evidence.js",
+    "开发工作区/DWL百赌融合固定声-H51-v1/serve_checkpoint51.py",
+    "开发工作区/DWL目录展开状态原owner窄修-H51-v1/director-runtime.expansion-state.js",
+    "开发工作区/DWL真词Foley停顿后运行时窄继承-v1/literal-token-start-storyboard-runtime.js",
+    "开发工作区/DWL短分镜可选运镜-v1/cinematic-motion.js",
+    "开发工作区/DWL血染祭坛余22场原native分镜接续-v1/blood-empty-location-visual.js",
+    "开发工作区/DWL血染祭坛批准开场同owner接续-v1/dwl-blood-map-readability.css",
+    "开发工作区/DWL血染祭坛现native稀疏声景-v1/blood-native-defaults-install.js",
+    "开发工作区/DWL血染祭坛现native稀疏声景-v1/blood-native-literal-foley-install.js",
+    "开发工作区/DWL血染祭坛现owner双轴原生接续-v1/blood-initial-native-guard.full-source.js",
+    "开发工作区/DWL血染祭坛现owner双轴原生接续-v1/blood-map-host-adapter.native.js",
+    "开发工作区/DWL血染祭坛现owner双轴原生接续-v1/blood-map-policy.native.js",
+    "开发工作区/DWL血染祭坛现owner双轴原生接续-v1/blood-native-handoff-bootstrap.js",
+    "开发工作区/DWL血染祭坛现owner双轴原生接续-v1/blood-native-map-assets.js",
+    "开发工作区/DWL血染祭坛现owner双轴原生接续-v1/blood-presentation-planner.native.js",
+    "开发工作区/DWL血染祭坛现owner双轴原生接续-v1/blood-source-driver.native.js",
+    "开发工作区/DWL血色任意章实牌冷载-v1/dwl-blood-initial-entry-bootstrap.cold-paper.js",
+    "开发工作区/DWL血色地图完整适配视口-v3/blood-native-map-inline.fit.css",
+    "开发工作区/DWL血色地图实牌版本显示-v2/dwl-location-map-dom.blood-version-display.js",
+    "开发工作区/DWL血色纸面版本与生成显示-v1/blood-native-source-runtime.paper-display.js",
+    "开发工作区/DWL课外35场默认声景接续-v1/extra-35-default-soundscape-install.js",
+    "开发工作区/DWL课外73字开场最小接续-v3/source-opening-cursor.js",
+    "开发工作区/DWL课外中央迷雾原地图事实窄修-H58-v1/immersive-controls.campus-and-house-actual-fog.js",
+    "开发工作区/DWL课外余24场纯视觉运镜后继-v1/extra-remaining24-motion-install.js",
+    "开发工作区/DWL课外六修订稀疏Foley接续-v1/extra-six-literal-foley-install.js",
+    "开发工作区/DWL课外六修订稀疏Foley接续-v1/extra-six-literal-scene-effects-runtime.js",
+    "开发工作区/DWL课外六源ROLE刷新同源接续-v1/extra-02044b-approved-install.js",
+    "开发工作区/DWL课外六源ROLE刷新同源接续-v1/extra-approved-five-scenes-install.js",
+    "开发工作区/DWL课外准备清单补齐-v2/dwl-extra-initial-hold.css",
+    "开发工作区/DWL课外前11场余32镜纯视觉运镜-v1/extra-first32-motion-install.js",
+    "开发工作区/DWL课外原生顺序联调-v1/ROOT-现音效池被动事件证据-v2-结束清理.js",
+    "开发工作区/DWL课外固定声与真实音效-H50-v1/serve_checkpoint50.py",
+    "开发工作区/DWL课外至百赌幕间博物馆准备-v1/dwl-following-entry.css",
+    "开发工作区/DWL课外起始三牌最小接续-v3/dwl-extra-actual-quad-selector.js",
+    "开发工作区/DWL迷失时空32源默认与稀疏声景-v1/lost32-native-soundscape-install.js",
+    "开发工作区/DWL迷失时空R1归来村民融合分镜-v1/lost-r1-ending-material-install.js",
+    "开发工作区/DWL迷失时空R2村民山顶融合分镜-v1/lost-r2-ending-material-install.js",
+    "开发工作区/DWL迷失时空R3撕裂终局融合分镜-v1/lost-r3-ending-material-install.js",
+    "开发工作区/DWL迷失时空七空地点融合环境-v1/余五空面/lost-empty-5-material-install.js",
+    "开发工作区/DWL迷失时空七空地点融合环境-v1/首两空面/lost-empty-2-material-install.js",
+    "开发工作区/DWL迷失时空三地点背叙事共享融合镜-v1/lost-room-backs-material-install.js",
+    "开发工作区/DWL迷失时空同director界面接续-v2/dwl-lost-map-provider.js",
+    "开发工作区/DWL迷失时空同director界面接续-v2/lost-native-media-guard.js",
+    "开发工作区/DWL迷失时空地点首访朗读-v3/lost-room-arrival-install.js",
+    "开发工作区/DWL迷失时空地点首访朗读-v3/lost-room-arrival.js",
+    "开发工作区/DWL迷失时空地点首访朗读-v3/lost-source-driver.arrival.js",
+    "开发工作区/DWL迷失时空完整现owner原生接续-v1/lost-map-policy.actual-empty-scenes.js",
+    "开发工作区/DWL迷失时空完整现owner原生接续-v1/lost-planner.native.js",
+    "开发工作区/DWL迷失时空密谋五源融合分镜-v1/lost-agenda-material-install.js",
+    "开发工作区/DWL迷失时空批准原位源注册-v1/lost-stale-gen-guard.js",
+    "开发工作区/DWL迷失时空未救学生条件融合分镜-v1/lost-failed-students-material-install.js",
+    "开发工作区/DWL迷失时空献祭姓名条件融合分镜-v1/lost-sacrificed-names-material-install.js",
+    "开发工作区/DWL迷失时空献祭姓名条件融合分镜-v1/verify_all24_and_dwl_field_coverage.cjs",
+    "开发工作区/DWL迷失时空行动四归途补图-v1/lost-act4-material-install.js",
+    "开发工作区/DWL迷失时空迷失与R4精确复用分镜-v1/lost-reuse-ending-material-install.js",
+    "开发工作区/DWL顶部规则提示去重-H53-v1/serve_checkpoint53.py",
+    "开发工作区/DWL首三章短确认原owner接续-H61-v1/dwl-extra-initial-drawer-bootstrap.human-paper.js",
+    "开发工作区/DWL首三章短确认原owner接续-H61-v1/dwl-extra-progression.human-paper.js",
+    "开发工作区/DWL首三章短确认原owner接续-H61-v1/dwl-following-entry-bootstrap.human-paper.js",
+    "开发工作区/DWL首三章短确认原owner接续-H61-v1/dwl-museum-map-provider.human-paper.js",
+    "开发工作区/DWL首三章短确认原owner接续-H61-v1/house-source-branch-provider.human-display.js",
+    "开发工作区/DWL首三章短确认原owner接续-H61-v1/museum-native-source-runtime.human-paper.js",
+    "开发工作区/H48-Doom结算至Lost可见入口-v1/dwl-extra-chapter-offer.doom-lost-visible.js",
+    "开发工作区/H48-Lost撤退地点名源一致-v1/lost-native-ui-install.source-card-name.js",
+    "开发工作区/H48-Lost结算至尾声可见入口-v1/epilogue-native-ui-install.preview-footer.js",
+    "开发工作区/H48字幕行首标点禁则-v1/subtitle-linebreak-kinsoku.js",
+    "开发工作区/H48尾声同栈首图预置-v1/epilogue-first-frame-enter.js",
+    "开发工作区/H48恢复态footer与地图标签窄修-v1/lost-map-compact.readable.css",
+    "开发工作区/H48恢复态footer与地图标签窄修-v1/lost-map-compact.readable.js",
+    "开发工作区/H48恢复态footer与地图标签窄修-v1/lost-native-transport.restored-map.js",
+    "开发工作区/H48目录退役源与地点正反面审查-v1/lost-catalog-source-guard.js",
+    "开发工作区/Lost推进条件与布置简化-v3/lost-advance-captions.css",
+    "开发工作区/Lost推进条件与布置简化-v3/lost-paper-ui.readable-tokens.js",
+    "开发工作区/Lost条件注释首次刷新窄后继-v4/lost-advance-captions.js",
+    "开发工作区/Lost过场布置与空地图隐藏窄修-v1/lost-immersive-visibility.js",
+    "开发工作区/Lost选播地图DOM隐藏窄后继-v2/lost-map-presentation-dom.css",
+    "开发工作区/Lost选播地图DOM隐藏窄后继-v2/lost-map-presentation-dom.js",
+    "开发工作区/PTC39真实C融合分镜原owner接续-v1/storyboard-runtime.ptc-physical-prefix.js",
+    "开发工作区/PTC79双静态声表原刷新接续-v2/make_reference_wiring.cjs",
+    "开发工作区/PTC79双静态声表原刷新接续-v2/probe_setup.cjs",
+    "开发工作区/PTC79双静态声表原刷新接续-v2/setup_composed_owner.cjs",
+    "开发工作区/PTC79双静态声表原刷新接续-v2/test_actual_refresh_owners.cjs",
+    "开发工作区/PTC79双静态声表原刷新接续-v2/verify_static_readonly.cjs",
+    "开发工作区/PTC双章原owner独立组合预览候选-v1/app-user/诡镇氛围伴侣.html",
+    "开发工作区/PTC双章原owner独立组合预览候选-v1/app/诡镇氛围伴侣.html",
+    "开发工作区/PTC双章原owner独立组合预览候选-v1/build_preview.py",
+    "开发工作区/PTC双章原owner独立组合预览候选-v1/core-chapter-preparation-bootstrap.ptc-H61.js",
+    "开发工作区/PTC双章原owner独立组合预览候选-v1/derive_four_owners.py",
+    "开发工作区/PTC双章原owner独立组合预览候选-v1/dwl-extra-progression.ptc-H61.js",
+    "开发工作区/PTC双章原owner独立组合预览候选-v1/framework-version.preview.js",
+    "开发工作区/PTC双章原owner独立组合预览候选-v1/lastking-preview-readiness-gate.js",
+    "开发工作区/PTC双章原owner独立组合预览候选-v1/preparation-entry-visibility.ptc-H61.js",
+    "开发工作区/PTC双章原owner独立组合预览候选-v1/restart-game.ptc-H61.js",
+    "开发工作区/PTC双章原owner独立组合预览候选-v1/run_rebased_native_module.cjs",
+    "开发工作区/PTC双章原owner独立组合预览候选-v1/serve_ptc_preview.py",
+    "开发工作区/PTC双章原owner独立组合预览候选-v1/test_preview_composition.cjs",
+    "开发工作区/PTC双章原owner独立组合预览候选-v1/verify_preview_readonly.cjs",
+    "开发工作区/PTC地图唯一轴接续-v1/fixture-dom.cjs",
+    "开发工作区/PTC序章谢幕原owner接续-v1/ptc-curtain-progression.native.js",
+    "开发工作区/PTC序章谢幕原owner接续-v1/ptc-native-bridge.js",
+    "开发工作区/PTC序章谢幕原owner接续-v1/ptc-native-map.css",
+    "开发工作区/PTC序章谢幕原owner接续-v1/ptc-native-ui-install.js",
+    "开发工作区/PTC序章谢幕批准后实际执行-v3/test_ptc_owner.cjs",
+    "开发工作区/PTC最后王者40原生ID唯一源媒体接续-v1/test_lastking_native_owner.cjs",
+    "开发工作区/PTC谢幕R2单79实际修复-v1/test_repair_owner.cjs",
+    "开发工作区/PTC谢幕R2新59秒真实C融合板窄后继-v1/ptc-native-fused-board-install.js",
+    "开发工作区/全屏二级设置入口-v1/immersive-settings-entry.js",
+    "开发工作区/公网首页在线与离线下载UX-v2/title-screen.js",
+    "开发工作区/博物馆两空面环境停留-v1/museum-empty-hall-visual.js",
+    "开发工作区/博物馆中央迷雾与原抽屉身份窄接-v3/build_candidate.cjs",
+    "开发工作区/博物馆中央迷雾与原抽屉身份窄接-v3/dwl-museum-map-provider.native-fog.js",
+    "开发工作区/博物馆中央迷雾与原抽屉身份窄接-v3/fixture_fog.cjs",
+    "开发工作区/博物馆中央迷雾与原抽屉身份窄接-v3/fixture_restore.cjs",
+    "开发工作区/博物馆中央迷雾与原抽屉身份窄接-v3/freeze_candidate.cjs",
+    "开发工作区/博物馆中央迷雾与原抽屉身份窄接-v3/immersive-controls.museum-native-fog.js",
+    "开发工作区/博物馆中央迷雾与原抽屉身份窄接-v3/test_fog.cjs",
+    "开发工作区/博物馆中央迷雾与原抽屉身份窄接-v3/verify_delta.cjs",
+    "开发工作区/博物馆现owner双轴原生接续-v1/museum-hold-policy.js",
+    "开发工作区/博物馆现owner双轴原生接续-v1/museum-presentation-planner.js",
+    "开发工作区/博物馆现owner双轴原生接续-v1/museum-step-runner.native.js",
+    "开发工作区/博物馆直入与迷雾整合-H62-v1/app-checkpoint62/诡镇氛围伴侣.html",
+    "开发工作区/博物馆直入与迷雾整合-H62-v1/app-user62/诡镇氛围伴侣.html",
+    "开发工作区/博物馆直入与迷雾整合-H62-v1/build_candidate62.py",
+    "开发工作区/博物馆直入与迷雾整合-H62-v1/framework-version.preview.js",
+    "开发工作区/博物馆直入与迷雾整合-H62-v1/freeze_candidate62.py",
+    "开发工作区/博物馆直入与迷雾整合-H62-v1/serve_checkpoint62.py",
+    "开发工作区/地图真实卡面与DOM接续-v2-DWL-血染祭坛/blood-face-evidence.js",
+    "开发工作区/地图真实卡面与DOM接续-v2-DWL-血染祭坛/blood-verified-map-policy.js",
+    "开发工作区/地点限制括号前置原decorator窄后继-v1/advance-conditions.location-qualifier.js",
+    "开发工作区/导演敦威治尾声实际接续-v2-批准中文/epilogue-planner.js",
+    "开发工作区/导演敦威治尾声实际接续-v2-批准中文/epilogue-runtime.js",
+    "开发工作区/扩展后续源审/地图运行时接入-v2-PTC/ptc-curtain-state.js",
+    "开发工作区/校园地图与地点限制整合-H60-v1/serve_checkpoint60.py",
+    "开发工作区/校园地图按实牌直接进入窄后继-v1/dwl-campus-map-provider.direct-entry.js",
+    "开发工作区/百赌主地图短提示窄后继-v1/dwl-house-map-provider.short-hints.js",
+    "开发工作区/百赌先行真实序章同owner接续-v1/dwl-prologue-choice-install.js",
+    "开发工作区/百赌先行真实序章同owner接续-v1/house-native-handoff-bootstrap.js",
+    "开发工作区/百赌地图短确认与课外迷雾整合-H59-v1/serve_checkpoint59.py",
+    "开发工作区/百赌现owner双轴原生接续-v1/house-native-ui.css",
+    "开发工作区/百赌现owner双轴原生接续-v1/presentation-step-runner.js",
+    "开发工作区/百赌纯跳转去空确认-v2-批准纸面寿命/house-chapter-planner.js",
+    "开发工作区/百赌纸面确认短文案原owner后继-v1/house-native-source-runtime.short-paper.js",
+    "开发工作区/百赌迷雾与VIP图标整合-H58-v1/serve_checkpoint58.py",
+    "开发工作区/首三章短确认整合-H61-v1/run_one_report_isolated.cjs",
+    "开发工作区/首三章短确认整合-H61-v1/serve_checkpoint61.py"
+  ],
+  "excludedCurrentPaths": [
+    "氛围伴侣/advance-conditions-dwl.js",
+    "开发工作区/阿米蒂奇批准双字段入口守卫-v1/armitage-approved-entry-allowlist.js",
+    "开发工作区/DWL阿米蒂奇第二幕间补镜-v1/armitage-fate-native-data.js",
+    "开发工作区/DWL阿米蒂奇两幕间原native素材接续-v1/armitage-fate-native-install.js",
+    "氛围伴侣/arrival-lines.js",
+    "开发工作区/DWL血染祭坛现owner双轴原生接续-v1/blood-approved-room-source-registration.js",
+    "开发工作区/DWL血染祭坛两教堂源注册-v1/blood-church-source-registration.js",
+    "开发工作区/DWL血染祭坛现owner双轴原生接续-v1/blood-empty-front-source-registration.js",
+    "开发工作区/DWL血染祭坛批准开场同owner接续-v1/blood-initial-native-allowlist-data.js",
+    "开发工作区/DWL急速列车至血色祭坛实牌准备-v1/blood-initial-setup-data.js",
+    "开发工作区/DWL血染祭坛余22场原native分镜接续-v1/blood-location-hold-data.js",
+    "开发工作区/DWL血染祭坛现native稀疏声景-v1/blood-native-soundscape-data.js",
+    "开发工作区/DWL血染祭坛现owner双轴原生接续-v1/blood-native-source-data.js",
+    "开发工作区/DWL血染祭坛余22场原native分镜接续-v1/blood-remaining-native-material-data.js",
+    "开发工作区/DWL血染祭坛余22场原native分镜接续-v1/blood-remaining-native-material-install.js",
+    "开发工作区/DWL血染祭坛余22场原native分镜接续-v1/blood-remaining-native-media-data.js",
+    "开发工作区/DWL血染祭坛五批准与教堂分镜接续-v1/blood-seven-native-material-data.js",
+    "开发工作区/DWL血染祭坛五批准与教堂分镜接续-v1/blood-seven-native-material-install.js",
+    "开发工作区/DWL血染祭坛五批准与教堂分镜接续-v1/blood-seven-native-media-data.js",
+    "氛围伴侣/campaign-card-hints.js",
+    "氛围伴侣/campaign-scene-supplements.js",
+    "氛围伴侣/campus-map-data.js",
+    "氛围伴侣/companion-data.js",
+    "氛围伴侣/core-01105B-literal-clock-data.js",
+    "氛围伴侣/core-attic-blood-data.js",
+    "氛围伴侣/core-auto-music-data.js",
+    "氛围伴侣/core-bgm-candidates-data.js",
+    "氛围伴侣/core-card-hints.js",
+    "氛围伴侣/core-chapter-preparation-data.js",
+    "氛围伴侣/core-foley-v6-data.js",
+    "氛围伴侣/core-foley-v7-data.js",
+    "氛围伴侣/core-linkage-rules.js",
+    "氛围伴侣/core-next-chapter-data.js",
+    "氛围伴侣/core-prologue-phone-barn-literal-data.js",
+    "氛围伴侣/core-prologue-sound-windows-data.js",
+    "开发工作区/H48严格水合链继承与尾声后继-v1/core-pronunciation-fix.js",
+    "氛围伴侣/core-rich-ambience-data.js",
+    "氛围伴侣/core-setup-facts.js",
+    "氛围伴侣/core-sound-enrichment-data.js",
+    "氛围伴侣/core-torch-opening-literal-data.js",
+    "氛围伴侣/director-data.js",
+    "开发工作区/DWL毁灭之地Act与山脚初始调查薄接续-v1/doom-act1-native-material-data.js",
+    "开发工作区/DWL毁灭之地Act与山脚初始调查薄接续-v1/doom-act1-native-material-install.js",
+    "开发工作区/DWL毁灭之地三Act2同脸融合分镜-v1/doom-act2-backs-material-data.js",
+    "开发工作区/DWL毁灭之地三Act2同脸融合分镜-v1/doom-act2-backs-material-install.js",
+    "开发工作区/DWL毁灭之地准备与原位源接续-v1/doom-approved-source-registration.js",
+    "开发工作区/DWL毁灭之地Act与山脚初始调查薄接续-v1/doom-base-empty-visual-data.js",
+    "开发工作区/DWL毁灭之地高潮与结局六源融合分镜-v1/doom-climax-part1-material-data.js",
+    "开发工作区/DWL毁灭之地高潮与结局六源融合分镜-v1/doom-climax-part1-material-install.js",
+    "开发工作区/DWL毁灭之地高空裂口与R2终末融合分镜-v1/doom-climax-part2-material-data.js",
+    "开发工作区/DWL毁灭之地高空裂口与R2终末融合分镜-v1/doom-climax-part2-material-install.js",
+    "开发工作区/DWL毁灭之地十五地点与六空面融合分镜-v1/doom-empty6-visual-data.js",
+    "开发工作区/DWL毁灭之地三十三媒体精确守卫-v3/doom-full-reviewed-data.media-only.js",
+    "开发工作区/DWL毁灭之地首两场原native素材接续-v1/doom-initial2-native-material-data.js",
+    "开发工作区/DWL毁灭之地首两场原native素材接续-v1/doom-initial2-native-material-install.js",
+    "开发工作区/DWL毁灭之地首两场原native素材接续-v1/doom-initial2-native-media-data.js",
+    "开发工作区/DWL毁灭之地十五地点与六空面融合分镜-v1/doom-location15-material-data.js",
+    "开发工作区/DWL毁灭之地十五地点与六空面融合分镜-v1/doom-location15-material-install.js",
+    "开发工作区/DWL毁灭之地准备与原位源接续-v1/doom-native-source-contract.js",
+    "开发工作区/DWL毁灭之地行动密谋首批融合分镜-v1/doom-progression-batch1-material-data.js",
+    "开发工作区/DWL毁灭之地行动密谋首批融合分镜-v1/doom-progression-batch1-material-install.js",
+    "开发工作区/DWL毁灭之地余31场原native素材接续-v1/doom-remaining31-native-media-data.js",
+    "氛围伴侣/dwl-audio-director-data.js",
+    "开发工作区/DWL课外28固定N-H50最小接续-v1/dwl-extra-initial-literal-install.js",
+    "开发工作区/DWL课外至百赌幕间博物馆准备-v1/dwl-following-entry-data.js",
+    "氛围伴侣/dwl-prologue-choice-source.js",
+    "开发工作区/DWL六固定N疑词复核与四字段接续-H48-v1/dwl-prologue-opening-data.js",
+    "开发工作区/H48新N原音效精确继承修复-v1/dwl-prologue-sound-data.js",
+    "开发工作区/DWL三稀疏实录原声池接续-v1/dwl-three-real-foley-data.js",
+    "氛围伴侣/entity-sfx-data.js",
+    "开发工作区/DWL两尾声实际媒体与源注册-v1/epilogue-actual-media-data.js",
+    "开发工作区/H48严格水合链继承与尾声后继-v1/epilogue-approved-source-registration.js",
+    "开发工作区/DWL两尾声融合图与真实C分镜-v1/epilogue-visual-material-data.js",
+    "开发工作区/DWL急速列车空房间与车头停留融合接续-v1/essex-ambient-hold-data.js",
+    "开发工作区/DWL急速列车228新C十镜后继-v1/essex-defeat-fine-data.js",
+    "开发工作区/DWL急速列车15固定N-H49最小接续-v1/essex-entry-native-data.js",
+    "开发工作区/DWL急速列车准备与初开同owner接续-v1/essex-initial-card-hints.js",
+    "开发工作区/DWL急速列车15固定N-H49最小接续-v1/essex-initial-native-material-data.js",
+    "开发工作区/DWL急速列车15固定N-H49最小接续-v1/essex-initial-native-material-install.js",
+    "开发工作区/DWL急速列车准备与初开同owner接续-v1/essex-initial-setup-data.js",
+    "开发工作区/DWL急速列车15固定N-H49最小接续-v1/essex-native-soundscape-data.js",
+    "开发工作区/DWL急速列车15固定N-H49最小接续-v1/essex-native-source-data.js",
+    "开发工作区/DWL急速列车现owner双轴原生接续-v1/essex-native-source-registration.js",
+    "开发工作区/DWL急速列车15固定N-H49最小接续-v1/essex-remaining-native-material-data.js",
+    "开发工作区/DWL急速列车15固定N-H49最小接续-v1/essex-remaining-native-material-install.js",
+    "开发工作区/DWL急速列车15固定N-H49最小接续-v1/essex-remaining-native-media-data.js",
+    "开发工作区/DWL课外02044B忠实分镜接续-v1/extra-02044b-approved-data.js",
+    "开发工作区/DWL课外28固定N-H50最小接续-v1/extra-35-default-soundscape-data.js",
+    "开发工作区/DWL课外其余五批准场分镜接续-v1/extra-approved-five-scenes-data.js",
+    "开发工作区/DWL课外28固定N-H50最小接续-v1/extra-first32-motion-data.js",
+    "开发工作区/DWL课外28固定N-H50最小接续-v1/extra-initial-literal-boards-data.js",
+    "开发工作区/DWL课外28固定N-H50最小接续-v1/extra-initial-source-data.js",
+    "开发工作区/DWL六固定N疑词复核与四字段接续-H48-v1/extra-opening-boards-data.js",
+    "开发工作区/DWL六固定N疑词复核与四字段接续-H48-v1/extra-opening-source-data.js",
+    "开发工作区/DWL课外28固定N-H50最小接续-v1/extra-remaining24-install.js",
+    "开发工作区/DWL课外28固定N-H50最小接续-v1/extra-remaining24-motion-data.js",
+    "开发工作区/DWL课外28固定N-H50最小接续-v1/extra-remaining24-source-boards-data.js",
+    "开发工作区/DWL课外全章转场后继-v1/extra-scenario-transition-data.js",
+    "开发工作区/DWL课外六修订稀疏Foley接续-v1/extra-six-literal-foley-data.js",
+    "氛围伴侣/generated-narration.js",
+    "开发工作区/DWL百赌声景导出名窄继承-v2/house-34-defaults-foley-data.js",
+    "开发工作区/DWL百赌26固定N同owner接续-v1/house-branch-source-data.js",
+    "开发工作区/DWL百赌H51两段原图焦点细镜-v1/house-H51-focus-board-data.js",
+    "开发工作区/DWL百赌H53三房间原图焦点细镜-v1/house-H53-room-focus-data.js",
+    "氛围伴侣/house-map-data.js",
+    "开发工作区/DWL百赌摩尔根R2逃离细镜补充-v1/house-morgan-r2-fine-data.js",
+    "开发工作区/DWL百赌开场原native素材接续-v1/house-native-opening-data.js",
+    "开发工作区/DWL百赌26固定N同owner接续-v1/house-native-remaining-data.js",
+    "开发工作区/DWL百赌26固定N同owner接续-v1/house-native-source-data.js",
+    "开发工作区/百赌现owner双轴原生接续-v3-开场三原片守卫/house-opening-native-entry-allowlist.js",
+    "开发工作区/DWL百赌26固定N同owner接续-v1/house-surround-art-data.js",
+    "开发工作区/DWL百赌三图新C原板精确接续-v1/house-three-fused-board-data.js",
+    "开发工作区/DWL迷失时空行动二裂隙补图-v1/lost-act2-material-data.js",
+    "开发工作区/DWL迷失时空行动三封印补图-v1/lost-act3-material-data.js",
+    "开发工作区/DWL迷失时空行动四归途补图-v1/lost-act4-material-data.js",
+    "开发工作区/DWL迷失时空密谋五源融合分镜-v1/lost-agenda-material-data.js",
+    "开发工作区/DWL迷失时空批准原位源注册-v1/lost-approved-source-data.js",
+    "开发工作区/H48严格水合链继承与尾声后继-v1/lost-approved-source-registration.js",
+    "开发工作区/DWL迷失时空七空地点融合环境-v1/首两空面/lost-empty-2-material-data.js",
+    "开发工作区/DWL迷失时空七空地点融合环境-v1/余五空面/lost-empty-5-material-data.js",
+    "开发工作区/DWL迷失时空未救学生条件融合分镜-v1/lost-failed-students-material-data.js",
+    "开发工作区/DWL迷失时空首开与行动首批原renderer接续-v1/lost-first-material-data.js",
+    "开发工作区/DWL迷失时空完整现owner原生接续-v1/lost-native-reviewed-media-data.js",
+    "开发工作区/DWL迷失时空完整现owner原生接续-v1/lost-native-source-contract.js",
+    "开发工作区/DWL迷失时空R1归来村民融合分镜-v1/lost-r1-ending-material-data.js",
+    "开发工作区/DWL迷失时空R2村民山顶融合分镜-v1/lost-r2-ending-material-data.js",
+    "开发工作区/DWL迷失时空R3撕裂终局融合分镜-v1/lost-r3-ending-material-data.js",
+    "开发工作区/DWL迷失时空迷失与R4精确复用分镜-v1/lost-reuse-ending-material-data.js",
+    "开发工作区/DWL迷失时空三地点背叙事共享融合镜-v1/lost-room-backs-material-data.js",
+    "开发工作区/DWL迷失时空献祭姓名条件融合分镜-v1/lost-sacrificed-names-material-data.js",
+    "开发工作区/DWL迷失时空二十四源原native素材接续-v1/lost24-native-media-data.js",
+    "开发工作区/DWL迷失时空32源默认与稀疏声景-v1/lost32-native-soundscape-data.js",
+    "氛围伴侣/museum-map-data.js",
+    "开发工作区/DWL博物馆32固定N同owner接续-v1/museum-native-opening-data.js",
+    "开发工作区/DWL博物馆32固定N同owner接续-v1/museum-native-opening-install.js",
+    "开发工作区/DWL博物馆32固定N同owner接续-v1/museum-native-remaining-data.js",
+    "开发工作区/DWL博物馆32固定N同owner接续-v1/museum-native-remaining-install.js",
+    "开发工作区/DWL博物馆32固定N同owner接续-v1/museum-native-soundscape-data.js",
+    "开发工作区/DWL博物馆32固定N同owner接续-v1/museum-native-source-catalog.js",
+    "开发工作区/DWL博物馆32固定N同owner接续-v1/museum-native-source-data.js",
+    "开发工作区/DWL博物馆32固定N同owner接续-v1/museum-native-source-registration.js",
+    "开发工作区/DWL博物馆初始双字段精确门槛窄修-H55-v1/museum-opening-entry-allowlist.fixed-initial.js",
+    "开发工作区/DWL博物馆R1准备镜真实新C接续-v1/museum-R1-prepared-board-data.js",
+    "开发工作区/公网在线与离线下载双端发布-v2/staging/player-build.js",
+    "开发工作区/公网在线与离线下载双端发布-v2/staging/player-version.js",
+    "开发工作区/DWL博物馆固定声H52精确聚合候选-v1/role-narration.js",
+    "氛围伴侣/scene-audio-details-data.js",
+    "氛围伴侣/scene-effects-data.js",
+    "氛围伴侣/semantic-effects-library.js",
+    "氛围伴侣/storyboard-data.js",
+    "开发工作区/DWL幸存者批准源与同owner日志选择-v1/survivors-approved-source-registration.js",
+    "开发工作区/DWL血色纸面版本与生成显示-v1/survivors-chinese-display-titles.js",
+    "开发工作区/DWL幸存者六段现owner原生接续-v1/survivors-native-exact-six-data.js",
+    "开发工作区/DWL幸存者六段现owner原生接续-v1/survivors-native-source-contract.js",
+    "开发工作区/DWL幸存者六段原native分镜接续-v1/survivors-six-native-material-data.js",
+    "开发工作区/DWL幸存者六段原native分镜接续-v1/survivors-six-native-material-install.js",
+    "开发工作区/DWL幸存者六段原native分镜接续-v1/survivors-six-native-media-data.js",
+    "氛围伴侣/text-translations.js",
+    "开发工作区/DWL未见者准备与原位源接续-v1/unseen-approved-source-registration.js",
+    "开发工作区/DWL未见者五固定旁白原native薄接续-v1/unseen-entry-followup-material-data.js",
+    "开发工作区/DWL未见者五固定旁白原native薄接续-v1/unseen-entry-followup-material-install.js",
+    "开发工作区/DWL未见者五固定旁白原native薄接续-v1/unseen-fixed5-remaining3-material-data.js",
+    "开发工作区/DWL未见者五固定旁白原native薄接续-v1/unseen-fixed5-remaining3-material-install.js",
+    "开发工作区/DWL未见者五固定声线精确守卫-v5/unseen-full-reviewed-data.fixed-five.js",
+    "开发工作区/DWL未见者五固定旁白原native薄接续-v1/unseen-initial4-native-material-data.js",
+    "开发工作区/DWL未见者五固定旁白原native薄接续-v1/unseen-initial4-native-material-install.js",
+    "开发工作区/DWL未见者五固定旁白原native薄接续-v1/unseen-initial4-native-media-data.js",
+    "开发工作区/DWL未见者十七地点原native融合分镜-v1/unseen-location17-material-data.js",
+    "开发工作区/DWL未见者十七地点原native融合分镜-v1/unseen-location17-material-install.js",
+    "开发工作区/DWL未见者五活跃旁白固定身份收尾-v1/unseen-native-soundscape-data.fixedN5.js",
+    "开发工作区/DWL未见者准备与原位源接续-v1/unseen-native-source-contract.js",
+    "开发工作区/DWL未见者首开语义精化-v2/unseen-opening-refined-board-data.js",
+    "开发工作区/DWL未见者首开语义精化-v2/unseen-opening-refined-board-install.js",
+    "开发工作区/DWL未见者推进与行动首批融合分镜-v1/unseen-progression-batch1-material-data.js",
+    "开发工作区/DWL未见者推进与行动首批融合分镜-v1/unseen-progression-batch1-material-install.js",
+    "开发工作区/DWL未见者推进与结局第二批融合分镜-v1/unseen-progression-batch2-material-data.js",
+    "开发工作区/DWL未见者推进与结局第二批融合分镜-v1/unseen-progression-batch2-material-install.js",
+    "开发工作区/DWL未见者五固定旁白原native薄接续-v1/unseen-remaining30-native-media-data.js",
+    "开发工作区/PTC最后王者40原生ID唯一源媒体接续-v1/epilogue-approved-source-registration.js",
+    "开发工作区/PTC79双静态声表原刷新接续-v2/generated-narration.js",
+    "开发工作区/PTC最后王者40原生ID唯一源媒体接续-v1/lost-approved-source-registration.js",
+    "开发工作区/PTC79双静态声表原刷新接续-v2/role-narration.js",
+    "开发工作区/PTC谢幕R2单79实际修复-v1/原owner精确修复增量/ptc-approved-native-media-data.js",
+    "开发工作区/PTC最后王者40原生ID唯一源媒体接续-v1/ptc-approved-source-registration.js",
+    "开发工作区/PTC最后王者40原生ID唯一源媒体接续-v1/lastking-approved-native-media-data.js",
+    "开发工作区/PTC最后王者40原生ID唯一源媒体接续-v1/lastking-approved-source-registration.js",
+    "开发工作区/PTC谢幕R2单79实际修复-v1/原owner精确修复增量/ptc-approved-native-material-install.js",
+    "开发工作区/PTC最后王者40原生ID唯一源媒体接续-v1/lastking-approved-native-material-install.js",
+    "开发工作区/PTC谢幕R2新59秒真实C融合板窄后继-v1/ptc-native-fused-board-data.js",
+    "开发工作区/PTC序章谢幕原owner接续-v1/ptc-native-director-data.js",
+    "开发工作区/PTC79双静态声表原刷新接续-v2/build_static_successor.cjs",
+    "开发工作区/DWL课外结算至百赌新固定体门槛窄修-H54-v1/fixture_following_native.cjs",
+    "开发工作区/核心代码Git覆盖审计-H62与PTC-v1/audit_active_code.py"
+  ],
+  "existingTrackedMixedPathsPendingReview": [
+    "氛围伴侣/advance-conditions-dwl.js",
+    "氛围伴侣/arrival-lines.js",
+    "氛围伴侣/core-setup-facts.js",
+    "氛围伴侣/semantic-effects-library.js"
+  ],
+  "firstCommitExactPaths": [
+    ".gitignore",
+    "制作规范与问题追踪.md",
+    "开发工作区/Core分镜原生只读观测-v1/preparation-native-status.js",
+    "开发工作区/Core午夜开场跳过续场修订-v1/core-progression.js",
+    "开发工作区/Core本幕准备真实页面预览-v1/app-checkpoint2/fullscreen-evidence.js",
+    "开发工作区/DWL-H48三素材严格水合链兼容-v1/lost-act2-material-install.js",
+    "开发工作区/DWL-H48三素材严格水合链兼容-v1/lost-act3-material-install.js",
+    "开发工作区/DWL-H48三素材严格水合链兼容-v1/lost-first-material-install.js",
+    "开发工作区/DWL三稀疏实录原声池接续-v1/dwl-three-real-foley-install.js",
+    "开发工作区/DWL两尾声实际媒体与源注册-v1/epilogue-native-material-install.js",
+    "开发工作区/DWL两尾声融合图与真实C分镜-v1/epilogue-visual-material-install.js",
+    "开发工作区/DWL中央迷雾逐章同owner只读审计-H57-v1/mount_controls.cjs",
+    "开发工作区/DWL全屏纸面确认版式-v1/dwl-paper-confirmation.css",
+    "开发工作区/DWL六固定N疑词复核与四字段接续-H48-v1/dwl-extra-single-opening-install.js",
+    "开发工作区/DWL列车固定声与地图整合-H49-v1/serve_checkpoint49.py",
+    "开发工作区/DWL列车横向地图与布置简化-v1/dwl-essex-initial-entry-bootstrap.readable.js",
+    "开发工作区/DWL列车横向地图与布置简化-v1/essex-route-map-ui.css",
+    "开发工作区/DWL列车横向地图与布置简化-v1/essex-route-map-ui.js",
+    "开发工作区/DWL列车横向地图与布置简化-v1/presentation-controls.approved-empty.js",
+    "开发工作区/DWL博物馆32固定N同owner接续-v1/museum-native-literal-foley-install.js",
+    "开发工作区/DWL博物馆32固定N同owner接续-v1/test_museum_renderer.cjs",
+    "开发工作区/DWL博物馆R1准备镜真实新C接续-v1/museum-R1-prepared-board-install.js",
+    "开发工作区/DWL博物馆固定声H52精确聚合候选-v1/test_h52_owner_renderer.cjs",
+    "开发工作区/DWL博物馆固定声与独立章节入口-H52-v1/serve_checkpoint52.py",
+    "开发工作区/DWL博物馆外部纸面冷载-v1/museum-native-handoff-bootstrap.cold-paper.js",
+    "开发工作区/DWL博物馆现native稀疏声景-v1/museum-native-defaults-install.js",
+    "开发工作区/DWL后续入口与三房间细镜-H56-v1/serve_checkpoint56.py",
+    "开发工作区/DWL后续固定身份与精确复用盘点-v1/setup_actual_scope.cjs",
+    "开发工作区/DWL四章叙事地图显隐一致性-H50-v1/dwl-blood-map-provider.initial-hold.narrative-visibility.js",
+    "开发工作区/DWL四章叙事地图显隐一致性-H50-v1/dwl-unseen-map-provider.native.narrative-visibility.js",
+    "开发工作区/DWL固定开场与迷失首批聚合-H48-v1/ROOT-H48-lost-source-evidence.js",
+    "开发工作区/DWL固定开场与迷失首批聚合-H48-v1/serve_checkpoint48.py",
+    "开发工作区/DWL地图实牌确认可读性ROOT小修-v1/dwl-location-map-dom.readable.css",
+    "开发工作区/DWL尾声同owner路由与界面-v1/epilogue-native-bridge.js",
+    "开发工作区/DWL尾声首帧与语义字幕薄修-v1/epilogue-semantic-subtitle-fix.js",
+    "开发工作区/DWL幸存者六段现owner原生接续-v1/survivors-native-handoff.js",
+    "开发工作区/DWL幸存者六段现owner原生接续-v1/survivors-planner.native.js",
+    "开发工作区/DWL幸存者六段现owner原生接续-v1/survivors-source-driver.native.js",
+    "开发工作区/DWL幸存者批准源与同owner日志选择-v1/survivors-actual-log-selector.js",
+    "开发工作区/DWL开场补镜可见集成-H47-v1/opening-empty-map.css",
+    "开发工作区/DWL急速列车228新C十镜后继-v1/essex-defeat-fine-install.js",
+    "开发工作区/DWL急速列车全章21源稀疏声景-v1/essex-native-defaults-install.js",
+    "开发工作区/DWL急速列车全章21源稀疏声景-v1/essex-native-literal-foley-install.js",
+    "开发工作区/DWL急速列车初始地图可读性-v2/dwl-essex-map-readability.css",
+    "开发工作区/DWL急速列车现owner双轴原生接续-v1/dwl-essex-map-provider.native-axes.js",
+    "开发工作区/DWL急速列车现owner双轴原生接续-v1/essex-native-handoff-bootstrap.js",
+    "开发工作区/DWL急速列车现owner双轴原生接续-v1/essex-native-source-runtime.js",
+    "开发工作区/DWL急速列车现owner双轴原生接续-v1/essex-presentation-planner.native.js",
+    "开发工作区/DWL急速列车现owner双轴原生接续-v1/essex-source-driver.native.js",
+    "开发工作区/DWL急速列车空房间与车头停留融合接续-v1/essex-ambient-hold-install.js",
+    "开发工作区/DWL急速列车空房间与车头停留融合接续-v1/essex-map-policy.ambient.js",
+    "开发工作区/DWL未见者34源稀疏声景-v1/unseen-native-defaults-install.js",
+    "开发工作区/DWL未见者34源稀疏声景-v1/unseen-native-literal-foley-install.js",
+    "开发工作区/DWL未见者余30场原native素材接续-v1/unseen-empty-location-visual.js",
+    "开发工作区/DWL未见者准备与原位源接续-v1/unseen-map-policy.native.js",
+    "开发工作区/DWL未见者地图艺术与直线提示ROOT-v1/unseen-native-map.art-v2.css",
+    "开发工作区/DWL未见者完整现owner原生接续-v2/unseen-planner.native.js",
+    "开发工作区/DWL未见者完整现owner原生接续-v2/unseen-source-driver.native.js",
+    "开发工作区/DWL未见者找牌与空面提示窄后继-v1/unseen-initial-entry-bootstrap.ux.js",
+    "开发工作区/DWL未见者找牌与空面提示窄后继-v1/unseen-native-handoff.ux.js",
+    "开发工作区/DWL未见者本幕布置公共入口可达-v1/core-chapter-preparation-bootstrap.unseen-registry-port.js",
+    "开发工作区/DWL毁灭之地Act与山脚初始调查薄接续-v1/doom-base-empty-visual-install.js",
+    "开发工作区/DWL毁灭之地任意章原owner纸面入口-v1/doom-initial-entry-bootstrap.external-paper.js",
+    "开发工作区/DWL毁灭之地任意章原owner纸面入口-v1/restart-game.doom-explicit-paper-title.js",
+    "开发工作区/DWL毁灭之地准备与原位源接续-v1/doom-planner.native.js",
+    "开发工作区/DWL毁灭之地准备与原位源接续-v1/doom-preparation-rules.js",
+    "开发工作区/DWL毁灭之地准备与原位源接续-v1/doom-source-driver.native.js",
+    "开发工作区/DWL毁灭之地十五地点与六空面融合分镜-v1/doom-empty6-visual-install.js",
+    "开发工作区/DWL毁灭之地完整现owner原生接续-v4/doom-map-policy.reveal-clues-unknown.js",
+    "开发工作区/DWL毁灭之地完整现owner原生接续-v4/doom-native-handoff.full-source.js",
+    "开发工作区/DWL毁灭之地完整私有集成-H45-v1/ROOT-全33与真实音池只读状态-H45.js",
+    "开发工作区/DWL毁灭之地已批纸面与首两媒体精确接续-v2/doom-approved-paper-display.js",
+    "开发工作区/DWL毁灭地图原位接续ROOT-v1/doom-native-map.css",
+    "开发工作区/DWL毁灭地图原位接续ROOT-v1/dwl-doom-map-provider.js",
+    "开发工作区/DWL毁灭地图原位接续ROOT-v1/scene-map.provider-visibility.js",
+    "开发工作区/DWL百赌26固定N同owner接续-v1/house-native-remaining-install.js",
+    "开发工作区/DWL百赌34场默认声景与原片Foley-v1/house-34-defaults-install.js",
+    "开发工作区/DWL百赌H51两段原图焦点细镜-v1/house-H51-focus-board-install.js",
+    "开发工作区/DWL百赌H53三房间原图焦点细镜-v1/house-H53-room-focus-install.js",
+    "开发工作区/DWL百赌三图新C原板精确接续-v1/house-three-fused-board-install.js",
+    "开发工作区/DWL百赌围近两镜实图接续-v1/house-surround-art-install.js",
+    "开发工作区/DWL百赌开场原native素材接续-v1/house-native-opening-install.js",
+    "开发工作区/DWL百赌揭示与后门同源修复-H57-v1/serve_checkpoint57.py",
+    "开发工作区/DWL百赌摩尔根R2逃离细镜补充-v1/house-morgan-r2-fine-install.js",
+    "开发工作区/DWL百赌新源黑场与真词Foley窄继承-v3/house-native-literal-foley-install.js",
+    "开发工作区/DWL百赌新源黑场与真词Foley窄继承-v3/house-native-source-blackout.js",
+    "开发工作区/DWL百赌融合固定声-H51-v1/ROOT-H51-readonly-evidence.js",
+    "开发工作区/DWL百赌融合固定声-H51-v1/serve_checkpoint51.py",
+    "开发工作区/DWL目录展开状态原owner窄修-H51-v1/director-runtime.expansion-state.js",
+    "开发工作区/DWL真词Foley停顿后运行时窄继承-v1/literal-token-start-storyboard-runtime.js",
+    "开发工作区/DWL短分镜可选运镜-v1/cinematic-motion.js",
+    "开发工作区/DWL血染祭坛余22场原native分镜接续-v1/blood-empty-location-visual.js",
+    "开发工作区/DWL血染祭坛批准开场同owner接续-v1/dwl-blood-map-readability.css",
+    "开发工作区/DWL血染祭坛现native稀疏声景-v1/blood-native-defaults-install.js",
+    "开发工作区/DWL血染祭坛现native稀疏声景-v1/blood-native-literal-foley-install.js",
+    "开发工作区/DWL血染祭坛现owner双轴原生接续-v1/blood-initial-native-guard.full-source.js",
+    "开发工作区/DWL血染祭坛现owner双轴原生接续-v1/blood-map-host-adapter.native.js",
+    "开发工作区/DWL血染祭坛现owner双轴原生接续-v1/blood-map-policy.native.js",
+    "开发工作区/DWL血染祭坛现owner双轴原生接续-v1/blood-native-handoff-bootstrap.js",
+    "开发工作区/DWL血染祭坛现owner双轴原生接续-v1/blood-native-map-assets.js",
+    "开发工作区/DWL血染祭坛现owner双轴原生接续-v1/blood-presentation-planner.native.js",
+    "开发工作区/DWL血染祭坛现owner双轴原生接续-v1/blood-source-driver.native.js",
+    "开发工作区/DWL血色任意章实牌冷载-v1/dwl-blood-initial-entry-bootstrap.cold-paper.js",
+    "开发工作区/DWL血色地图完整适配视口-v3/blood-native-map-inline.fit.css",
+    "开发工作区/DWL血色地图实牌版本显示-v2/dwl-location-map-dom.blood-version-display.js",
+    "开发工作区/DWL血色纸面版本与生成显示-v1/blood-native-source-runtime.paper-display.js",
+    "开发工作区/DWL课外35场默认声景接续-v1/extra-35-default-soundscape-install.js",
+    "开发工作区/DWL课外73字开场最小接续-v3/source-opening-cursor.js",
+    "开发工作区/DWL课外中央迷雾原地图事实窄修-H58-v1/immersive-controls.campus-and-house-actual-fog.js",
+    "开发工作区/DWL课外余24场纯视觉运镜后继-v1/extra-remaining24-motion-install.js",
+    "开发工作区/DWL课外六修订稀疏Foley接续-v1/extra-six-literal-foley-install.js",
+    "开发工作区/DWL课外六修订稀疏Foley接续-v1/extra-six-literal-scene-effects-runtime.js",
+    "开发工作区/DWL课外六源ROLE刷新同源接续-v1/extra-02044b-approved-install.js",
+    "开发工作区/DWL课外六源ROLE刷新同源接续-v1/extra-approved-five-scenes-install.js",
+    "开发工作区/DWL课外准备清单补齐-v2/dwl-extra-initial-hold.css",
+    "开发工作区/DWL课外前11场余32镜纯视觉运镜-v1/extra-first32-motion-install.js",
+    "开发工作区/DWL课外原生顺序联调-v1/ROOT-现音效池被动事件证据-v2-结束清理.js",
+    "开发工作区/DWL课外固定声与真实音效-H50-v1/serve_checkpoint50.py",
+    "开发工作区/DWL课外至百赌幕间博物馆准备-v1/dwl-following-entry.css",
+    "开发工作区/DWL课外起始三牌最小接续-v3/dwl-extra-actual-quad-selector.js",
+    "开发工作区/DWL迷失时空32源默认与稀疏声景-v1/lost32-native-soundscape-install.js",
+    "开发工作区/DWL迷失时空R1归来村民融合分镜-v1/lost-r1-ending-material-install.js",
+    "开发工作区/DWL迷失时空R2村民山顶融合分镜-v1/lost-r2-ending-material-install.js",
+    "开发工作区/DWL迷失时空R3撕裂终局融合分镜-v1/lost-r3-ending-material-install.js",
+    "开发工作区/DWL迷失时空七空地点融合环境-v1/余五空面/lost-empty-5-material-install.js",
+    "开发工作区/DWL迷失时空七空地点融合环境-v1/首两空面/lost-empty-2-material-install.js",
+    "开发工作区/DWL迷失时空三地点背叙事共享融合镜-v1/lost-room-backs-material-install.js",
+    "开发工作区/DWL迷失时空同director界面接续-v2/dwl-lost-map-provider.js",
+    "开发工作区/DWL迷失时空同director界面接续-v2/lost-native-media-guard.js",
+    "开发工作区/DWL迷失时空地点首访朗读-v3/lost-room-arrival-install.js",
+    "开发工作区/DWL迷失时空地点首访朗读-v3/lost-room-arrival.js",
+    "开发工作区/DWL迷失时空地点首访朗读-v3/lost-source-driver.arrival.js",
+    "开发工作区/DWL迷失时空完整现owner原生接续-v1/lost-map-policy.actual-empty-scenes.js",
+    "开发工作区/DWL迷失时空完整现owner原生接续-v1/lost-planner.native.js",
+    "开发工作区/DWL迷失时空密谋五源融合分镜-v1/lost-agenda-material-install.js",
+    "开发工作区/DWL迷失时空批准原位源注册-v1/lost-stale-gen-guard.js",
+    "开发工作区/DWL迷失时空未救学生条件融合分镜-v1/lost-failed-students-material-install.js",
+    "开发工作区/DWL迷失时空献祭姓名条件融合分镜-v1/lost-sacrificed-names-material-install.js",
+    "开发工作区/DWL迷失时空献祭姓名条件融合分镜-v1/verify_all24_and_dwl_field_coverage.cjs",
+    "开发工作区/DWL迷失时空行动四归途补图-v1/lost-act4-material-install.js",
+    "开发工作区/DWL迷失时空迷失与R4精确复用分镜-v1/lost-reuse-ending-material-install.js",
+    "开发工作区/DWL顶部规则提示去重-H53-v1/serve_checkpoint53.py",
+    "开发工作区/DWL首三章短确认原owner接续-H61-v1/dwl-extra-initial-drawer-bootstrap.human-paper.js",
+    "开发工作区/DWL首三章短确认原owner接续-H61-v1/dwl-extra-progression.human-paper.js",
+    "开发工作区/DWL首三章短确认原owner接续-H61-v1/dwl-following-entry-bootstrap.human-paper.js",
+    "开发工作区/DWL首三章短确认原owner接续-H61-v1/dwl-museum-map-provider.human-paper.js",
+    "开发工作区/DWL首三章短确认原owner接续-H61-v1/house-source-branch-provider.human-display.js",
+    "开发工作区/DWL首三章短确认原owner接续-H61-v1/museum-native-source-runtime.human-paper.js",
+    "开发工作区/Git代码管理/README.md",
+    "开发工作区/Git代码管理/current-code-sources.json",
+    "开发工作区/Git代码管理/verify_current_code_index.py",
+    "开发工作区/H48-Doom结算至Lost可见入口-v1/dwl-extra-chapter-offer.doom-lost-visible.js",
+    "开发工作区/H48-Lost撤退地点名源一致-v1/lost-native-ui-install.source-card-name.js",
+    "开发工作区/H48-Lost结算至尾声可见入口-v1/epilogue-native-ui-install.preview-footer.js",
+    "开发工作区/H48字幕行首标点禁则-v1/subtitle-linebreak-kinsoku.js",
+    "开发工作区/H48尾声同栈首图预置-v1/epilogue-first-frame-enter.js",
+    "开发工作区/H48恢复态footer与地图标签窄修-v1/lost-map-compact.readable.css",
+    "开发工作区/H48恢复态footer与地图标签窄修-v1/lost-map-compact.readable.js",
+    "开发工作区/H48恢复态footer与地图标签窄修-v1/lost-native-transport.restored-map.js",
+    "开发工作区/H48目录退役源与地点正反面审查-v1/lost-catalog-source-guard.js",
+    "开发工作区/Lost推进条件与布置简化-v3/lost-advance-captions.css",
+    "开发工作区/Lost推进条件与布置简化-v3/lost-paper-ui.readable-tokens.js",
+    "开发工作区/Lost条件注释首次刷新窄后继-v4/lost-advance-captions.js",
+    "开发工作区/Lost过场布置与空地图隐藏窄修-v1/lost-immersive-visibility.js",
+    "开发工作区/Lost选播地图DOM隐藏窄后继-v2/lost-map-presentation-dom.css",
+    "开发工作区/Lost选播地图DOM隐藏窄后继-v2/lost-map-presentation-dom.js",
+    "开发工作区/PTC39真实C融合分镜原owner接续-v1/storyboard-runtime.ptc-physical-prefix.js",
+    "开发工作区/PTC79双静态声表原刷新接续-v2/make_reference_wiring.cjs",
+    "开发工作区/PTC79双静态声表原刷新接续-v2/probe_setup.cjs",
+    "开发工作区/PTC79双静态声表原刷新接续-v2/setup_composed_owner.cjs",
+    "开发工作区/PTC79双静态声表原刷新接续-v2/test_actual_refresh_owners.cjs",
+    "开发工作区/PTC79双静态声表原刷新接续-v2/verify_static_readonly.cjs",
+    "开发工作区/PTC双章原owner独立组合预览候选-v1/app-user/诡镇氛围伴侣.html",
+    "开发工作区/PTC双章原owner独立组合预览候选-v1/app/诡镇氛围伴侣.html",
+    "开发工作区/PTC双章原owner独立组合预览候选-v1/build_preview.py",
+    "开发工作区/PTC双章原owner独立组合预览候选-v1/core-chapter-preparation-bootstrap.ptc-H61.js",
+    "开发工作区/PTC双章原owner独立组合预览候选-v1/derive_four_owners.py",
+    "开发工作区/PTC双章原owner独立组合预览候选-v1/dwl-extra-progression.ptc-H61.js",
+    "开发工作区/PTC双章原owner独立组合预览候选-v1/framework-version.preview.js",
+    "开发工作区/PTC双章原owner独立组合预览候选-v1/lastking-preview-readiness-gate.js",
+    "开发工作区/PTC双章原owner独立组合预览候选-v1/preparation-entry-visibility.ptc-H61.js",
+    "开发工作区/PTC双章原owner独立组合预览候选-v1/restart-game.ptc-H61.js",
+    "开发工作区/PTC双章原owner独立组合预览候选-v1/run_rebased_native_module.cjs",
+    "开发工作区/PTC双章原owner独立组合预览候选-v1/serve_ptc_preview.py",
+    "开发工作区/PTC双章原owner独立组合预览候选-v1/test_preview_composition.cjs",
+    "开发工作区/PTC双章原owner独立组合预览候选-v1/verify_preview_readonly.cjs",
+    "开发工作区/PTC地图唯一轴接续-v1/fixture-dom.cjs",
+    "开发工作区/PTC序章谢幕原owner接续-v1/ptc-curtain-progression.native.js",
+    "开发工作区/PTC序章谢幕原owner接续-v1/ptc-native-bridge.js",
+    "开发工作区/PTC序章谢幕原owner接续-v1/ptc-native-map.css",
+    "开发工作区/PTC序章谢幕原owner接续-v1/ptc-native-ui-install.js",
+    "开发工作区/PTC序章谢幕批准后实际执行-v3/test_ptc_owner.cjs",
+    "开发工作区/PTC最后王者40原生ID唯一源媒体接续-v1/test_lastking_native_owner.cjs",
+    "开发工作区/PTC谢幕R2单79实际修复-v1/test_repair_owner.cjs",
+    "开发工作区/PTC谢幕R2新59秒真实C融合板窄后继-v1/ptc-native-fused-board-install.js",
+    "开发工作区/全屏二级设置入口-v1/immersive-settings-entry.js",
+    "开发工作区/公网首页在线与离线下载UX-v2/title-screen.js",
+    "开发工作区/博物馆两空面环境停留-v1/museum-empty-hall-visual.js",
+    "开发工作区/博物馆中央迷雾与原抽屉身份窄接-v3/build_candidate.cjs",
+    "开发工作区/博物馆中央迷雾与原抽屉身份窄接-v3/dwl-museum-map-provider.native-fog.js",
+    "开发工作区/博物馆中央迷雾与原抽屉身份窄接-v3/fixture_fog.cjs",
+    "开发工作区/博物馆中央迷雾与原抽屉身份窄接-v3/fixture_restore.cjs",
+    "开发工作区/博物馆中央迷雾与原抽屉身份窄接-v3/freeze_candidate.cjs",
+    "开发工作区/博物馆中央迷雾与原抽屉身份窄接-v3/immersive-controls.museum-native-fog.js",
+    "开发工作区/博物馆中央迷雾与原抽屉身份窄接-v3/test_fog.cjs",
+    "开发工作区/博物馆中央迷雾与原抽屉身份窄接-v3/verify_delta.cjs",
+    "开发工作区/博物馆现owner双轴原生接续-v1/museum-hold-policy.js",
+    "开发工作区/博物馆现owner双轴原生接续-v1/museum-presentation-planner.js",
+    "开发工作区/博物馆现owner双轴原生接续-v1/museum-step-runner.native.js",
+    "开发工作区/博物馆直入与迷雾整合-H62-v1/app-checkpoint62/诡镇氛围伴侣.html",
+    "开发工作区/博物馆直入与迷雾整合-H62-v1/app-user62/诡镇氛围伴侣.html",
+    "开发工作区/博物馆直入与迷雾整合-H62-v1/build_candidate62.py",
+    "开发工作区/博物馆直入与迷雾整合-H62-v1/framework-version.preview.js",
+    "开发工作区/博物馆直入与迷雾整合-H62-v1/freeze_candidate62.py",
+    "开发工作区/博物馆直入与迷雾整合-H62-v1/serve_checkpoint62.py",
+    "开发工作区/地图真实卡面与DOM接续-v2-DWL-血染祭坛/blood-face-evidence.js",
+    "开发工作区/地图真实卡面与DOM接续-v2-DWL-血染祭坛/blood-verified-map-policy.js",
+    "开发工作区/地点限制括号前置原decorator窄后继-v1/advance-conditions.location-qualifier.js",
+    "开发工作区/导演敦威治尾声实际接续-v2-批准中文/epilogue-planner.js",
+    "开发工作区/导演敦威治尾声实际接续-v2-批准中文/epilogue-runtime.js",
+    "开发工作区/扩展后续源审/地图运行时接入-v2-PTC/ptc-curtain-state.js",
+    "开发工作区/校园地图与地点限制整合-H60-v1/serve_checkpoint60.py",
+    "开发工作区/校园地图按实牌直接进入窄后继-v1/dwl-campus-map-provider.direct-entry.js",
+    "开发工作区/百赌主地图短提示窄后继-v1/dwl-house-map-provider.short-hints.js",
+    "开发工作区/百赌先行真实序章同owner接续-v1/dwl-prologue-choice-install.js",
+    "开发工作区/百赌先行真实序章同owner接续-v1/house-native-handoff-bootstrap.js",
+    "开发工作区/百赌地图短确认与课外迷雾整合-H59-v1/serve_checkpoint59.py",
+    "开发工作区/百赌现owner双轴原生接续-v1/house-native-ui.css",
+    "开发工作区/百赌现owner双轴原生接续-v1/presentation-step-runner.js",
+    "开发工作区/百赌纯跳转去空确认-v2-批准纸面寿命/house-chapter-planner.js",
+    "开发工作区/百赌纸面确认短文案原owner后继-v1/house-native-source-runtime.short-paper.js",
+    "开发工作区/百赌迷雾与VIP图标整合-H58-v1/serve_checkpoint58.py",
+    "开发工作区/首三章短确认整合-H61-v1/run_one_report_isolated.cjs",
+    "开发工作区/首三章短确认整合-H61-v1/serve_checkpoint61.py"
+  ],
+  "mediaCopied": 0,
+  "nativeAccepted": false,
+  "servicesChanged": false,
+  "published": false
+}

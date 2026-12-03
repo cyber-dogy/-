@@ -1,0 +1,3 @@
+const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert/strict'),P=__dirname,D=path.dirname(P),J=p=>JSON.parse(fs.readFileSync(p,'utf8').replace(/^\uFEFF/,''));
+function setup(){const old=fs.readFileSync,rt=D+'/PTC39真实C融合分镜原owner接续-v1/storyboard-runtime.ptc-physical-prefix.js';fs.readFileSync=function(p,...a){return old.call(this,['literal-token-start-storyboard-runtime.js','storyboard-runtime.js'].includes(path.basename(String(p)))?rt:p,...a)};let e;try{e=require(D+'/PTC最后王者40原生ID唯一源媒体接续-v1/test_lastking_native_owner.cjs').setup()}finally{fs.readFileSync=old}e.load(D+'/PTC谢幕R2新59秒真实C融合板窄后继-v1/ptc-native-fused-board-data.js');e.load(D+'/PTC谢幕R2新59秒真实C融合板窄后继-v1/ptc-native-fused-board-install.js');return e}
+module.exports={setup};

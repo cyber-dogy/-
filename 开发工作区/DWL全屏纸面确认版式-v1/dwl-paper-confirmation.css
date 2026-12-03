@@ -1,0 +1,17 @@
+/* Shared visual scale for the existing DWL dialog only. No behavior or extra controls. */
+#dwlProgressionChoiceDialog{box-sizing:border-box;width:min(92vw,1000px);max-width:calc(100vw - 24px);position:fixed;top:12dvh;bottom:26dvh;max-height:calc(62dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:auto;margin:auto;padding:clamp(16px,2.2vw,28px);font:inherit;font-size:clamp(16px,2.03125vw,26px);line-height:1.42;color:#eee5d1;background:rgba(10,16,16,.36);border:0;border-radius:0;box-shadow:none;text-shadow:0 1px 4px #000}
+#dwlProgressionChoiceDialog::backdrop{background:rgba(0,0,0,.55)}
+#dwlProgressionChoiceDialog h2{font:inherit;font-size:1.06em;line-height:1.3;color:#e4ce98;text-align:center;margin:0 0 .8em}
+#dwlProgressionChoiceDialog p{font:inherit;line-height:1.42;margin:.55em 0;overflow-wrap:anywhere}
+#dwlProgressionChoiceDialog label{font:inherit;line-height:1.42}
+#dwlProgressionChoiceDialog label.inline{display:flex;align-items:flex-start;gap:.55em;min-height:44px;padding:.3em 0;margin:.4em 0}
+#dwlProgressionChoiceDialog input[type=checkbox]{flex:none;width:1em;height:1em;min-width:22px;min-height:22px;margin:.15em 0 0;accent-color:#baa56b}
+#dwlProgressionChoiceDialog select{box-sizing:border-box;max-width:100%;min-height:44px;font:inherit;color:inherit;background:#15201ce6;border:1px solid #b9a47366;border-radius:3px}
+#dwlProgressionChoiceDialog .progression-choice-buttons{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:.45em .8em;margin:.65em 0 0}
+#dwlProgressionChoiceDialog button{box-sizing:border-box;max-width:100%;min-height:44px;white-space:normal;overflow-wrap:anywhere;padding:.3em .65em;font:inherit;line-height:1.35;color:inherit;background:transparent;border:1px solid transparent;border-radius:3px;text-shadow:inherit}
+#dwlProgressionChoiceDialog button:hover,#dwlProgressionChoiceDialog button:focus-visible{background:#b8a07026;border-color:#c4b07577;outline:none}
+#dwlProgressionChoiceDialog .dwl-choice-button{flex:0 1 auto}
+#dwlProgressionChoiceDialog #dwlChoiceLater{display:block;margin:.6em auto 0;opacity:.78}
+#dwlProgressionChoiceDialog p[role=status]:empty{display:none}
+#dwlProgressionChoiceDialog p[role=status]{color:#e2c899;text-align:center}
+@media(max-width:700px){#dwlProgressionChoiceDialog{width:96vw;max-width:calc(100vw - 12px);padding:12px}#dwlProgressionChoiceDialog .progression-choice-buttons{gap:.3em}#dwlProgressionChoiceDialog .dwl-choice-button{flex:1 1 42%}}
