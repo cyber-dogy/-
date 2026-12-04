@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "createdAt": "2026-12-03T22:05:18.792127+08:00",
-  "scope": "Program snapshots through local delivered V83/PWA83; media/source/role/PCM/bank excluded; public remains .3; whole-DWL incomplete",
+  "scope": "Program snapshots through delivered RAW85/PWA85 candidate and original fictional voice adapters; no media, full narrative, reference text, PCM/ICL, bank or model weights. Full DWL artistic and branch review remains incomplete.",
   "auditFreezeSHA256": "aac7682bbfb97c15e900f84d80ee33350cbbf1240f1d07713bfdb389f502e0d6",
   "H62FreezeSHA256": "cab5d3184378d4e20d309517bd0a00051719a7518bfa4f9af29d47948b6e513f",
   "PTCIndependentFreezeSHA256": "05e0c85349283184dc861053b10e7b30b2f3583408664f407abef911f45a4076",
@@ -4357,6 +4357,300 @@
         "H83-code-snapshot-not-native-release"
       ],
       "urls": []
+    },
+    {
+      "path": "开发工作区/Doom独立正式开场同owner一次接续-H84-v1/restart-game.doom-native-initial-once.js",
+      "sha256": "50099b86f499a23977b65c407e15dd7a00d3d1689afe375e2014d6d6143ffb93",
+      "bytes": 15220,
+      "scopes": [
+        "H84-runtime"
+      ],
+      "urls": [
+        "restart-game.js"
+      ]
+    },
+    {
+      "path": "开发工作区/Doom独立正式开场同owner一次接续-H84-v1/test_original_doom_standalone.cjs",
+      "sha256": "3ec9abc1c440d8930b9c25c942255f0372aec126358f524758502c0ce58a7eb0",
+      "bytes": 9100,
+      "scopes": [
+        "H84-test"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/Unseen独立正式标题同owner接续候选-v1/restart-game.unseen-native-formal-entry.js",
+      "sha256": "ed834bd782908d2edd39d103bd58499130515813b9d34cd1f09eb752ae972761",
+      "bytes": 15359,
+      "scopes": [
+        "H85-runtime"
+      ],
+      "urls": [
+        "restart-game.js"
+      ]
+    },
+    {
+      "path": "开发工作区/Unseen独立正式标题同owner接续候选-v1/test_original_unseen_title.cjs",
+      "sha256": "68348cefa73260a94ecb73779433c4e234ce45abeb6d66983c3b0f2664f6d740",
+      "bytes": 10405,
+      "scopes": [
+        "H85-test"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/H84固定本机端口薄入口与用户切换-v2/serve_checkpoint84.py",
+      "sha256": "cf7d86bacfeea8623c0f555fd2e511b6601322dc5078dab52d8c74e205657ef1",
+      "bytes": 1440,
+      "scopes": [
+        "H84-fixed-entry"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/H84固定本机端口薄入口与用户切换-v2/serve_user84.py",
+      "sha256": "032b07080ded76631f0407a96506dd774f39225e6a2584cce31c7d66a3b314d1",
+      "bytes": 1416,
+      "scopes": [
+        "H84-fixed-entry"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/H84固定本机端口薄入口与用户切换-v2/switch_user84_v2_strict.ps1",
+      "sha256": "2581dc82a9ae98fb7961dbf6de46f4a71386adb0becee7fad1b3b98b4df60f3c",
+      "bytes": 9836,
+      "scopes": [
+        "H84-switch"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/H84固定本机端口薄入口与用户切换-v2/test_real_main_cli_no_listener.py",
+      "sha256": "fdb4f93c8477551a0af3fa622716a421509b8a00414e235246136491ca61dc0d",
+      "bytes": 3098,
+      "scopes": [
+        "H84-test"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/H84固定本机端口薄入口与用户切换-v2/test_restored83_receipt_guard.ps1",
+      "sha256": "ef7837c72c56bc6f5e50aad0647bfdc6e58687cbe26e750283867c19c0ac79a3",
+      "bytes": 2673,
+      "scopes": [
+        "H84-test"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/H84固定本机端口薄入口与用户切换-v2/test_switch_pure_guards.ps1",
+      "sha256": "56e92c9e18c04484e214bc4f7e6d67b4cbbbd798d030b36af42fb652505134d3",
+      "bytes": 3596,
+      "scopes": [
+        "H84-test"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/Unseen正式标题原owner隔离整合-H85-v1/build_raw85.py",
+      "sha256": "d6645f1ca0513aa89510f21583026ba313028e83170eceb99e81c297baa9c6ba",
+      "bytes": 8726,
+      "scopes": [
+        "H85-builder"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/Unseen正式标题原owner隔离整合-H85-v1/serve_matrix18848.py",
+      "sha256": "e1f7f973f07b63e287ce0cd61eab0868004976a34a683f5d95d4644d698fb689",
+      "bytes": 2485,
+      "scopes": [
+        "H85-matrix-entry"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/Unseen正式标题原owner隔离整合-H85-v1/test_real_main85_no_listener.py",
+      "sha256": "8365337334341ed527e6da5ba45eeb81320be74fbfc53b7509b8a51591b17d01",
+      "bytes": 2472,
+      "scopes": [
+        "H85-test"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/Unseen正式标题原owner隔离整合-H85-v1/verify_pre_stop85.py",
+      "sha256": "24f04a6302dd81445fe1864e39c2c46426fdcb01810cb2a3e6fe8c9ce7896b92",
+      "bytes": 1005,
+      "scopes": [
+        "H85-verifier"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/PTC往昔回响九中性参考与ICL适配-v1/run_nine_references.py",
+      "sha256": "1fc9309944e5205fdbb761a93707015f2a82ef2d1bf1b75e80f880ec0a2e575a",
+      "bytes": 26942,
+      "scopes": [
+        "PTC-nine-reference-runner"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/PTC往昔回响九中性参考与ICL适配-v1/test_guard.py",
+      "sha256": "89f08dd958ecb537622c6797d5a11420e703e1ef59598ba1144f7e9f96a7cb42",
+      "bytes": 8090,
+      "scopes": [
+        "PTC-nine-reference-test"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/任务运行/PTC九参考预检接口窄修与CPU内容校核-v1/audit_nine_reference_content_cpu.py",
+      "sha256": "3c044e17f84ce67eddd3face06d088c08979c109e56ab1237d9fc651475ff122",
+      "bytes": 13100,
+      "scopes": [
+        "PTC-reference-CPU-audit"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/任务运行/PTC九参考预检接口窄修与CPU内容校核-v1/preflight_design_host.v2.py",
+      "sha256": "186a1a10aa7bdf52f62146e3ef12bcabddef83fcb028457e370a9354cb1ebfe8",
+      "bytes": 5321,
+      "scopes": [
+        "PTC-reference-host-preflight"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/任务运行/PTC两参考疑点CPU盲核-v1/recheck_two_references_cpu.py",
+      "sha256": "65a678e7b2b14300ea1ec7459a71c87284d0ed65b4f63baa2ed2adca62dae0c2",
+      "bytes": 7836,
+      "scopes": [
+        "PTC-reference-CPU-recheck"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/PTC往昔回响十九对白固定源与导演执行候选-v1/run_dialogue19_candidate.py",
+      "sha256": "f58325f6fe64d8436189c6ca20644b1bd18ea4eeae7d84795f075abbefb8ad20",
+      "bytes": 22940,
+      "scopes": [
+        "PTC-dialogue19-runner"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/PTC往昔回响十九对白固定源与导演执行候选-v1/test_dialogue19_cpu.py",
+      "sha256": "f677dc8635966c9c431c551dd0163119e7ba2b893825c692c640eae48b2dcaa6",
+      "bytes": 8783,
+      "scopes": [
+        "PTC-dialogue19-test"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/H85用户固定18832薄入口与严格切换-v1/serve_user85.py",
+      "sha256": "2732c7a711ff4ed0f10bf9a903e08060b91254005186e47ae3eaf79f1b865443",
+      "bytes": 2555,
+      "scopes": [
+        "H85-user-entry"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/H85用户固定18832薄入口与严格切换-v1/switch_user85_strict.ps1",
+      "sha256": "da80cd634d5a9dc970af76765f3a9a825fa8a17f1f8bea07be8c51befb865f00",
+      "bytes": 10562,
+      "scopes": [
+        "H85-user-switch"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/H85用户固定18832薄入口与严格切换-v1/test_actual_prior84_guard.ps1",
+      "sha256": "8e9189dc416b8f2401ca422eff983855e5b30ec8ba09f0d2fd7ff2d210f258b0",
+      "bytes": 2444,
+      "scopes": [
+        "H85-user-tests"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/H85用户固定18832薄入口与严格切换-v1/test_real_user85_main_no_listener.py",
+      "sha256": "1843229fdca9dd73de65d5fb4e84c866f681dd58b4da175638d88d7b3cc622d4",
+      "bytes": 2404,
+      "scopes": [
+        "H85-user-tests"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/H85用户固定18832薄入口与严格切换-v1/test_switch_pure_guards.ps1",
+      "sha256": "724a6dbcb4a919d99612990efec7a286840eed89b7d7d9b5c6ae4ff0092224df",
+      "bytes": 3606,
+      "scopes": [
+        "H85-user-tests"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/Unseen正式一次开场与PWA框架整合-H85-v1/build_framework85.cjs",
+      "sha256": "6c9263989b8eca179ba6435d280455d7cf737d25d8b651df0f9182ed1d013a73",
+      "bytes": 5963,
+      "scopes": [
+        "PWA85-builder"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/Unseen正式一次开场与PWA框架整合-H85-v1/serve_staging.py",
+      "sha256": "6a1bc88b72c50bd7bd70e441282490ed3713cc07356f1c7b0793c779e0370a8c",
+      "bytes": 4313,
+      "scopes": [
+        "PWA85-entry"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/Unseen正式一次开场与PWA框架整合-H85-v1/start_isolated_candidate.ps1",
+      "sha256": "ddce517f9cd80804a761606f8d8c946cebe76244d67d095980be557aa926f217",
+      "bytes": 1378,
+      "scopes": [
+        "PWA85-launch"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/Unseen正式一次开场与PWA框架整合-H85-v1/test_final_identity.cjs",
+      "sha256": "e5185f479a5bd8181eac6ec7950b7cdf5d70873045b9df832bf2af4202908f67",
+      "bytes": 2148,
+      "scopes": [
+        "PWA85-tests"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/Unseen正式一次开场与PWA框架整合-H85-v1/test_real_main85_no_listener.py",
+      "sha256": "b8ae5f1f73e893d27cc6fc0309e20c4b4ab2ac4c6dbe90df8fa0d0e43cf870eb",
+      "bytes": 1877,
+      "scopes": [
+        "PWA85-tests"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/Unseen正式一次开场与PWA框架整合-H85-v1/sw.candidate.js",
+      "sha256": "98002d9c958c8a2da2ae8644ec19f6ce3471a7fc8fc8b1036da463236b5851e0",
+      "bytes": 9048,
+      "scopes": [
+        "PWA85-runtime"
+      ],
+      "urls": [
+        "sw.js"
+      ]
     }
   ],
   "newlyTrackedProgramPaths": [
@@ -5102,17 +5396,50 @@
   "initialProgramCommit": "cc9d00179a2979ad5ee141299e91406958de255f",
   "supplementalExternalDataGuardReviewSHA256": "b1f5aafb72afa532db2cb07c76e2a01b2a15e6f780d402fd71fef5b6e0541572",
   "expectedStagedPaths": [
-    "README.md",
     "制作规范与问题追踪.md",
-    "开发工作区/Git代码管理/current-code-sources.json"
+    "开发工作区/Doom独立正式开场同owner一次接续-H84-v1/restart-game.doom-native-initial-once.js",
+    "开发工作区/Doom独立正式开场同owner一次接续-H84-v1/test_original_doom_standalone.cjs",
+    "开发工作区/Git代码管理/current-code-sources.json",
+    "开发工作区/H84固定本机端口薄入口与用户切换-v2/serve_checkpoint84.py",
+    "开发工作区/H84固定本机端口薄入口与用户切换-v2/serve_user84.py",
+    "开发工作区/H84固定本机端口薄入口与用户切换-v2/switch_user84_v2_strict.ps1",
+    "开发工作区/H84固定本机端口薄入口与用户切换-v2/test_real_main_cli_no_listener.py",
+    "开发工作区/H84固定本机端口薄入口与用户切换-v2/test_restored83_receipt_guard.ps1",
+    "开发工作区/H84固定本机端口薄入口与用户切换-v2/test_switch_pure_guards.ps1",
+    "开发工作区/H85用户固定18832薄入口与严格切换-v1/serve_user85.py",
+    "开发工作区/H85用户固定18832薄入口与严格切换-v1/switch_user85_strict.ps1",
+    "开发工作区/H85用户固定18832薄入口与严格切换-v1/test_actual_prior84_guard.ps1",
+    "开发工作区/H85用户固定18832薄入口与严格切换-v1/test_real_user85_main_no_listener.py",
+    "开发工作区/H85用户固定18832薄入口与严格切换-v1/test_switch_pure_guards.ps1",
+    "开发工作区/PTC往昔回响九中性参考与ICL适配-v1/run_nine_references.py",
+    "开发工作区/PTC往昔回响九中性参考与ICL适配-v1/test_guard.py",
+    "开发工作区/PTC往昔回响十九对白固定源与导演执行候选-v1/run_dialogue19_candidate.py",
+    "开发工作区/PTC往昔回响十九对白固定源与导演执行候选-v1/test_dialogue19_cpu.py",
+    "开发工作区/Unseen正式一次开场与PWA框架整合-H85-v1/build_framework85.cjs",
+    "开发工作区/Unseen正式一次开场与PWA框架整合-H85-v1/serve_staging.py",
+    "开发工作区/Unseen正式一次开场与PWA框架整合-H85-v1/start_isolated_candidate.ps1",
+    "开发工作区/Unseen正式一次开场与PWA框架整合-H85-v1/sw.candidate.js",
+    "开发工作区/Unseen正式一次开场与PWA框架整合-H85-v1/test_final_identity.cjs",
+    "开发工作区/Unseen正式一次开场与PWA框架整合-H85-v1/test_real_main85_no_listener.py",
+    "开发工作区/Unseen正式标题原owner隔离整合-H85-v1/build_raw85.py",
+    "开发工作区/Unseen正式标题原owner隔离整合-H85-v1/serve_matrix18848.py",
+    "开发工作区/Unseen正式标题原owner隔离整合-H85-v1/test_real_main85_no_listener.py",
+    "开发工作区/Unseen正式标题原owner隔离整合-H85-v1/verify_pre_stop85.py",
+    "开发工作区/Unseen独立正式标题同owner接续候选-v1/restart-game.unseen-native-formal-entry.js",
+    "开发工作区/Unseen独立正式标题同owner接续候选-v1/test_original_unseen_title.cjs",
+    "开发工作区/任务运行/PTC两参考疑点CPU盲核-v1/recheck_two_references_cpu.py",
+    "开发工作区/任务运行/PTC九参考预检接口窄修与CPU内容校核-v1/audit_nine_reference_content_cpu.py",
+    "开发工作区/任务运行/PTC九参考预检接口窄修与CPU内容校核-v1/preflight_design_host.v2.py"
   ],
-  "updatedAt": "2026-12-04T11:34:56.848222+08:00",
+  "updatedAt": "2026-12-04T14:30:30.592457+08:00",
   "H74FreezeSHA256": "ed2f63011b02e4b5265dee94bbb93a9fafd6489743ea83f48eb3be2a251877e6",
   "H74PureCodeReviewSHA256": "7b826a1bce351f5978f0b2ac46f1bb1546d97a2fdda7a18ecf52de9be6a15640",
   "V79ExactProgramProposalSHA256": "f2fc4d51e61fce1e0cbd6aabe81281c09c78904776379b8e5a80f793633254d0",
   "V80ReviewNote": "Use compiled installer with typed bank references and no Chinese/source text. Original uncompiled installer embeds two complete card texts and actor PCM partitions and remains excluded.",
   "H83NinePureCodeReviewSHA256": "00379124fc3553e97f9eb5ea80edc16e4d3c274ce03146f761e5c48357b05a5d",
   "H83NativeAccepted": true,
-  "actualDeliveredVersion": "V.20261204.83",
-  "H83NativeScope": "formal single opening, Lost Agenda4/R3/E1, PWA83/1.8 update and cold offline; not all DWL branches or iOS"
+  "actualDeliveredVersion": "V.20261204.85",
+  "H83NativeScope": "formal single opening, Lost Agenda4/R3/E1, PWA83/1.8 update and cold offline; not all DWL branches or iOS",
+  "H85PureProgramDeltaSHA256": "90e8f6c1b58fa2b32e508102ec652df2c4c44a113cb46e9b4256fc7d893512b6",
+  "H85NativeScope": "RAW正式准备→一次开场→warn自然→手稿→村；PWA84原安装更新85与准备/Skip到分支；不等于全分支/iOS/听审。"
 }
