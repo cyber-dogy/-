@@ -5,13 +5,16 @@ ap=argparse.ArgumentParser(allow_abbrev=False)
 for key in ['source','template','output']:ap.add_argument('--'+key,type=Path,required=True)
 ap.add_argument('--source-sha256',required=True);ap.add_argument('--previous-pid',type=int,action='append',default=[])
 ap.add_argument('--typed',action='store_true');ap.add_argument('--reviewed-source-and-proof',action='store_true')
+ap.add_argument('--typed-coordinate-v4',action='store_true')
 a=ap.parse_args();D=Path(__file__).resolve().parents[1];S=D.parent/'语音工作室'
 H=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();J=lambda p:json.loads(Path(p).read_text('utf-8-sig'))
 assert a.reviewed_source_and_proof,'ROOT must actually review exact source/proof before issuance'
-shared=D/('PTC固定N与ICL角色CPU共用类型接续-v2' if a.typed else 'PTC纯N实际批CPU2共用准备与执行-v1');sys.path.insert(0,str(shared))
+assert not a.typed_coordinate_v4 or a.typed
+shared=D/('PTC固定演员CPU原渲染坐标守卫窄后继-v4' if a.typed_coordinate_v4 else ('PTC固定N与ICL角色CPU共用类型接续-v2' if a.typed else 'PTC纯N实际批CPU2共用准备与执行-v1'));sys.path.insert(0,str(shared))
 if a.typed:
- assert H(shared/'prepare_fixed_actor_batch.py')=='55a48f01755ed612e1cfa4e901c5fd5c76ff1d48fdb1b7518f343dd86c8fc9b8'
- assert H(shared/'run_fixed_actor_batch_cpu2.py')=='cc7e79b15d528ad48a3013d961edc9b26fe65ba459944ccbc51d56074355105e'
+ prepSHA,entrySHA=('c34ffc69062da0d8d367a5eb8329df6d14a220aa91ed67955e51e1ad0d8dbf93','16e8a379cbe923ea7a17ba57daab7c806037fdcf80e3c030ce2dd9b1fb2eefa3')if a.typed_coordinate_v4 else('55a48f01755ed612e1cfa4e901c5fd5c76ff1d48fdb1b7518f343dd86c8fc9b8','cc7e79b15d528ad48a3013d961edc9b26fe65ba459944ccbc51d56074355105e')
+ assert H(shared/'prepare_fixed_actor_batch.py')==prepSHA
+ assert H(shared/'run_fixed_actor_batch_cpu2.py')==entrySHA
  import prepare_fixed_actor_batch as prep
 else:
  assert H(shared/'prepare_pure_n_batch.py')=='bd59e4577d9c80489c794ee5689fb05c4315bd3faac8b72c43c7affad0399a4c'

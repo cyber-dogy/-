@@ -12,12 +12,19 @@ ap.add_argument('--reviewed-source-and-direction',action='store_true');a=ap.pars
 assert a.reviewed_source_and_direction,'Caller must actually review this exact source/direction before issuing'
 assert a.output.resolve().is_relative_to(D.resolve()) and not a.output.exists()
 assert H(a.freeze)==a.freeze_sha256 and H(a.plan)==a.plan_sha256
-for row in J(a.freeze)['members']:
+freeze=J(a.freeze)
+if 'members' in freeze:
+ assert 'files' not in freeze;frozenRows=freeze['members']
+else:
+ assert freeze.get('schema')=='two-anonymous-source-quotes-fixed-N-reader-candidate/1';frozenRows=freeze['files']
+assert isinstance(frozenRows,list) and frozenRows
+for row in frozenRows:
  p=Path(row['path']);p=p if p.is_absolute() else a.freeze.parent/p
  assert H(p)==row['sha256'] and p.stat().st_size==row['bytes']
 trustedRunners={
  '373471bb40717b1afdc3ec227fbdb5718275a2eb6bee52e5a9ec3838b59f7718':D/'PTC邪秽B04B05六固定N同核心接续候选-v1/run_fixed_n_batch_scope_v2.py',
  '671c3c270e9cab5f3f28d0af14f433374f479b93d5b9e08316dee65a5cc41a83':D/'PTC邪秽B06前八完整N源候选-v1/run_fixed_n_source_parts.py',
+ 'a60b5b8116c3d44f795aba76832b158a9fa818f2fa9441989210c6163584efac':D/'PTC邪秽两匿名引述固定N代读候选-v1/run_reader_proxy_n.py',
 }
 template=J(a.template);runner=trustedRunners[template['runnerSHA256']]
 assert H(runner)==template['runnerSHA256']
