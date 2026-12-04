@@ -1176,3 +1176,26 @@
 !/开发工作区/H80四实录DWL17与PWA80最小候选-v1/sw.candidate.js
 !/开发工作区/DWL七关键实录PCM与本地预览整合-H80-v1/serve_user80.py
 !/开发工作区/DWL七关键实录PCM与本地预览整合-H80-v1/serve_checkpoint80.py
+
+# V81 actual fixes and H82-H83 candidate pure programs; no source or media
+!/开发工作区/Core与DWL参数化公网发布producer-v1/
+/开发工作区/Core与DWL参数化公网发布producer-v1/*
+!/开发工作区/Doom小横屏地图标题44触控窄修-v1/
+/开发工作区/Doom小横屏地图标题44触控窄修-v1/*
+!/开发工作区/Lost推进搜索与战役菜单显示窄修-v1/
+/开发工作区/Lost推进搜索与战役菜单显示窄修-v1/*
+!/开发工作区/Lost独立正式开场同owner一次接续-v1/
+/开发工作区/Lost独立正式开场同owner一次接续-v1/*
+!/开发工作区/公网稳定媒体预上传筛选窄后继-v2/
+/开发工作区/公网稳定媒体预上传筛选窄后继-v2/*
+!/开发工作区/设置资源包兼容更新按钮原owner窄修-v1/
+/开发工作区/设置资源包兼容更新按钮原owner窄修-v1/*
+!/开发工作区/设置资源包兼容更新按钮原owner窄修-v1/home.js
+!/开发工作区/设置资源包兼容更新按钮原owner窄修-v1/local-pack-status.js
+!/开发工作区/Doom小横屏地图标题44触控窄修-v1/cinematic-map-proportions.doom-header44.css
+!/开发工作区/Lost推进搜索与战役菜单显示窄修-v1/dwl-extra-progression.lost-display.js
+!/开发工作区/Lost推进搜索与战役菜单显示窄修-v1/lost-native-ui-install.advance-display.js
+!/开发工作区/Lost独立正式开场同owner一次接续-v1/restart-game.lost-native-initial-once.js
+!/开发工作区/Core与DWL参数化公网发布producer-v1/prepare_public_candidate.py
+!/开发工作区/Core与DWL参数化公网发布producer-v1/upload_new_objects.py
+!/开发工作区/公网稳定媒体预上传筛选窄后继-v2/upload_new_objects.py

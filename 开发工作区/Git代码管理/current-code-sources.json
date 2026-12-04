@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "createdAt": "2026-12-03T22:05:18.792127+08:00",
-  "scope": "Program snapshots through local V80 and PWA80 candidate; original source, role/PCM pins, media and metadata bank excluded; public remains .3; no full-DWL acceptance",
+  "scope": "Program snapshots through actual V81 and H82-H83 candidates plus public producer; media, narrative source, role/PCM and metadata bank excluded; public .3; no whole-DWL acceptance",
   "auditFreezeSHA256": "aac7682bbfb97c15e900f84d80ee33350cbbf1240f1d07713bfdb389f502e0d6",
   "H62FreezeSHA256": "cab5d3184378d4e20d309517bd0a00051719a7518bfa4f9af29d47948b6e513f",
   "PTCIndependentFreezeSHA256": "05e0c85349283184dc861053b10e7b30b2f3583408664f407abef911f45a4076",
@@ -4267,6 +4267,96 @@
         "V80 real FX and exact local/PWA preview"
       ],
       "urls": []
+    },
+    {
+      "path": "开发工作区/设置资源包兼容更新按钮原owner窄修-v1/home.js",
+      "sha256": "2754a6515264a68c60e024ba86ab4accf68c189abcc739662eb8bac3297542b1",
+      "bytes": 9926,
+      "scopes": [
+        "H81设置",
+        "H83-code-snapshot-not-native-release"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/设置资源包兼容更新按钮原owner窄修-v1/local-pack-status.js",
+      "sha256": "1e81b3259bd27ec9382b188830f5400272cfe200e56260a91577af9fa7de5f7f",
+      "bytes": 10585,
+      "scopes": [
+        "H81设置",
+        "H83-code-snapshot-not-native-release"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/Doom小横屏地图标题44触控窄修-v1/cinematic-map-proportions.doom-header44.css",
+      "sha256": "3d025437bb397f199629646d98f80ccf23260eae50213d493266cb9f54f3cd1d",
+      "bytes": 17614,
+      "scopes": [
+        "Doom标题CSS",
+        "H83-code-snapshot-not-native-release"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/Lost推进搜索与战役菜单显示窄修-v1/dwl-extra-progression.lost-display.js",
+      "sha256": "aa5a6b24bffe89beda14fc67c9bc13e7d7ead4441055c867818448e8b20b6922",
+      "bytes": 144886,
+      "scopes": [
+        "H82显示",
+        "H83-code-snapshot-not-native-release"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/Lost推进搜索与战役菜单显示窄修-v1/lost-native-ui-install.advance-display.js",
+      "sha256": "702055fe4449b0c929bbe36965fb4d578d5cc2d4a50e888b8d759bad157b9b3d",
+      "bytes": 17746,
+      "scopes": [
+        "H82显示",
+        "H83-code-snapshot-not-native-release"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/Lost独立正式开场同owner一次接续-v1/restart-game.lost-native-initial-once.js",
+      "sha256": "d875361804ca38f5bf01ed1e1bb485d0eab2c84e5917e1fee0e6e46c6d9f3b2b",
+      "bytes": 15102,
+      "scopes": [
+        "H83开场",
+        "H83-code-snapshot-not-native-release"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/Core与DWL参数化公网发布producer-v1/prepare_public_candidate.py",
+      "sha256": "afded8d397eaedbfe45a500b7897ee904a19e62d91e9ef757631ccd007aec381",
+      "bytes": 17289,
+      "scopes": [
+        "公网producer",
+        "H83-code-snapshot-not-native-release"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/Core与DWL参数化公网发布producer-v1/upload_new_objects.py",
+      "sha256": "4669cc7bb68c4721564692ff1f9b7c5f8bf4305bbedb623e564789fbd55bbff4",
+      "bytes": 4340,
+      "scopes": [
+        "公网producer",
+        "H83-code-snapshot-not-native-release"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/公网稳定媒体预上传筛选窄后继-v2/upload_new_objects.py",
+      "sha256": "6f750e84a241a3256a4e3c7cf69360a35bc2c0e9382e33cc001dcb7d8b9d0f1a",
+      "bytes": 5351,
+      "scopes": [
+        "media-only v2",
+        "H83-code-snapshot-not-native-release"
+      ],
+      "urls": []
     }
   ],
   "newlyTrackedProgramPaths": [
@@ -4554,7 +4644,16 @@
     "开发工作区/H80四实录DWL17与PWA80最小候选-v1/start_isolated_candidate.ps1",
     "开发工作区/H80四实录DWL17与PWA80最小候选-v1/sw.candidate.js",
     "开发工作区/DWL七关键实录PCM与本地预览整合-H80-v1/serve_user80.py",
-    "开发工作区/DWL七关键实录PCM与本地预览整合-H80-v1/serve_checkpoint80.py"
+    "开发工作区/DWL七关键实录PCM与本地预览整合-H80-v1/serve_checkpoint80.py",
+    "开发工作区/设置资源包兼容更新按钮原owner窄修-v1/home.js",
+    "开发工作区/设置资源包兼容更新按钮原owner窄修-v1/local-pack-status.js",
+    "开发工作区/Doom小横屏地图标题44触控窄修-v1/cinematic-map-proportions.doom-header44.css",
+    "开发工作区/Lost推进搜索与战役菜单显示窄修-v1/dwl-extra-progression.lost-display.js",
+    "开发工作区/Lost推进搜索与战役菜单显示窄修-v1/lost-native-ui-install.advance-display.js",
+    "开发工作区/Lost独立正式开场同owner一次接续-v1/restart-game.lost-native-initial-once.js",
+    "开发工作区/Core与DWL参数化公网发布producer-v1/prepare_public_candidate.py",
+    "开发工作区/Core与DWL参数化公网发布producer-v1/upload_new_objects.py",
+    "开发工作区/公网稳定媒体预上传筛选窄后继-v2/upload_new_objects.py"
   ],
   "excludedCurrentPaths": [
     "氛围伴侣/advance-conditions-dwl.js",
@@ -5003,22 +5102,26 @@
   "initialProgramCommit": "cc9d00179a2979ad5ee141299e91406958de255f",
   "supplementalExternalDataGuardReviewSHA256": "b1f5aafb72afa532db2cb07c76e2a01b2a15e6f780d402fd71fef5b6e0541572",
   "expectedStagedPaths": [
-    "开发工作区/H80四实录DWL17与PWA80最小候选-v1/framework-code/dwl-three-real-foley-install.js",
-    "开发工作区/H80四实录DWL17与PWA80最小候选-v1/compile_two_slots.cjs",
-    "开发工作区/H80四实录DWL17与PWA80最小候选-v1/build_minimal_package_runtime.cjs",
-    "开发工作区/H80四实录DWL17与PWA80最小候选-v1/serve_staging.py",
-    "开发工作区/H80四实录DWL17与PWA80最小候选-v1/start_isolated_candidate.ps1",
-    "开发工作区/H80四实录DWL17与PWA80最小候选-v1/sw.candidate.js",
-    "开发工作区/DWL七关键实录PCM与本地预览整合-H80-v1/serve_user80.py",
-    "开发工作区/DWL七关键实录PCM与本地预览整合-H80-v1/serve_checkpoint80.py",
+    "开发工作区/设置资源包兼容更新按钮原owner窄修-v1/home.js",
+    "开发工作区/设置资源包兼容更新按钮原owner窄修-v1/local-pack-status.js",
+    "开发工作区/Doom小横屏地图标题44触控窄修-v1/cinematic-map-proportions.doom-header44.css",
+    "开发工作区/Lost推进搜索与战役菜单显示窄修-v1/dwl-extra-progression.lost-display.js",
+    "开发工作区/Lost推进搜索与战役菜单显示窄修-v1/lost-native-ui-install.advance-display.js",
+    "开发工作区/Lost独立正式开场同owner一次接续-v1/restart-game.lost-native-initial-once.js",
+    "开发工作区/Core与DWL参数化公网发布producer-v1/prepare_public_candidate.py",
+    "开发工作区/Core与DWL参数化公网发布producer-v1/upload_new_objects.py",
+    "开发工作区/公网稳定媒体预上传筛选窄后继-v2/upload_new_objects.py",
     ".gitignore",
     "README.md",
     "制作规范与问题追踪.md",
     "开发工作区/Git代码管理/current-code-sources.json"
   ],
-  "updatedAt": "2026-12-04T08:36:07.744703+08:00",
+  "updatedAt": "2026-12-04T10:53:16.716062+08:00",
   "H74FreezeSHA256": "ed2f63011b02e4b5265dee94bbb93a9fafd6489743ea83f48eb3be2a251877e6",
   "H74PureCodeReviewSHA256": "7b826a1bce351f5978f0b2ac46f1bb1546d97a2fdda7a18ecf52de9be6a15640",
   "V79ExactProgramProposalSHA256": "f2fc4d51e61fce1e0cbd6aabe81281c09c78904776379b8e5a80f793633254d0",
-  "V80ReviewNote": "Use compiled installer with typed bank references and no Chinese/source text. Original uncompiled installer embeds two complete card texts and actor PCM partitions and remains excluded."
+  "V80ReviewNote": "Use compiled installer with typed bank references and no Chinese/source text. Original uncompiled installer embeds two complete card texts and actor PCM partitions and remains excluded.",
+  "H83NinePureCodeReviewSHA256": "00379124fc3553e97f9eb5ea80edc16e4d3c274ce03146f761e5c48357b05a5d",
+  "H83NativeAccepted": false,
+  "actualDeliveredVersion": "V.20261204.81"
 }
