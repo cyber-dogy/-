@@ -1160,3 +1160,19 @@
 !/开发工作区/H49独立包接线候选-v2/serve_qa18834.py
 
 
+
+# V80 exact eight pure program paths; no media, source bank, role pins or fixtures
+!/开发工作区/H80四实录DWL17与PWA80最小候选-v1/
+/开发工作区/H80四实录DWL17与PWA80最小候选-v1/*
+!/开发工作区/H80四实录DWL17与PWA80最小候选-v1/framework-code/
+/开发工作区/H80四实录DWL17与PWA80最小候选-v1/framework-code/*
+!/开发工作区/DWL七关键实录PCM与本地预览整合-H80-v1/
+/开发工作区/DWL七关键实录PCM与本地预览整合-H80-v1/*
+!/开发工作区/H80四实录DWL17与PWA80最小候选-v1/framework-code/dwl-three-real-foley-install.js
+!/开发工作区/H80四实录DWL17与PWA80最小候选-v1/compile_two_slots.cjs
+!/开发工作区/H80四实录DWL17与PWA80最小候选-v1/build_minimal_package_runtime.cjs
+!/开发工作区/H80四实录DWL17与PWA80最小候选-v1/serve_staging.py
+!/开发工作区/H80四实录DWL17与PWA80最小候选-v1/start_isolated_candidate.ps1
+!/开发工作区/H80四实录DWL17与PWA80最小候选-v1/sw.candidate.js
+!/开发工作区/DWL七关键实录PCM与本地预览整合-H80-v1/serve_user80.py
+!/开发工作区/DWL七关键实录PCM与本地预览整合-H80-v1/serve_checkpoint80.py

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "createdAt": "2026-12-03T22:05:18.792127+08:00",
-  "scope": "Program snapshots H62/H74/PTC and V79 offline/online shared UI; local preview79, public remains .3; no complete content checkout or whole-DWL acceptance",
+  "scope": "Program snapshots through local V80 and PWA80 candidate; original source, role/PCM pins, media and metadata bank excluded; public remains .3; no full-DWL acceptance",
   "auditFreezeSHA256": "aac7682bbfb97c15e900f84d80ee33350cbbf1240f1d07713bfdb389f502e0d6",
   "H62FreezeSHA256": "cab5d3184378d4e20d309517bd0a00051719a7518bfa4f9af29d47948b6e513f",
   "PTCIndependentFreezeSHA256": "05e0c85349283184dc861053b10e7b30b2f3583408664f407abef911f45a4076",
@@ -4195,6 +4195,78 @@
       "urls": [
         "sw.js"
       ]
+    },
+    {
+      "path": "开发工作区/H80四实录DWL17与PWA80最小候选-v1/framework-code/dwl-three-real-foley-install.js",
+      "sha256": "8eda053b5e63c52c8cdfe4aaf265562d2676886bb05cd4fc0372f939e873f832",
+      "bytes": 9384,
+      "scopes": [
+        "V80 real FX and exact local/PWA preview"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/H80四实录DWL17与PWA80最小候选-v1/compile_two_slots.cjs",
+      "sha256": "5081da3387cd4c76379b5ef4127dd61cfd176efa55cbbbb208ffbdfa25435b66",
+      "bytes": 6098,
+      "scopes": [
+        "V80 real FX and exact local/PWA preview"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/H80四实录DWL17与PWA80最小候选-v1/build_minimal_package_runtime.cjs",
+      "sha256": "0815b5cb6c4a813de4d9c9aefcb2798c9f2046bb85818a01ccabb9d59bcfff57",
+      "bytes": 7634,
+      "scopes": [
+        "V80 real FX and exact local/PWA preview"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/H80四实录DWL17与PWA80最小候选-v1/serve_staging.py",
+      "sha256": "fa89b34109240ed04e1d5f6c00f8a9ccfed2796928b012be49119a825d9e9b28",
+      "bytes": 4276,
+      "scopes": [
+        "V80 real FX and exact local/PWA preview"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/H80四实录DWL17与PWA80最小候选-v1/start_isolated_candidate.ps1",
+      "sha256": "d3fcaf9eb579d5ab656012394b576ada15072843ceba13e8cd71be0559823927",
+      "bytes": 1472,
+      "scopes": [
+        "V80 real FX and exact local/PWA preview"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/H80四实录DWL17与PWA80最小候选-v1/sw.candidate.js",
+      "sha256": "3907b4e5527ef35e535e31378666aa0ad3f6492c069b5b6c880138cf924d8f97",
+      "bytes": 9048,
+      "scopes": [
+        "V80 real FX and exact local/PWA preview"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/DWL七关键实录PCM与本地预览整合-H80-v1/serve_user80.py",
+      "sha256": "a3bff6ecb734e46dae3e6998a7646f76cfe8d650145ff9e6c7935d5d6cdc2d3a",
+      "bytes": 1195,
+      "scopes": [
+        "V80 real FX and exact local/PWA preview"
+      ],
+      "urls": []
+    },
+    {
+      "path": "开发工作区/DWL七关键实录PCM与本地预览整合-H80-v1/serve_checkpoint80.py",
+      "sha256": "bec132cae0561be252bd9da9f5409efd14dc042fdee434adca62d5a908efad2b",
+      "bytes": 1213,
+      "scopes": [
+        "V80 real FX and exact local/PWA preview"
+      ],
+      "urls": []
     }
   ],
   "newlyTrackedProgramPaths": [
@@ -4474,7 +4546,15 @@
     "开发工作区/V79顶部提示与稳定入口最小框架-v9/serve_staging.py",
     "开发工作区/V79顶部提示与稳定入口最小框架-v9/start_isolated_candidate.ps1",
     "开发工作区/H49独立包接线候选-v2/serve_qa18834.py",
-    "开发工作区/V79顶部提示与稳定入口最小框架-v9/sw.candidate.js"
+    "开发工作区/V79顶部提示与稳定入口最小框架-v9/sw.candidate.js",
+    "开发工作区/H80四实录DWL17与PWA80最小候选-v1/framework-code/dwl-three-real-foley-install.js",
+    "开发工作区/H80四实录DWL17与PWA80最小候选-v1/compile_two_slots.cjs",
+    "开发工作区/H80四实录DWL17与PWA80最小候选-v1/build_minimal_package_runtime.cjs",
+    "开发工作区/H80四实录DWL17与PWA80最小候选-v1/serve_staging.py",
+    "开发工作区/H80四实录DWL17与PWA80最小候选-v1/start_isolated_candidate.ps1",
+    "开发工作区/H80四实录DWL17与PWA80最小候选-v1/sw.candidate.js",
+    "开发工作区/DWL七关键实录PCM与本地预览整合-H80-v1/serve_user80.py",
+    "开发工作区/DWL七关键实录PCM与本地预览整合-H80-v1/serve_checkpoint80.py"
   ],
   "excludedCurrentPaths": [
     "氛围伴侣/advance-conditions-dwl.js",
@@ -4671,7 +4751,8 @@
     "开发工作区/DWL后半章短纸面显示-幸存未见毁灭迷失-v1/unseen-native-handoff.short-paper.js",
     "开发工作区/DWL六场整页晚装精确重基-v1/dwl-H53-remaining-focus-data.exact-late-parent.js",
     "开发工作区/DWL六场整页晚装精确重基-v1/dwl-H62-semantic-reuse-data.exact-late-parent.js",
-    "开发工作区/Blood本幕布置直达线索暗牌原dialog窄接-v1/dwl-blood-map-provider.setup-details.js"
+    "开发工作区/Blood本幕布置直达线索暗牌原dialog窄接-v1/dwl-blood-map-provider.setup-details.js",
+    "开发工作区/DWL七关键实录原声池接续-v2/dwl-three-real-foley-install.js"
   ],
   "existingTrackedMixedPathsPendingReview": [
     "氛围伴侣/advance-conditions-dwl.js",
@@ -4922,26 +5003,22 @@
   "initialProgramCommit": "cc9d00179a2979ad5ee141299e91406958de255f",
   "supplementalExternalDataGuardReviewSHA256": "b1f5aafb72afa532db2cb07c76e2a01b2a15e6f780d402fd71fef5b6e0541572",
   "expectedStagedPaths": [
-    "开发工作区/V79顶部提示与稳定入口最小框架-v9/build_minimal.cjs",
-    "开发工作区/DWL严格在线元数据有限缓存窄后继-v2/native-entry-response.cached-online.js",
-    "开发工作区/DWL严格在线元数据有限缓存窄后继-v2/pack-manager.explicit-online.js",
-    "开发工作区/小横屏完整地图与真实触控布局窄修-V79-v1/cinematic-control-layout.css",
-    "开发工作区/小横屏完整地图与真实触控布局窄修-V79-v1/cinematic-control-layout.js",
-    "开发工作区/小横屏完整地图与真实触控布局窄修-V79-v1/companion.js",
-    "开发工作区/小横屏完整地图与真实触控布局窄修-V79-v1/storyboard-runtime.js",
-    "开发工作区/小横屏完整地图与真实触控布局窄修-V79-v1/immersive-settings-entry.js",
-    "开发工作区/顶部地点提示避开地图占区-V79-v5/cinematic-map-proportions.hint-footprint.css",
-    "开发工作区/V79顶部提示与稳定入口最小框架-v9/serve_staging.py",
-    "开发工作区/V79顶部提示与稳定入口最小框架-v9/start_isolated_candidate.ps1",
-    "开发工作区/H49独立包接线候选-v2/serve_qa18834.py",
-    "开发工作区/V79顶部提示与稳定入口最小框架-v9/sw.candidate.js",
+    "开发工作区/H80四实录DWL17与PWA80最小候选-v1/framework-code/dwl-three-real-foley-install.js",
+    "开发工作区/H80四实录DWL17与PWA80最小候选-v1/compile_two_slots.cjs",
+    "开发工作区/H80四实录DWL17与PWA80最小候选-v1/build_minimal_package_runtime.cjs",
+    "开发工作区/H80四实录DWL17与PWA80最小候选-v1/serve_staging.py",
+    "开发工作区/H80四实录DWL17与PWA80最小候选-v1/start_isolated_candidate.ps1",
+    "开发工作区/H80四实录DWL17与PWA80最小候选-v1/sw.candidate.js",
+    "开发工作区/DWL七关键实录PCM与本地预览整合-H80-v1/serve_user80.py",
+    "开发工作区/DWL七关键实录PCM与本地预览整合-H80-v1/serve_checkpoint80.py",
     ".gitignore",
     "README.md",
     "制作规范与问题追踪.md",
     "开发工作区/Git代码管理/current-code-sources.json"
   ],
-  "updatedAt": "2026-12-04T07:09:30.791540+08:00",
+  "updatedAt": "2026-12-04T08:36:07.744703+08:00",
   "H74FreezeSHA256": "ed2f63011b02e4b5265dee94bbb93a9fafd6489743ea83f48eb3be2a251877e6",
   "H74PureCodeReviewSHA256": "7b826a1bce351f5978f0b2ac46f1bb1546d97a2fdda7a18ecf52de9be6a15640",
-  "V79ExactProgramProposalSHA256": "f2fc4d51e61fce1e0cbd6aabe81281c09c78904776379b8e5a80f793633254d0"
+  "V79ExactProgramProposalSHA256": "f2fc4d51e61fce1e0cbd6aabe81281c09c78904776379b8e5a80f793633254d0",
+  "V80ReviewNote": "Use compiled installer with typed bank references and no Chinese/source text. Original uncompiled installer embeds two complete card texts and actor PCM partitions and remains excluded."
 }
