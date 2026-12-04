@@ -23,6 +23,14 @@ for row in manifest['programFiles']:
 
 tracked = {x.decode('utf-8') for x in git('ls-files', '-z').split(b'\0') if x}
 expected_new = set(manifest['newlyTrackedProgramPaths'])
+removed = set(manifest.get('expectedRemovedTrackedPaths', []))
+assert not (removed & tracked), 'External data still tracked'
+assert not (removed & expected_new), 'Removed data still expected as program'
+for row in manifest.get('externalLocalAdvanceSources', []):
+    assert row['path'] in removed
+    local = ROOT / row['path']
+    assert local.is_file() and H(local.read_bytes()) == row['sha256'], 'Local external source changed/deleted'
+
 assert expected_new <= tracked, 'Some program paths have not been staged/tracked'
 staged = {x.decode('utf-8') for x in git('diff', '--cached', '--name-only', '-z').split(b'\0') if x}
 expected = set(manifest.get('expectedStagedPaths', manifest['firstCommitExactPaths']))
@@ -31,7 +39,7 @@ if '--staged' in sys.argv:
 else:
     assert staged <= expected, {'unexpectedStaged': sorted(staged-expected)}
 
-for relative in expected_new | (staged & expected):
+for relative in expected_new | ((staged & expected) - removed):
     working = (ROOT / relative).read_bytes()
     index = git('show', ':' + relative)
     assert H(index) == H(working), relative + ': index differs from working bytes'

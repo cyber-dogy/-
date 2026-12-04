@@ -1,0 +1,115 @@
+/* Controls belong to the image, including desktop, narrow portrait and fullscreen. */
+.screen.core-navigation-active{position:relative;aspect-ratio:16/9!important;overflow:hidden!important}
+.screen.core-navigation-active>canvas{display:block;width:100%!important;height:100%!important;max-height:none!important;aspect-ratio:auto!important;object-fit:fill!important}
+.screen.core-navigation-active>.core-scene-footer{position:absolute!important;inset:auto 12px 8px!important;width:auto;max-height:none!important;overflow:visible!important;display:flex;flex-direction:column;gap:3px;min-height:0;padding:0!important;background:transparent!important;border:0;box-shadow:none;pointer-events:none;z-index:12;color:#ded9c9}
+.screen.core-navigation-active .core-scene-footer .immersive-dock{position:static!important;inset:auto!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:start;justify-content:center;gap:3px 20px!important;width:100%;height:auto!important;min-height:0;max-height:none!important;overflow:visible!important;padding:0!important;background:transparent!important;border:0;filter:none;opacity:.87;pointer-events:none}
+.screen.core-navigation-active .core-scene-footer .immersive-dock[hidden]{display:none!important}
+.screen.core-navigation-active .core-scene-footer .dock-row{display:contents}
+.screen.core-navigation-active .core-scene-footer button{pointer-events:auto;min-width:44px;min-height:44px!important;touch-action:manipulation;background:transparent;border:0;box-shadow:none;color:#ded9c9;text-shadow:0 1px 4px #000,0 0 8px #0009}
+.screen.core-navigation-active .core-scene-footer button:hover:enabled,.screen.core-navigation-active .core-scene-footer button:focus-visible{background:#c5b38726;color:#fff1d3}
+.screen.core-navigation-active .core-scene-footer .dock-row button{grid-row:1!important;max-width:100%;padding:3px 6px;font-size:var(--immersive-label-size,16px);white-space:normal}
+.screen.core-navigation-active .core-scene-footer .dock-row button[data-advance-axis=act]{grid-column:1!important;justify-self:center}
+.screen.core-navigation-active .core-scene-footer .dock-row button[data-advance-axis=agenda]{grid-column:3!important;justify-self:center}
+.screen.core-navigation-active .core-scene-footer .dock-row button[data-fog-toggle=true]{grid-column:2!important;justify-self:center;align-self:center}
+.screen.core-navigation-active .core-scene-footer .advance-label{font-size:inherit;line-height:1.3}
+.screen.core-navigation-active .core-scene-footer .advance-condition{font-size:max(13px,calc(var(--immersive-label-size,16px) - 1px))!important;line-height:1.3;max-width:100%;overflow-wrap:anywhere}
+.screen.core-navigation-active .core-scene-footer .immersive-dock:has(button:is([data-progression-kind=start],[data-progression-kind=initial-resume],[data-progression-kind=final])){grid-template-columns:minmax(0,max-content) minmax(0,max-content)!important;gap:10px!important}
+.screen.core-navigation-active .core-scene-footer .dock-row button:is([data-progression-kind=start],[data-progression-kind=initial-resume],[data-progression-kind=final]){grid-column:1!important;justify-self:center}
+.screen.core-navigation-active .core-scene-footer .immersive-dock:has(button:is([data-progression-kind=start],[data-progression-kind=initial-resume],[data-progression-kind=final])) button[data-fog-toggle=true]{grid-column:2!important}
+.screen.core-navigation-active .core-scene-footer-lower{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;min-height:0;pointer-events:none}
+.screen.core-navigation-active .core-scene-skip{min-width:0;pointer-events:none}
+.screen.core-navigation-active .core-scene-footer .story-skip-slot{position:static!important;inset:auto!important;transform:none!important;max-width:100%;margin:0;pointer-events:none}
+.screen.core-navigation-active .core-presentation-nav{margin-left:auto;pointer-events:none}
+.screen.core-navigation-active .core-presentation-nav button,.screen.core-navigation-active .core-scene-footer .story-skip{min-height:44px!important;min-width:66px;padding:5px 6px}
+.screen.core-navigation-active .core-next-chapter{padding:2px 0;gap:2px;pointer-events:none}
+.screen.core-navigation-active .core-next-chapter-actions{gap:5px}
+.screen.core-navigation-active .core-next-chapter small{font-size:max(13px,calc(var(--immersive-label-size,16px) - 1px));line-height:1.35}
+.screen.core-navigation-active:has(.scene-decision:not([hidden]))>.core-scene-footer{visibility:hidden;pointer-events:none}
+.screen.core-navigation-active .scene-map{position:absolute!important;top:8px!important;right:8px!important;width:min(280px,calc(100% - 16px))!important;max-height:calc(100% - var(--core-footer-height,100px) - var(--core-caption-reserve,100px) - 25px)!important;overflow:auto!important;margin:0!important}
+.screen.core-navigation-active .scene-map-body{max-height:none;overflow:visible}
+.screen.core-navigation-active .immersive-transport{bottom:calc(var(--core-footer-height,100px) + var(--core-caption-reserve,80px) + 8px)!important}
+.screen.core-navigation-active:fullscreen{width:100vw!important;height:100dvh!important;aspect-ratio:auto!important;overflow:hidden!important;border:0}
+@media(max-width:640px){main{display:flex;flex-direction:column}.center{order:1;padding:8px 10px 20px}.library{order:2;max-height:42dvh;position:static}.screen.core-navigation-active{height:min(680px,calc(100dvh - 150px))!important;aspect-ratio:auto!important}.screen.core-navigation-active:fullscreen{height:100dvh!important}.screen.core-navigation-active>.core-scene-footer{left:6px!important;right:6px!important;bottom:7px!important}.screen.core-navigation-active .core-scene-footer .immersive-dock{gap:3px 6px!important}.screen.core-navigation-active .core-scene-footer button{font-size:14px!important}.screen.core-navigation-active .core-scene-footer .advance-condition{font-size:13px!important}.screen.core-navigation-active .core-presentation-nav{gap:1px}.screen.core-navigation-active .scene-map{max-height:38%!important;width:min(280px,calc(100% - 16px))!important}.screen.core-navigation-active .core-next-chapter small{font-size:13px!important}}
+/* A single auxiliary line: Skip / fog / previous-next. */
+.screen.core-navigation-active .core-scene-footer .immersive-dock{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+.screen.core-navigation-active .core-scene-footer .dock-row button[data-advance-axis=agenda]{grid-column:2!important}
+.screen.core-navigation-active .core-scene-footer-lower{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:5px;order:2}
+.screen.core-navigation-active .core-scene-skip,.screen.core-navigation-active .core-inline-ending-note{grid-column:1;grid-row:1;justify-self:start}
+.screen.core-navigation-active .core-inline-fog{grid-column:2;grid-row:1;justify-self:center;pointer-events:none}
+.screen.core-navigation-active .core-inline-fog:empty{display:none}
+.screen.core-navigation-active .core-inline-fog button{max-width:100%;min-height:44px;padding:4px 5px;font-size:var(--immersive-label-size,16px)}
+.screen.core-navigation-active .core-presentation-nav{grid-column:3;grid-row:1;justify-self:end;margin:0;gap:2px}
+.screen.core-navigation-active .core-inline-ending-note{font-size:13px;line-height:1.35;text-align:left;color:#c9c2ae;max-width:100%;align-self:center;text-shadow:0 1px 4px #000}
+.screen.core-navigation-active .core-inline-ending-note small{font-size:inherit}
+.screen.core-navigation-active .core-next-chapter{order:0}
+.screen.core-navigation-active .core-scene-footer>.immersive-dock{order:0}
+.screen.core-navigation-active .scene-decision{top:calc((100% - var(--core-footer-height,100px) - var(--core-caption-reserve,100px)) * .5)!important;max-height:calc(100% - var(--core-footer-height,100px) - var(--core-caption-reserve,100px) - 32px)!important}
+@media(max-width:640px){.screen.core-navigation-active .core-scene-footer-lower{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:2px}.screen.core-navigation-active .core-presentation-nav button{min-width:56px;padding-inline:3px}.screen.core-navigation-active .core-inline-fog button{font-size:14px;padding:4px 3px}.screen.core-navigation-active .core-scene-footer .story-skip{min-width:70px;padding:4px 3px}.screen.core-navigation-active .core-inline-ending-note{font-size:13px}}
+.screen.core-navigation-active .core-scene-footer button{font-size:var(--immersive-label-size,16px)}
+.screen.core-navigation-active .core-scene-footer .advance-condition,.screen.core-navigation-active .core-inline-ending-note{font-size:max(13px,var(--immersive-label-size,16px))!important}
+@media(max-width:640px){.screen.core-navigation-active .core-scene-footer button{font-size:14px!important}.screen.core-navigation-active .core-scene-footer .advance-condition,.screen.core-navigation-active .core-inline-ending-note{font-size:13px!important}}
+.screen.core-navigation-active .core-inline-ending-note{grid-column:2;justify-self:center;max-width:min(44vw,380px);text-align:center}
+@media(max-width:640px){.screen.core-navigation-active .core-inline-ending-note{max-width:140px;font-size:13px!important}}
+/* Ending previews must not reintroduce uninitialized start/axis placeholder rows. */
+.screen.core-navigation-active>.core-scene-footer:has(.core-next-chapter:not([hidden]))>.immersive-dock{display:none!important}
+/* V2: measure intrinsic buttons first; one row when it fits, otherwise V1 two rows. */
+.screen.core-navigation-active>.core-scene-footer.is-single-line{display:grid!important;grid-template-columns:var(--one-line-columns,minmax(0,1fr) max-content minmax(0,1fr))!important;grid-template-rows:auto;align-items:end;gap:14px!important}
+.screen.core-navigation-active>.core-scene-footer.is-single-line>.core-one-line-left{display:flex;grid-column:1;grid-row:1;justify-self:start;align-items:end;min-width:0}
+.screen.core-navigation-active>.core-scene-footer.is-single-line>.core-one-line-right{display:flex;grid-column:3;grid-row:1;justify-self:end;align-items:end;gap:8px;min-width:0}
+.screen.core-navigation-active>.core-scene-footer.is-single-line>.immersive-dock{grid-column:2;grid-row:1;width:max-content!important;max-width:100%;grid-template-columns:max-content max-content!important;gap:24px!important}
+.screen.core-navigation-active>.core-scene-footer.is-single-line>.core-scene-footer-lower{display:none!important}
+.screen.core-navigation-active>.core-scene-footer.is-single-line>.core-next-chapter{grid-column:2!important;grid-row:1;width:max-content;max-width:100%;padding:0}
+.screen.core-navigation-active>.core-scene-footer.is-single-line .core-next-chapter .core-inline-ending-note{grid-column:1/-1!important;width:auto;max-width:100%;text-align:center;justify-self:center}
+.screen.core-navigation-active>.core-scene-footer.is-single-line .core-one-line-left .core-scene-skip,.screen.core-navigation-active>.core-scene-footer.is-single-line .core-one-line-right .core-inline-fog,.screen.core-navigation-active>.core-scene-footer.is-single-line .core-one-line-right .core-presentation-nav{margin:0;align-self:end}
+.screen.core-navigation-active>.core-scene-footer.is-single-line{align-items:start!important}
+.screen.core-navigation-active>.core-scene-footer.is-single-line>.core-one-line-left,.screen.core-navigation-active>.core-scene-footer.is-single-line>.core-one-line-right{align-self:start}
+/* V4 fixed1280 logical row: actual pixels scale with the image; no physical14px/44px floors. */
+.screen.core-navigation-active>.core-scene-footer.is-single-line{--immersive-label-size:26px;left:50%!important;right:auto!important;width:1256px!important;bottom:calc(8px * var(--control-logical-scale,1))!important;transform-origin:0 100%;transform:scale(var(--control-logical-scale,1)) translateX(-50%);grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr)!important;gap:14px!important}
+.screen.core-navigation-active>.core-scene-footer.is-single-line button{font-size:26px!important;line-height:1.25!important;min-height:44px!important;min-width:44px!important;white-space:nowrap!important}
+.screen.core-navigation-active>.core-scene-footer.is-single-line .advance-label{font-size:26px!important;line-height:1.25!important}
+.screen.core-navigation-active>.core-scene-footer.is-single-line .advance-condition,.screen.core-navigation-active>.core-scene-footer.is-single-line .core-inline-ending-note{font-size:24px!important;line-height:1.3!important}
+.screen.core-navigation-active>.core-scene-footer.is-single-line .advance-condition{white-space:nowrap!important;overflow-wrap:normal!important}
+.screen.core-navigation-active>.core-scene-footer.is-single-line .core-presentation-nav button{min-width:72px!important;padding:5px 8px!important}
+.screen.core-navigation-active>.core-scene-footer.is-single-line .story-skip{min-width:84px!important;padding:5px 7px!important}
+.screen.core-navigation-active>.core-scene-footer.is-single-line .core-inline-fog button{font-size:26px!important;padding:4px 5px!important}
+.screen.core-navigation-active>.core-scene-footer.is-single-line .core-next-chapter{width:max-content!important;max-width:none!important}
+.screen.core-navigation-active>.core-scene-footer.is-single-line .core-next-chapter button{padding:9px 14px!important}
+.screen.core-navigation-active>.core-scene-footer.is-single-line .core-inline-ending-note{max-width:700px!important}
+
+/* Keep the expanded map above the original pause/stop/fullscreen transport. */
+@media(min-width:641px){.screen.core-navigation-active .scene-map,.screen.core-navigation-active:fullscreen #sceneMap{max-height:calc(100% - var(--core-footer-height,100px) - var(--core-caption-reserve,100px) - 64px)!important}}
+
+/* V5 semantic center: Act left / contextual action middle / Agenda right. */
+.screen.core-navigation-active>.core-scene-footer.is-single-line>.immersive-dock:has(.core-context-actions){grid-template-columns:minmax(max-content,1fr) max-content minmax(max-content,1fr)!important;grid-auto-flow:row!important;justify-content:center!important;gap:24px!important;align-items:start!important}
+.screen.core-navigation-active>.core-scene-footer.is-single-line>.immersive-dock .dock-row>button[data-advance-axis=act]{grid-column:1!important;grid-row:1!important;justify-self:center!important}
+.screen.core-navigation-active>.core-scene-footer.is-single-line>.immersive-dock .dock-row>button[data-advance-axis=agenda]{grid-column:3!important;grid-row:1!important;justify-self:center!important}
+.screen.core-navigation-active>.core-scene-footer.is-single-line>.immersive-dock>.core-context-actions{grid-column:2!important;grid-row:1!important;display:flex;align-items:start;justify-content:center;gap:14px;pointer-events:none}
+.screen.core-navigation-active>.core-scene-footer.is-single-line .core-context-actions[hidden]{display:none!important}
+.screen.core-navigation-active>.core-scene-footer.is-single-line .core-context-operations{display:flex;align-items:start;justify-content:center;gap:14px}
+.screen.core-navigation-active>.core-scene-footer.is-single-line .core-context-operations:empty{display:none}
+.screen.core-navigation-active>.core-scene-footer.is-single-line .core-context-operations>button{padding:3px 6px;grid-column:auto!important;grid-row:auto!important;justify-self:center!important}
+.screen.core-navigation-active>.core-scene-footer.is-single-line .core-context-actions>.core-inline-fog{align-self:start;margin:0}
+
+/* Physical hit floors compensate only the existing ancestor scale; fonts stay logical. */
+.screen.core-navigation-active>.core-scene-footer.is-single-line button,
+.screen.core-navigation-active>.core-scene-footer.is-single-line .core-presentation-nav button,
+.screen.core-navigation-active>.core-scene-footer.is-single-line .core-context-actions button,
+.screen.core-navigation-active>.core-scene-footer.is-single-line .story-skip{min-width:var(--control-touch-min-x,44px)!important;min-height:var(--control-touch-min-y,44px)!important}
+
+.screen.core-navigation-active>.core-scene-footer.is-single-line .core-presentation-nav button{min-width:max(72px,var(--control-touch-min-x,44px))!important}
+.screen.core-navigation-active>.core-scene-footer.is-single-line .story-skip{min-width:max(84px,var(--control-touch-min-x,44px))!important}
+
+/* Narrow ordinary landscape windows reserve the picture before the catalogue.
+   Native/soft fullscreen and all existing diagram map sizing stay with their owners. */
+@media (max-width:900px) and (orientation:landscape) {
+ body:not(.ah-soft-mode):not(:has(:fullscreen)) main {display:flex;flex-direction:column}
+ body:not(.ah-soft-mode):not(:has(:fullscreen)) main>.center {order:1;padding:8px 10px 20px;min-width:0}
+ body:not(.ah-soft-mode):not(:has(:fullscreen)) main>.library {order:2;max-height:42dvh;position:static}
+ body:not(.ah-soft-mode):not(:has(:fullscreen)) .screen.core-navigation-active:not(.ah-soft-fullscreen):not(:fullscreen) {height:auto!important;aspect-ratio:16/9!important}
+ body:not(.ah-soft-mode):not(:has(:fullscreen)) .screen.core-navigation-active.map-proportional:not(.ah-soft-fullscreen):not(:fullscreen) #sceneMap.scene-map:not([data-map-sizing="diagram-balanced"]) {
+  max-height:max(calc(var(--screen-touch-min-y,44px) * 2),calc(var(--scene-picture-height,100%) - var(--core-footer-height,0px) - var(--core-caption-reserve,0px) - var(--map-u) * 20))!important;
+  display:flex;flex-direction:column;overflow:hidden!important;
+ }
+ body:not(.ah-soft-mode):not(:has(:fullscreen)) .screen.core-navigation-active.map-proportional:not(.ah-soft-fullscreen):not(:fullscreen) #sceneMap.scene-map:not([data-map-sizing="diagram-balanced"]) .scene-map-header {flex:0 0 auto}
+ body:not(.ah-soft-mode):not(:has(:fullscreen)) .screen.core-navigation-active.map-proportional:not(.ah-soft-fullscreen):not(:fullscreen) #sceneMap.scene-map:not([data-map-sizing="diagram-balanced"]) .scene-map-body {flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow:auto!important;scrollbar-width:thin}
+}

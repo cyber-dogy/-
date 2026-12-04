@@ -1,0 +1,32 @@
+{
+  "schema": "advance-renderer-code-only-exact-patch/1",
+  "parentSHA256": "119483b882d48f1f442f184bc2fe75d0a7d33794e0f1bfe72bc182cf1c712f20",
+  "parentBytes": 28283,
+  "targetSHA256": "59319d098872047b35f4f58f56fe3a29f64cad8a55a392b7ce90e82e5621c102",
+  "targetBytes": 28696,
+  "externalDataPrefixSHA256": "d79446f65853dc42d3e0fb179be5ab022366d6c444e608b2c7cf0b294137c2b9",
+  "externalDataPrefixBytes": 23468,
+  "parentRendererSHA256": "c02cb8c3a1dc7980c907a5c4f4bdc7557ae04caf4a27d37907602af8c1302668",
+  "targetRendererSHA256": "e21c9ee5618c68f5ae12632b2bac1c30dc69c0a5c9b8af40b730f5ba0cb29a59",
+  "codeNewline": "CRLF",
+  "operations": [
+    {
+      "before": "else if(entry.conditionType==='doom-threshold')",
+      "after": "else if(entry.conditionType==='doom-threshold'||entry.kind==='agenda'&&threshold?.resource==='doom')"
+    },
+    {
+      "before": "else if(threshold?.resource==='clues'){",
+      "after": "else if(threshold?.resource==='clues'||threshold?.resource==='clue'){"
+    },
+    {
+      "before": "   if(entry.qualifiers?.includes('end-of-round'))",
+      "after": "   const printed=entry.conditionType==='printed-source-condition'&&entry.shortLabel?.match(/^(.*?)(\\d+)线索\\s*×\\s*人数$/);\n   if(printed&&threshold.perInvestigator===true&&Number(printed[2])===threshold.amount&&printed[1])text(printed[1]);\n   if(entry.qualifiers?.includes('end-of-round'))"
+    },
+    {
+      "before": "else{condition.append(icon(entry.icons?.includes('enemy')?'enemy':entry.icons?.includes('location')?'location':'clue'));text(entry.shortLabel)}",
+      "after": "else{const semanticIcon=entry.icons?.includes('enemy')?'enemy':entry.icons?.includes('location')?'location':entry.icons?.includes('clue')?'clue':null;if(semanticIcon)condition.append(icon(semanticIcon));text(entry.shortLabel)}"
+    }
+  ],
+  "containsCampaignCardData": false,
+  "scope": "Only renderer code after original external first line; no embedded card text/source data"
+}
