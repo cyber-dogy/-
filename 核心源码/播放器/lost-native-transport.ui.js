@@ -35,9 +35,19 @@ function create({contract:C,planner:P,mapPolicy:M,driver:Driver,following:O,dire
    const now=runner.state();if(!current()||stamp!==JSON.stringify([now.pending?.token,now.pending?.index,now.mapFacts.revision,epoch]))return{status:'stale-paper'};
    const r=runner.confirmPaper({confirmed:true,pendingToken:out.pendingToken,gateId:gate.gateId,...runner.getMapContext(),expectedMapRevision:state.mapFacts.revision,paper:clone(answer.paper||{})});if(r.status!=='confirmed')return r;
   }}
- async function work(a={}){const e=ensure();if(e.status!=='ready')return e;const s=runner.state();if(s.pending)return pump();if(s.terminal)return O.acceptLostResolutionPaper(context,s);
+ // Re-enter only this already initialized owner's current physical-map hold; no native action or save.
+async function resumeCurrentHold(){const s=runner?.state(),h=s?.hold,key=h?.slotKey||h?.nodeKey,id=h?.sceneId,q=dir.state,voice=typeof S==='undefined'?'':S.voice;
+ if(!current()||!s?.initialized||s.pending||s.terminal||s.sourceChainId!==C.sourceChainId||s.runId!==context.runId||s.teamId!==context.entryToken+':execution-scope'||!key||!id||s.mapFacts?.slots?.[key]?.disposition!=='inPlay')return{status:'blocked',reason:'same-current-initialized-hold-required'};
+ const projected=M.hold(s.mapFacts,key);if(projected?.status!=='ready'||!['sceneId','slotKey','revealed','publicCardId'].every(k=>projected[k]===h[k])||!(media.holdReady?.(id)===true))return{status:'blocked',reason:'exact-current-inplay-hold-media-required'};
+ if(media.liveSceneId()===id)return{status:'ready',sceneId:id,restoredCurrentHold:false,environmentOnly:true};
+ if(q?.busy||q?.ids?.length||['loading','starting','buffering','playing','paused','gap'].includes(voice))return{status:'blocked',reason:'current-presentation-still-running'};
+ const before=JSON.stringify(s),result=await dir.playBranch(id,{intent:(window.AHNativeLiteralValue(window.DWL_NATIVE_LITERAL_2e58fd39102c742f[1])),forceNarration:false,environmentOnlyIds:[id]});
+ if(result?.status&&!['started','completed','already-completed','ready'].includes(result.status))return result;
+ if(!current()||JSON.stringify(runner.state())!==before||media.liveSceneId()!==id)return{status:'stale',reason:'current-hold-reentry-not-presented'};
+ return{status:'ready',sceneId:id,restoredCurrentHold:true,environmentOnly:true};}
+async function work(a={}){const e=ensure();if(e.status!=='ready')return e;const s=runner.state();if(s.pending)return pump();if(s.terminal)return O.acceptLostResolutionPaper(context,s);
   if(!s.initialized){if(a.action&&a.action!=='start')return{status:'blocked',reason:(window.AHNativeLiteralValue(window.DWL_NATIVE_LITERAL_2e58fd39102c742f[11]))};const r=runner.enqueue('start');return r.ok?pump():{status:'blocked',reason:r.reason};}
-  if(!a.action||a.action==='resume')return{status:'ready'};const r=runner.enqueue(a.action,a.facts||{});return r.ok?pump():{status:'blocked',reason:r.reason};
+  if(!a.action||a.action==='resume')return resumeCurrentHold();const r=runner.enqueue(a.action,a.facts||{});return r.ok?pump():{status:'blocked',reason:r.reason};
  }
  function execute(a){if(disposed)return Promise.resolve({status:'disposed'});if(operation)return operation;operation=Promise.resolve().then(()=>work(a)).catch(e=>({status:'blocked',reason:String(e.message||e)})).finally(()=>{operation=null;onChange();});onChange();return operation;}
  function skipped(e){const d=e.detail||{},op=active;if(!op||!current()||op.epoch!==epoch||d.scope!=='presentation-only'||d.gameEffectsApplied!==false||!same(d.presentationPlan,op.plan)||!same(d.queue,[op.ticket.sceneId])||dir.state.token!==op.queueToken+1)return;op.skipped=true;op.resolveSkip(true);}
