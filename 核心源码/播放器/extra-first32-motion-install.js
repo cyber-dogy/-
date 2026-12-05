@@ -1,0 +1,7 @@
+/* Pure32-cue visual delta. Excludes OPEN and the separate54-cue delta. */
+(function(g){'use strict';if(g.DWLExtraFirst32Motion?.installed)return;
+ const X=g.DWLExtraFirst32MotionData,B=g.STORYBOARD_DATA,R=g.SourceOpeningCursor;if(!X||X.entries?.length!==32||!B?.scenes||!R)throw Error((window.AHNativeLiteralValue(window.DWL_NATIVE_LITERAL_b2afb2b2946b4d5f[0])));
+ const pending=X.entries.map(e=>{const v=R.forScene(e.sceneId),q=B.scenes[e.sceneId]?.beats?.[e.sourceUnitIndex]?.shotCues?.[e.shotIndex];if(!v||v.contract.sourceFieldSHA256!==e.sourceFieldSHA256||v.contract.clips[0].sha256!==e.actualBodySHA256||!q||q.shotId!==e.shotId||q.charStart!==e.charStart||q.charEnd!==e.charEnd||q.backgroundAssetId!==e.backgroundAssetId||!q.camera)throw Error((window.AHNativeLiteralValue(window.DWL_NATIVE_LITERAL_b2afb2b2946b4d5f[1])));const c=q.camera,old=(c.minimumMotionSeconds??null)===e.before.minimumMotionSeconds&&(c.motionDurationSeconds??null)===e.before.motionDurationSeconds,done=c.minimumMotionSeconds===e.after.minimumMotionSeconds&&c.motionDurationSeconds===e.after.motionDurationSeconds;if(!old&&!done)throw Error((window.AHNativeLiteralValue(window.DWL_NATIVE_LITERAL_b2afb2b2946b4d5f[2])));return{q,after:e.after};});
+ for(const{q,after}of pending)q.camera={...q.camera,...after};
+ g.DWLExtraFirst32Motion=Object.freeze((window.AHNativeLiteralValue(window.DWL_NATIVE_LITERAL_b2afb2b2946b4d5f[3])));
+})(typeof window!=='undefined'?window:globalThis);

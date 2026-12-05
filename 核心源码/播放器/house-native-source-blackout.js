@@ -1,0 +1,8 @@
+/* Approved trap source succeeds the old burial source. Retire only that unsupported visual layer; do not invent darkness or token times. */
+(function(g){'use strict';if(g.HouseNativeSourceBlackout)return;
+const api=g.DirectorBlackout,R=g.SourceOpeningCursor,id=(window.AHNativeLiteralValue(window.DWL_NATIVE_LITERAL_7212d6d966d4af8f[0])),v=R?.forScene(id),C=v?.contract;
+const text=(window.AHNativeLiteralValue(window.DWL_NATIVE_LITERAL_7212d6d966d4af8f[1])),sha=(window.AHNativeLiteralValue(window.DWL_NATIVE_LITERAL_7212d6d966d4af8f[2])),pcm=(window.AHNativeLiteralValue(window.DWL_NATIVE_LITERAL_7212d6d966d4af8f[3]));
+const c=C?.clips?.[0],s=g.COMPANION_DATA?.scenes?.find(s=>s.id===id);
+if(!api||!C||C.sourceFieldSHA256!==sha||C.units.length!==1||C.units[0]!==text||!c||c.sha256!==pcm||c.audioKey!=='role-fixed-house:'+pcm||c.sourceTextExact!==text||c.sourceCharStartUTF16!==0||c.sourceCharEndUTF16!==49||c.identityEvidence?.ROOTPermission?.sha256!==(window.AHNativeLiteralValue(window.DWL_NATIVE_LITERAL_7212d6d966d4af8f[4]))||!s||!v.match(s,voiceTracks(s)))throw Error((window.AHNativeLiteralValue(window.DWL_NATIVE_LITERAL_7212d6d966d4af8f[5])));
+g.HouseNativeSourceBlackout=Object.freeze({get state(){return{alpha:0,sceneKey:null,releasing:false,sourceFieldSHA256:sha,basis:(window.AHNativeLiteralValue(window.DWL_NATIVE_LITERAL_7212d6d966d4af8f[6])),audioMutation:false}},sourceSceneId:id,retiredPriorBurialLayer:true,reason:(window.AHNativeLiteralValue(window.DWL_NATIVE_LITERAL_7212d6d966d4af8f[7])),newCanvas:false,newAudio:false});
+})(typeof window!=='undefined'?window:globalThis);

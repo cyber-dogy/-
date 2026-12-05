@@ -1,0 +1,2 @@
+/* Return navigation only; the graph never mutates tabletop progress. */
+(()=>{'use strict';const back=document.getElementById('graphReturn');if(!back)return;back.addEventListener('click',event=>{let previous;try{previous=new URL(document.referrer)}catch{return}if(previous.origin!==location.origin||!/(?:index|诡镇氛围伴侣)\.html$/.test(decodeURIComponent(previous.pathname)))return;event.preventDefault();if(history.length>1){history.back();return}window.close();setTimeout(()=>location.assign(back.href),200)})})();

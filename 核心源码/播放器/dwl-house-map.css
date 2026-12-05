@@ -1,0 +1,21 @@
+/* House-only native dialog. Map art/hotspots share the accepted campus/core layout. */
+.house-map-dialog{color:#e5ddc5;background:#171d1b;border:1px solid #94866588;border-radius:12px;width:min(580px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;padding:20px;box-sizing:border-box;font-size:16px;line-height:1.5;overscroll-behavior:contain}
+.house-map-dialog::backdrop{background:#0009}
+.house-map-dialog h2{font-size:20px;margin:0 0 12px}
+.house-map-dialog p{margin:10px 0;overflow-wrap:anywhere}
+.house-map-dialog button,.house-map-dialog select{min-height:44px;max-width:100%;font:inherit;color:inherit;background:#2a322d;border:1px solid #92846888;border-radius:6px;padding:7px 10px;margin:4px 0;width:100%;white-space:normal}
+.house-map-dialog button:focus-visible,.house-map-dialog select:focus-visible{outline:2px solid #d8bc6c;outline-offset:2px}
+.house-map-dialog .house-setup-row{border:1px solid #9f916733;border-radius:6px;margin:10px 0;padding:8px;min-width:0}
+.house-map-dialog .house-setup-row legend{font-weight:600;padding:0 4px}
+.house-map-dialog .house-check{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.house-map-dialog input[type=checkbox]{width:24px;height:24px;accent-color:#a58b4e;flex:none}
+.house-map-dialog .house-error,.house-map-dialog .house-rule-warning{color:#f5c896}
+.house-map-dialog .house-card-rule{border-top:1px solid #a0906044;padding-top:10px}
+/* Same parchment/ink treatment as mature CORE maps; new house art only. */
+.dwl-campus-map-active .house-map-art .scene-map-paper{filter:saturate(.65) contrast(1.06)}
+.dwl-campus-map-active .house-map-art .scene-map-links{stroke:#514b36;stroke-width:2.6;opacity:.6}
+.dwl-campus-map-active .house-map-art .scene-map-links marker polygon{fill:#514b36}
+.dwl-campus-map-active .house-map-art .scene-map-label{color:#211e16;text-shadow:0 1px 2px #f0e7cd,0 -1px 2px #f0e7cd;opacity:.84}
+.dwl-campus-map-active .house-map-art .campus-hotspot.is-current .scene-map-label{color:#5a3217}
+.dwl-campus-map-active .house-map-art .campus-hotspot:hover .scene-map-label,.dwl-campus-map-active .house-map-art .campus-hotspot:focus-visible .scene-map-label{opacity:1}
+.dwl-campus-map-active .house-map-art .scene-map-hotspot.is-unrevealed::after{background:radial-gradient(ellipse,#8c806343,#8c80631f 48%,transparent 74%)}

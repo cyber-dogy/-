@@ -1,0 +1,106 @@
+.chapter-preparation-view{box-sizing:border-box;position:absolute;z-index:80;left:clamp(8px,1vw,22px);top:5%;bottom:24%;width:min(34em,42%);max-width:calc(100% - 16px);max-height:72vh;overflow:auto;padding:clamp(16px,2.5vw,28px);color:#e8dfc9;background:rgba(22,24,23,.84);border:1px solid rgba(168,151,115,.45);border-radius:8px;line-height:1.45;font-size:max(18px,var(--immersive-label-size,24px))}
+
+.chapter-preparation-view .chapter-preparation-title{font:inherit;font-size:1.1em;margin:0 0 .6em}
+.chapter-preparation-view .chapter-preparation-field,.chapter-preparation-view .chapter-preparation-ack{display:flex;flex-wrap:wrap;align-items:center;gap:.5em;margin:.55em 0;min-width:0}
+.chapter-preparation-view .chapter-preparation-field>span{min-width:6em}
+.chapter-preparation-view .chapter-preparation-note{font-size:.9em;opacity:.85}
+.chapter-preparation-view button,.chapter-preparation-view select,.chapter-preparation-view input{font:inherit;max-width:100%;box-sizing:border-box}
+.chapter-preparation-view button{white-space:normal!important;min-height:44px;margin:.4em .5em .2em 0;padding:.35em .65em;color:inherit;background:transparent;border:1px solid #736850;border-radius:4px}
+.chapter-preparation-view select,.chapter-preparation-view input[type=number],.chapter-preparation-view input[type=text]{color:#eee5d3;background:rgba(38,40,35,.7);border:1px solid #736850;padding:.25em;min-height:44px}
+.chapter-preparation-view input[type=number]{width:5em}
+
+.chapter-preparation-view .chapter-preparation-source{flex-basis:100%;font-size:.85em;opacity:.72}
+.chapter-preparation-view .chapter-preparation-card{font-size:.9em;margin:.4em 0}
+
+.chapter-preparation-view .chapter-preparation-card{display:flex;flex-wrap:wrap;align-items:center;gap:.5em}
+.chapter-preparation-view .chapter-preparation-encounter-icon{width:1.35em;height:1.35em;object-fit:contain}
+.chapter-preparation-view .chapter-preparation-evidence{font-size:.85em;opacity:.82;margin:.8em 0}
+
+.chapter-preparation-entry{position:absolute;z-index:81;left:clamp(8px,1vw,22px);top:1%;color:#d7ccb5;background:transparent;border:0;padding:.35em .5em;min-height:44px;font:inherit;opacity:.7;white-space:normal}
+.chapter-preparation-entry:hover,.chapter-preparation-entry:focus-visible{opacity:1;background:rgba(25,27,25,.5)}
+.chapter-preparation-view .chapter-preparation-actions{position:sticky;bottom:-1px;background:rgba(22,24,23,.94);padding:.3em 0}
+.chapter-preparation-view .chapter-preparation-field input,.chapter-preparation-view .chapter-preparation-field select{min-width:0}
+@media(max-width:700px){.chapter-preparation-view{width:calc(100% - 16px);max-height:70vh;bottom:25%;font-size:18px}.chapter-preparation-view .chapter-preparation-field>span{min-width:0}}
+
+.chapter-preparation-provider-content{display:block!important;position:static!important;inset:auto!important;max-width:100%!important;width:auto!important;height:auto!important;max-height:none!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important;color:inherit!important;font:inherit!important}
+
+/* Successor UX: left center entry, inherited in-page control font, 44px physical targets. */
+.chapter-preparation-entry{top:50%!important;transform:translateY(-50%);font-size:var(--immersive-label-size,20px)!important;line-height:1.3;left:8px!important}
+.chapter-preparation-view{top:20%!important;bottom:24%!important;left:calc(12px + 5em)!important;width:min(34em,42%)!important;max-width:calc(100% - 24px - 5em)!important}
+.chapter-preparation-view label,.chapter-preparation-view input,.chapter-preparation-view select,.chapter-preparation-view button,.chapter-preparation-view .chapter-preparation-ack,.chapter-preparation-view .chapter-preparation-field{font:inherit!important;font-size:inherit!important}
+.chapter-preparation-view .chapter-preparation-ack{min-height:44px;cursor:pointer;padding:4px 0}
+.chapter-preparation-view input[type=checkbox]{width:1em;height:1em;min-width:44px;min-height:44px;flex:0 0 auto;cursor:pointer}
+.chapter-preparation-view .chapter-preparation-encounter-position:empty,.chapter-preparation-view .chapter-preparation-quantity:empty{display:none}
+@media(max-width:700px){.chapter-preparation-entry{writing-mode:vertical-rl;width:44px;min-height:100px;font-size:18px!important}.chapter-preparation-view{left:56px!important;width:calc(100% - 64px)!important;max-width:calc(100% - 64px)!important;top:18%!important;bottom:25%!important}}
+
+.chapter-preparation-view .chapter-preparation-hints,.chapter-preparation-view .chapter-preparation-card-list{margin:.65em 0}
+
+.chapter-preparation-view .chapter-preparation-field span,.chapter-preparation-view .chapter-preparation-ack span{font:inherit!important}.chapter-preparation-view .chapter-preparation-status{margin:.2em 0;white-space:normal;overflow-wrap:anywhere;color:#f4dfb0}
+
+/* Direct card layout preview; existing owner/confirmation behavior is unchanged. */
+.chapter-preparation-view .chapter-preparation-hints{font:inherit;font-size:.78em;line-height:1.42;opacity:.88;margin:.3em 0 .75em}
+.chapter-preparation-view .chapter-preparation-hints p{margin:.32em 0;font:inherit;overflow-wrap:anywhere}
+.chapter-preparation-view .chapter-preparation-card-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25em .65em;align-items:start}
+.chapter-preparation-view .chapter-preparation-card{min-width:0;margin:.2em 0;overflow-wrap:anywhere}
+.chapter-preparation-entry{top:50%!important;bottom:auto!important;transform:translateY(-50%);writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.08em;background:transparent;opacity:.58}
+.chapter-preparation-entry:hover,.chapter-preparation-entry:focus-visible{opacity:.95}
+@media(max-width:600px){.chapter-preparation-view .chapter-preparation-card-list{grid-template-columns:1fr}}
+
+/* Final source-reviewed layout: a single scroll flow; confirmation is the last content. */
+.chapter-preparation-view{top:14%!important;max-height:62vh!important}
+.chapter-preparation-view .chapter-preparation-actions{position:static!important;inset:auto!important;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:1em 0 .2em;padding:.4em 0;background:transparent!important;flex-shrink:0}
+.chapter-preparation-view .chapter-preparation-actions>button{align-self:center;margin:.25em auto;max-width:100%}
+.chapter-preparation-view .chapter-preparation-status:empty{display:none}
+.chapter-preparation-view .chapter-preparation-card{display:grid!important;grid-template-columns:1.35em minmax(0,1fr);align-items:start;gap:.4em;min-width:0}
+.chapter-preparation-view .chapter-preparation-card-icon{display:block;width:1.35em;min-width:1.35em;line-height:1.35}
+.chapter-preparation-view .chapter-preparation-card-content{display:block;min-width:0;overflow-wrap:anywhere;line-height:1.4}
+.chapter-preparation-view .chapter-preparation-encounter-icon{display:block;width:1.35em;height:1.35em;margin:.05em 0 0}
+.chapter-preparation-view .chapter-preparation-encounter-position,.chapter-preparation-view .chapter-preparation-quantity{font-size:.82em;opacity:.8;margin-left:.3em}
+.chapter-preparation-view .chapter-preparation-hints ul{margin:.3em 0 .7em;padding-left:1.2em}
+.chapter-preparation-view .chapter-preparation-hints li{margin:.4em 0;overflow-wrap:anywhere}
+@media(max-width:700px){.chapter-preparation-view{top:14%!important;bottom:25%!important;max-height:61vh!important}}
+
+/* Shared preparation presentation. Existing Core/DWL facts and submit owners are untouched.
+   Picture geometry comes from the original shared stage measurement, never map scale. */
+.chapter-preparation-view{
+ --preparation-font:max(12px,calc(var(--scene-picture-width,1280px) * .0171875));
+ font-size:var(--preparation-font)!important;
+ top:calc(var(--scene-picture-top,0px) + var(--scene-picture-height,720px) * .16)!important;
+ bottom:max(calc(var(--core-footer-height,80px) + var(--core-caption-reserve,100px) + 8px),14%)!important;
+ left:max(56px,calc(var(--preparation-font) * 2.2))!important;
+ width:min(32em,42%)!important;max-width:calc(100% - 64px)!important;
+ max-height:none!important;min-height:44px;overflow:auto;
+ padding:.7em .8em!important;line-height:1.35!important;
+}
+.chapter-preparation-view .chapter-preparation-title{font:inherit!important;font-size:1em!important;line-height:1.3!important;margin:0 0 .55em!important;letter-spacing:.04em}
+.chapter-preparation-view :is(p,li,label,legend,fieldset,small){font-family:inherit!important;font-size:inherit!important;line-height:1.35!important;min-width:0;overflow-wrap:anywhere}
+.chapter-preparation-view :is(p,label){margin:.35em 0!important}
+.chapter-preparation-view :is(select,input,button){font:inherit!important;min-height:var(--screen-touch-min-y,44px)!important;min-width:0}
+.chapter-preparation-view button{margin:.15em 0!important;padding:.25em .5em!important;line-height:1.3!important}
+.chapter-preparation-view input[type=checkbox]{min-width:var(--screen-touch-min-x,44px)!important;min-height:var(--screen-touch-min-y,44px)!important}
+.chapter-preparation-view fieldset{margin:.5em 0!important;padding:.4em .5em!important;border:1px solid rgba(168,151,115,.32);border-radius:4px}
+.chapter-preparation-view .chapter-preparation-provider-content label{display:flex;flex-wrap:wrap;align-items:center;gap:.3em .5em}
+.chapter-preparation-view .chapter-preparation-provider-content label>:is(select,input[type=text],input[type=number]){flex:1 1 9em;max-width:100%}
+.chapter-preparation-view .chapter-preparation-location-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3em .5em;align-items:center;padding:.3em 0;border-bottom:1px solid rgba(168,151,115,.16)}
+.chapter-preparation-view .chapter-preparation-location-row:has(>button:nth-of-type(2)){grid-template-columns:minmax(0,1fr) auto auto}
+.chapter-preparation-view .chapter-preparation-location-row>button{white-space:normal!important;max-width:12em}
+.chapter-preparation-view .chapter-preparation-instructions,.chapter-preparation-view .chapter-preparation-hints ul{margin:.3em 0 .65em;padding-left:1.2em}
+.chapter-preparation-view .chapter-preparation-instructions li,.chapter-preparation-view .chapter-preparation-hints li{margin:.3em 0!important}
+.chapter-preparation-view .chapter-preparation-hints,.chapter-preparation-view .chapter-preparation-provider-note{font-size:.88em!important;opacity:.88}
+.chapter-preparation-view .chapter-preparation-actions{display:flex!important;flex-direction:column;gap:.3em;align-items:center!important;margin:.7em 0 0!important;padding:.2em 0!important;position:static!important;background:transparent!important}
+.chapter-preparation-view .chapter-preparation-actions>button{align-self:center!important;margin:0 auto!important;max-width:100%}
+.chapter-preparation-view .chapter-preparation-card-list{gap:.25em!important}
+.chapter-preparation-view .chapter-preparation-encounter-icon{max-width:none!important}
+.chapter-preparation-entry{font-size:calc(var(--scene-picture-width,1280px) * .01875)!important;min-width:var(--screen-touch-min-x,44px)!important;min-height:var(--screen-touch-min-y,44px)!important}
+@media(orientation:portrait) and (max-width:700px){.chapter-preparation-view{width:calc(68% - 56px)!important;max-width:calc(68% - 56px)!important}.chapter-preparation-view .chapter-preparation-location-row{grid-template-columns:minmax(0,1fr)}.chapter-preparation-view .chapter-preparation-location-row>button{justify-self:start}}
+
+/* Encounter-set chips are a readonly group row, not the Core single-card icon/content grid.
+   Original spans/images/text are retained; each group wraps as a whole token. */
+.chapter-preparation-view .chapter-preparation-provider-content .chapter-preparation-card.chapter-preparation-encounter-groups{
+ display:flex!important;grid-template-columns:none!important;flex-wrap:wrap!important;align-items:center!important;
+ gap:.3em .6em!important;width:100%;min-width:0;font-size:inherit!important;
+}
+.chapter-preparation-view .chapter-preparation-encounter-groups>span{display:inline-flex!important;align-items:center;gap:.25em;flex:0 0 auto;white-space:nowrap!important;min-width:max-content;max-width:100%}
+.chapter-preparation-view .chapter-preparation-encounter-groups>span>span{white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important}
+.chapter-preparation-view .chapter-preparation-encounter-groups>span:first-child{font-size:.9em!important;opacity:.8}
+.chapter-preparation-view .chapter-preparation-encounter-groups img{display:inline-block;width:1.15em;height:1.15em;flex:0 0 auto;object-fit:contain;vertical-align:middle}

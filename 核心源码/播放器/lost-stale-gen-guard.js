@@ -1,0 +1,2 @@
+/* After original companion hydrator and ROLE327; before Lost material/entry. Reuse the single source-registration owner. */
+(function(g){'use strict';const R=g.LostApprovedSourceRegistration;if(!R)throw Error((window.AHNativeLiteralValue(window.DWL_NATIVE_LITERAL_b812b09b5cc1ede6[0])));const s=R.installNarrationGuard();if(s.status!==(window.AHNativeLiteralValue(window.DWL_NATIVE_LITERAL_b812b09b5cc1ede6[1])))throw Error((window.AHNativeLiteralValue(window.DWL_NATIVE_LITERAL_b812b09b5cc1ede6[2])));})(typeof window!=='undefined'?window:globalThis);

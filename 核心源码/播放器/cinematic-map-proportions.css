@@ -1,0 +1,127 @@
+/* One map-size owner. All units follow the measured canvas picture, not viewport floors. */
+.screen.core-navigation-active.map-proportional{--map-u:calc(var(--scene-picture-width,100cqw) / 1280);--map-width:calc(var(--scene-picture-width,100cqw) * .24);--map-gap:calc(var(--map-u) * 24);--map-font:calc(var(--map-u) * 26)}
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map{position:absolute!important;top:calc(var(--scene-picture-top,0px) + var(--map-u) * 8)!important;right:calc(var(--scene-picture-right,0px) + var(--map-u) * 8)!important;width:var(--map-width)!important;min-width:0!important;max-width:none!important;max-height:calc(var(--scene-picture-height,100%) - var(--core-footer-height,0px) - var(--core-caption-reserve,0px) - var(--map-u) * 20)!important;display:flex;flex-direction:column;overflow:hidden!important;margin:0!important;padding:0!important;box-sizing:border-box;font-size:var(--map-font)!important}
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map[hidden]{display:none!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-body{flex:0 1 auto!important;min-height:0!important;max-height:none!important;overflow:auto!important;scrollbar-width:none;padding:0!important;margin:0!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-body::-webkit-scrollbar{width:0;height:0}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-body[hidden]{display:none!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-art{width:100%!important;min-width:0!important;max-width:none!important;flex-shrink:0!important;margin:0!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-header{min-height:calc(var(--map-u) * 44)!important;flex-shrink:0}
+.screen.core-navigation-active.map-proportional #sceneMap button,.screen.core-navigation-active.map-proportional #sceneMap select{font-size:var(--map-font)!important;min-height:calc(var(--map-u) * 44)!important;min-width:0!important;line-height:1.25!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-toggle{gap:calc(var(--map-u) * 10)!important;padding:calc(var(--map-u) * 7) calc(var(--map-u) * 10)!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-toggle svg{width:var(--map-font)!important;height:var(--map-font)!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-chapter,.screen.core-navigation-active.map-proportional #sceneMap .scene-map-label{font-size:var(--map-font)!important;line-height:1.15!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-toolbar{padding:calc(var(--map-u) * 3) calc(var(--map-u) * 7)!important;gap:calc(var(--map-u) * 5)!important;width:100%!important;box-sizing:border-box}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-faces{gap:calc(var(--map-u) * 4)!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-face,.screen.core-navigation-active.map-proportional #sceneMap .scene-map-setup-toggle{min-width:calc(var(--map-u) * 44)!important;padding:calc(var(--map-u) * 4) calc(var(--map-u) * 8)!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-hotspot{min-width:0!important;min-height:0!important;padding:0 calc(var(--map-u) * 1) calc(var(--map-u) * 1)!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-choice{top:calc(var(--map-u) * 92)!important;left:calc(var(--map-u) * 3)!important;right:calc(var(--map-u) * 3)!important;max-height:calc(100% - var(--map-u) * 96)!important;overflow:auto!important;padding:calc(var(--map-u) * 10)!important;font-size:var(--map-font)!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-choice-title,.screen.core-navigation-active.map-proportional #sceneMap .scene-map-setup-label,.screen.core-navigation-active.map-proportional #sceneMap .scene-map-setup-note,.screen.core-navigation-active.map-proportional #sceneMap .scene-map-message,.screen.core-navigation-active.map-proportional #sceneMap .scene-map-list-item,.screen.core-navigation-active.map-proportional #sceneMap .scene-map-empty{font-size:var(--map-font)!important;line-height:1.35!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-choice-option,.screen.core-navigation-active.map-proportional #sceneMap .scene-map-choice-cancel,.screen.core-navigation-active.map-proportional #sceneMap .scene-map-list-item{padding:calc(var(--map-u) * 7) calc(var(--map-u) * 4)!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-setup-select{padding:calc(var(--map-u) * 4)!important}
+/* Move the original transport only when its native rectangle would hit the map. */
+.screen.core-navigation-active.map-proportional.map-transport-detour .immersive-transport{right:calc(var(--scene-picture-right,0px) + var(--map-width) + var(--map-gap))!important}
+
+.screen.core-navigation-active.map-proportional #sceneMap .campus-hotspot{width:calc(var(--map-u) * 84)!important;height:calc(var(--map-u) * 60)!important;min-width:0!important;min-height:0!important}
+
+/* Original Pause / Stop / fullscreen controls use the same measured-picture unit. */
+.screen.core-navigation-active.map-proportional .immersive-transport{right:calc(var(--scene-picture-right,0px) + var(--map-u) * 8)!important;bottom:calc(var(--scene-picture-bottom,0px) + var(--core-footer-height,0px) + var(--map-u) * 8)!important;gap:calc(var(--map-u) * 4)!important;padding:0!important}
+.screen.core-navigation-active.map-proportional .immersive-transport button{font-size:calc(var(--map-u) * 24)!important;min-width:calc(var(--map-u) * 32)!important;min-height:calc(var(--map-u) * 36)!important;width:calc(var(--map-u) * 32)!important;height:calc(var(--map-u) * 36)!important;padding:calc(var(--map-u) * 3)!important;border-width:calc(var(--map-u) * 1)!important;border-radius:calc(var(--map-u) * 4)!important;box-sizing:border-box!important;line-height:1!important}
+.screen.core-navigation-active.map-proportional.map-transport-detour .immersive-transport{right:calc(var(--scene-picture-right,0px) + var(--map-width) + var(--map-gap))!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-visible-connector{stroke-width:calc(var(--map-u) * 1.8)!important}
+.screen.core-navigation-active.map-proportional #sceneMap .scene-map-direction-layer{filter:drop-shadow(0 0 calc(var(--map-u) * .7) rgba(237,215,164,.28))!important}
+
+/* Unscaled hit floors; proportional map fonts and source coordinates stay unchanged. */
+.screen.core-navigation-active.map-proportional .immersive-transport button{min-width:var(--screen-touch-min-x,44px)!important;min-height:var(--screen-touch-min-y,44px)!important;width:max(var(--screen-touch-min-x,44px),calc(var(--map-u) * 32))!important;height:max(var(--screen-touch-min-y,44px),calc(var(--map-u) * 36))!important}
+.screen.core-navigation-active.map-proportional #sceneMap:has(.museum-map-art) .scene-map-header,
+.screen.core-navigation-active.map-proportional #sceneMap:has(.museum-map-art) button{min-height:max(var(--screen-touch-min-y,44px),calc(var(--map-u) * 44))!important}
+.screen.core-navigation-active.map-proportional #sceneMap:has(.museum-map-art) .scene-map-hotspot,
+.screen.core-navigation-active.map-proportional #sceneMap:has(.museum-map-art) .campus-hotspot{min-width:var(--screen-touch-min-x,44px)!important;min-height:var(--screen-touch-min-y,44px)!important}
+@media(orientation:landscape){
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map:has(.museum-map-art){max-height:none!important;overflow:visible!important}
+.screen.core-navigation-active.map-proportional #sceneMap:has(.museum-map-art) .scene-map-body{flex:0 0 auto!important;max-height:none!important;overflow:visible!important}
+}
+@media(orientation:landscape) and (max-height:500px){
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map:has(.museum-map-art){--map-touch-bleed:max(0px,calc(var(--screen-touch-min-y,44px) / 2 - var(--map-width) * .12));gap:var(--map-touch-bleed);max-height:none!important;overflow:visible!important}
+.screen.core-navigation-active.map-proportional #sceneMap:has(.museum-map-art) .scene-map-body{flex:0 0 auto!important;max-height:none!important;overflow:visible!important;padding-bottom:var(--map-touch-bleed)!important}
+.screen.core-navigation-active.map-proportional #sceneMap:has(.museum-map-art) .scene-map-header,
+.screen.core-navigation-active.map-proportional #sceneMap:has(.museum-map-art) button{min-height:var(--screen-touch-min-y,44px)!important}
+.screen.core-navigation-active.map-proportional #sceneMap:has(.museum-map-art) .scene-map-hotspot,
+.screen.core-navigation-active.map-proportional #sceneMap:has(.museum-map-art) .campus-hotspot{min-width:var(--screen-touch-min-x,44px)!important;min-height:var(--screen-touch-min-y,44px)!important}
+.screen.core-navigation-active.map-proportional #sceneMap:has(.museum-map-art) .museum-map-art{overflow:visible!important}
+.screen.core-navigation-active.map-proportional #sceneMap:has(.museum-map-art) .scene-map-message:not(:empty){padding-top:var(--map-touch-bleed)!important}
+.screen.core-navigation-active.map-proportional #sceneMap:has(.museum-map-art) .scene-map-hint{display:none!important}
+}
+html.ah-soft-mode .screen.ah-soft-fullscreen.core-navigation-active.map-proportional.map-transport-detour:not(.restart-title-standby) .immersive-transport{right:calc(var(--scene-picture-right,0px) + var(--map-width) + var(--map-gap) + env(safe-area-inset-right,0px))!important}
+
+.screen.core-navigation-active.map-proportional .immersive-transport{bottom:max(var(--transport-footer-bottom,0px),calc(var(--scene-picture-bottom,0px) + var(--core-footer-height,0px) + var(--map-u) * 8))!important}
+
+/* Known location targets only. Map ancestors use screen scale, never dock scale. */
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map .scene-map-hotspot,
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map .campus-hotspot,
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map .doom-source-map .doom-place,
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map .lost-source-map .doom-place,
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map .unseen-source-map .unseen-place{min-width:var(--screen-touch-min-x,44px)!important;min-height:var(--screen-touch-min-y,44px)!important;box-sizing:border-box!important}
+/* Fixed square art remains complete; the original center coordinates do not move within it. */
+@media(orientation:landscape){
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map:has(.scene-map-art){--known-map-touch-bleed:max(0px,calc(var(--screen-touch-min-y,44px) / 2 - var(--map-width) * .10));max-height:none!important;overflow:visible!important;gap:var(--known-map-touch-bleed)}
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map:has(.scene-map-art) .scene-map-header,
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map:has(.scene-map-art) .scene-map-toggle{min-height:var(--screen-touch-min-y,44px)!important}
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map:has(.scene-map-art) .scene-map-body{flex:0 0 auto!important;max-height:none!important;overflow:visible!important;padding-bottom:var(--known-map-touch-bleed)!important}
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map .scene-map-art{overflow:visible!important}
+/* Long DOM maps keep their existing scroll owner; edge padding protects 44px targets. */
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map:has(.doom-source-map,.lost-source-map,.unseen-source-map) .scene-map-body{padding-block:calc(var(--screen-touch-min-y,44px) / 2)!important}
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map .doom-source-map,
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map .unseen-source-map{overflow:visible!important}
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map .lost-source-map[data-location-count="1"]{height:max(calc(var(--map-font) * 2.2),var(--screen-touch-min-y,44px));min-height:var(--screen-touch-min-y,44px)!important}
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map .lost-source-map:not([data-location-count="1"]){min-height:max(calc(var(--map-u) * var(--lost-map-rows,1) * 50),calc(var(--screen-touch-min-y,44px) * var(--lost-map-rows,1)))!important}
+}
+
+/* Keep the original picture fraction until known 44px targets need more separation. */
+@media(orientation:landscape){
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map:has(.scene-map-art),
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map:has(.unseen-source-map),
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map:has(.lost-source-map){min-width:calc(var(--screen-touch-min-x,44px) * 4.545455)!important;max-width:none!important}
+/* The nine-point mountain map has .21 vertical center separation at a 10:7 ratio. */
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map:has(.doom-source-map:not(.lost-source-map)){min-width:calc(var(--screen-touch-min-x,44px) * 7.272728)!important;max-width:none!important}
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map .doom-source-map:not(.lost-source-map){min-height:max(calc(var(--screen-touch-min-y,44px) * 5.1),calc(var(--map-u) * 330))!important}
+/* Seven original train cells retain their left-to-right order and original arrow overlay. */
+.screen.core-navigation-active.scene-map-host.map-proportional #sceneMap.scene-map:has(.essex-track-list){min-width:calc(var(--screen-touch-min-x,44px) * 7)!important;max-width:none!important}
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map .essex-track-list .scene-map-list-item{min-width:var(--screen-touch-min-x,44px)!important;min-height:var(--screen-touch-min-y,44px)!important}
+}
+
+/* The existing measured map-transport-detour owner decides when these footprints apply. */
+.screen.core-navigation-active.map-proportional{--map-transport-preferred-width:var(--map-width);--map-transport-minimum-width:0px}
+@media(orientation:landscape){
+.screen.core-navigation-active.map-proportional:has(#sceneMap .scene-map-art),
+.screen.core-navigation-active.map-proportional:has(#sceneMap .unseen-source-map),
+.screen.core-navigation-active.map-proportional:has(#sceneMap .lost-source-map){--map-transport-minimum-width:calc(var(--screen-touch-min-x,44px) * 4.545455)}
+.screen.core-navigation-active.map-proportional:has(#sceneMap .doom-source-map:not(.lost-source-map)){--map-transport-minimum-width:calc(var(--screen-touch-min-x,44px) * 7.272728)}
+.screen.core-navigation-active.map-proportional:has(#sceneMap .lost-source-map){--map-transport-preferred-width:min(calc(var(--scene-picture-width,100vw) * .31),calc((var(--scene-picture-height,100vh) * .33 - var(--map-u) * 52) * 2.2))}
+.screen.core-navigation-active.map-proportional:has(#sceneMap .lost-source-map[data-location-count="1"]){--map-transport-preferred-width:min(calc(var(--scene-picture-width,100vw) * .30),calc(var(--map-font) * 11))}
+.screen.core-navigation-active.scene-map-host.map-proportional:has(#sceneMap .essex-track-list){--map-transport-minimum-width:calc(var(--screen-touch-min-x,44px) * 7);--map-transport-preferred-width:39%}
+}
+.screen.core-navigation-active.map-proportional.map-transport-detour .immersive-transport{right:calc(var(--scene-picture-right,0px) + var(--map-u) * 8 + max(var(--map-transport-minimum-width),var(--map-transport-preferred-width)) + max(calc(var(--screen-touch-min-x,44px) * .181819),var(--map-gap)))!important}
+html.ah-soft-mode .screen.ah-soft-fullscreen.core-navigation-active.map-proportional.map-transport-detour:not(.restart-title-standby) .immersive-transport{right:calc(var(--scene-picture-right,0px) + var(--map-u) * 8 + max(var(--map-transport-minimum-width),var(--map-transport-preferred-width)) + max(calc(var(--screen-touch-min-x,44px) * .181819),var(--map-gap)) + env(safe-area-inset-right,0px))!important}
+
+/* Use the same map footprint as transport. Text/line/font and existing vertical scroll stay intact. */
+.screen.core-navigation-active.map-proportional:not(.restart-title-standby):not(.lost-presentation-active):has(#sceneMap.scene-map:not([hidden])) .card-effect-hint{width:auto!important;right:calc(var(--scene-picture-right,0px) + var(--map-u) * 8 + max(var(--map-transport-minimum-width),var(--map-transport-preferred-width)) + max(calc(var(--screen-touch-min-x,44px) * .181819),var(--map-gap)))!important;max-width:calc(100% - var(--scene-picture-right,0px) - 12px - (var(--scene-picture-right,0px) + var(--map-u) * 8 + max(var(--map-transport-minimum-width),var(--map-transport-preferred-width)) + max(calc(var(--screen-touch-min-x,44px) * .181819),var(--map-gap))))!important;pointer-events:auto}
+
+/* Doom only: the original collapse control remains outside the unchanged scroll body. */
+@media(orientation:landscape){
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map:has(.doom-source-map:not(.lost-source-map)) .scene-map-header,
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map:has(.doom-source-map:not(.lost-source-map)) .scene-map-toggle{min-height:max(var(--screen-touch-min-y,44px),calc(var(--map-u) * 44))!important}
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map:has(.doom-source-map:not(.lost-source-map)) .scene-map-toggle{min-width:var(--screen-touch-min-x,44px)!important}
+}
+
+/* One display budget for existing diagram families; Core, square maps and provider graph bytes stay unchanged. */
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map[data-map-sizing="diagram-balanced"][data-expanded]:has(.unseen-source-map,.doom-source-map:not(.lost-source-map)){width:var(--diagram-width)!important;min-width:var(--diagram-width)!important;max-width:var(--diagram-width)!important;max-height:var(--diagram-height)!important;overflow:hidden!important;gap:0!important;transition-property:opacity!important}
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map[data-map-sizing="diagram-balanced"][data-expanded]:has(.unseen-source-map,.doom-source-map:not(.lost-source-map)) .scene-map-header{height:var(--diagram-header)!important;min-height:var(--diagram-header)!important;max-height:var(--diagram-header)!important;box-sizing:border-box!important;flex:0 0 auto!important}
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map[data-map-sizing="diagram-balanced"][data-expanded]:has(.unseen-source-map,.doom-source-map:not(.lost-source-map)) .scene-map-toggle{min-height:var(--diagram-header)!important;padding-block:calc(var(--map-u) * 2)!important;white-space:nowrap!important}
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map[data-map-sizing="diagram-balanced"][data-expanded]:has(.unseen-source-map,.doom-source-map:not(.lost-source-map)) .scene-map-body{flex:0 0 auto!important;box-sizing:border-box!important;max-height:var(--diagram-body)!important;padding:var(--diagram-pad-top) 0 var(--diagram-pad-bottom)!important;overflow:auto!important;scrollbar-width:thin}
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map[data-map-sizing="diagram-balanced"][data-expanded=false]:has(.unseen-source-map,.doom-source-map:not(.lost-source-map)){width:max-content!important;min-width:var(--screen-touch-min-x,44px)!important;max-height:none!important;height:auto!important}
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map[data-map-sizing="diagram-balanced"][data-expanded]:has(.unseen-source-map,.doom-source-map:not(.lost-source-map)) .scene-map-body[hidden]{display:none!important}
+
+.screen.core-navigation-active.map-proportional:has(#sceneMap[data-map-sizing="diagram-balanced"] .unseen-source-map),
+.screen.core-navigation-active.map-proportional:has(#sceneMap[data-map-sizing="diagram-balanced"] .doom-source-map:not(.lost-source-map)){--map-transport-preferred-width:var(--balanced-map-footprint);--map-transport-minimum-width:0px}
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map[data-map-sizing="diagram-balanced"]:has(.unseen-source-map,.doom-source-map:not(.lost-source-map)){--map-font:var(--diagram-font)}

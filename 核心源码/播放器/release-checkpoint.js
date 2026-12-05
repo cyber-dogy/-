@@ -1,0 +1,3 @@
+/* Cold restore is a paused scene; current axes and heard records retain their original owners. */
+'use strict';
+(()=>{let last='';function save(){try{if(typeof S==='undefined')return;const value={campaign:S.campaign,selected:S.selected,live:S.live,overrides:S.overrides,customScenes:S.customScenes,musicTime:0,musicPlaying:false,ambientPlaying:false};const raw=JSON.stringify(value);if(raw!==last){last=raw;sessionStorage.setItem('arkham-update-resume',raw)}}catch{}}setInterval(save,1500);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});window.addEventListener('pagehide',save);document.addEventListener('companion:newgame',()=>setTimeout(save,0));})();

@@ -1,0 +1,14 @@
+/* Prepared map header remains visible; its body is folded by the original SceneMap owner. */
+.screen.dwl-extra-before-investigation .chapter-preparation-entry,.screen.dwl-extra-presentation-active .chapter-preparation-entry{display:none!important}
+.screen.dwl-extra-presentation-active .immersive-dock{display:none!important}
+
+.dwl-extra-initial-checklist .dwl-extra-setup-label{font:inherit;font-weight:600;color:inherit;margin:0}
+.dwl-extra-initial-checklist .dwl-extra-set-list{display:flex;flex-wrap:wrap;gap:.35em .8em;margin:.35em 0 .75em}
+.dwl-extra-initial-checklist .dwl-extra-set-chip{display:inline-grid;grid-template-columns:1.35em minmax(0,1fr);align-items:center;gap:.35em;max-width:100%;font:inherit}
+.dwl-extra-initial-checklist .dwl-extra-set-chip.dwl-extra-name-only{grid-template-columns:minmax(0,1fr)}
+.dwl-extra-initial-checklist .chapter-preparation-card-icon{width:1.35em;height:1.35em;display:grid;place-items:center;flex:none}
+.dwl-extra-initial-checklist .chapter-preparation-encounter-icon{display:block;width:1.15em;height:1.15em;object-fit:contain}
+.dwl-extra-initial-checklist .dwl-extra-set-name,.dwl-extra-initial-checklist .dwl-extra-fixed-names{min-width:0;overflow-wrap:anywhere;line-height:1.65}
+.dwl-extra-initial-checklist .dwl-extra-fixed-line{display:grid;grid-template-columns:3.2em minmax(0,1fr);align-items:start;gap:.45em;margin:.55em 0}
+.dwl-extra-initial-checklist .dwl-extra-fixed-card{font:inherit}
+.dwl-extra-initial-checklist .dwl-extra-start-note,.dwl-extra-initial-checklist .dwl-extra-office-note{margin:.4em 0 .75em}

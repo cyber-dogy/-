@@ -1,0 +1,5 @@
+/* Empty interlude map has no tabletop function; keep the fused artwork visible.
+   A chapter with real location entries retains its original map controls. */
+#sceneMap:has(.scene-map-empty) {
+  display: none !important;
+}

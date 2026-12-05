@@ -1,0 +1,23 @@
+/* Shared visual scale for the existing DWL dialog only. No behavior or extra controls. */
+#houseSourceBranchDialog{box-sizing:border-box;width:min(92vw,1000px);max-width:calc(100vw - 24px);position:fixed;top:12dvh;bottom:26dvh;max-height:calc(62dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:auto;margin:auto;padding:clamp(16px,2.2vw,28px);font:inherit;font-size:clamp(16px,2.03125vw,26px);line-height:1.42;color:#eee5d1;background:rgba(10,16,16,.36);border:0;border-radius:0;box-shadow:none;text-shadow:0 1px 4px #000}
+#houseSourceBranchDialog::backdrop{background:rgba(0,0,0,.55)}
+#houseSourceBranchDialog h2{font:inherit;font-size:1.06em;line-height:1.3;color:#e4ce98;text-align:center;margin:0 0 .8em}
+#houseSourceBranchDialog p{font:inherit;line-height:1.42;margin:.55em 0;overflow-wrap:anywhere}
+#houseSourceBranchDialog label{font:inherit;line-height:1.42}
+#houseSourceBranchDialog label.inline{display:flex;align-items:flex-start;gap:.55em;min-height:44px;padding:.3em 0;margin:.4em 0}
+#houseSourceBranchDialog input[type=checkbox]{flex:none;width:1em;height:1em;min-width:22px;min-height:22px;margin:.15em 0 0;accent-color:#baa56b}
+#houseSourceBranchDialog select{box-sizing:border-box;max-width:100%;min-height:44px;font:inherit;color:inherit;background:#15201ce6;border:1px solid #b9a47366;border-radius:3px}
+#houseSourceBranchDialog .progression-choice-buttons{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:.45em .8em;margin:.65em 0 0}
+#houseSourceBranchDialog button{box-sizing:border-box;max-width:100%;min-height:44px;white-space:normal;overflow-wrap:anywhere;padding:.3em .65em;font:inherit;line-height:1.35;color:inherit;background:transparent;border:1px solid transparent;border-radius:3px;text-shadow:inherit}
+#houseSourceBranchDialog button:hover,#houseSourceBranchDialog button:focus-visible{background:#b8a07026;border-color:#c4b07577;outline:none}
+#houseSourceBranchDialog .dwl-choice-button{flex:0 1 auto}
+#houseSourceBranchDialog #dwlChoiceLater{display:block;margin:.6em auto 0;opacity:.78}
+#houseSourceBranchDialog p[role=status]:empty{display:none}
+#houseSourceBranchDialog p[role=status]{color:#e2c899;text-align:center}
+@media(max-width:700px){#houseSourceBranchDialog{width:96vw;max-width:calc(100vw - 12px);padding:12px}#houseSourceBranchDialog .progression-choice-buttons{gap:.3em}#houseSourceBranchDialog .dwl-choice-button{flex:1 1 42%}}
+
+/* Generic card outline is a UI marker, never a fabricated encounter-set symbol. */
+.dwl-house-fixed-card{display:grid!important;grid-template-columns:1.35em minmax(0,1fr);gap:.45em;align-items:start;font:inherit!important;margin:.35em 0!important}
+.dwl-house-generic-card-icon{box-sizing:border-box;display:block;width:.8em;height:1.1em;margin:.15em auto 0;border:1px solid currentColor;border-radius:.12em;opacity:.65}
+.dwl-house-fixed-card .chapter-preparation-card-content{min-width:0;overflow-wrap:anywhere;line-height:1.45}
+.dwl-house-setup-section{margin:.35em 0 .7em}

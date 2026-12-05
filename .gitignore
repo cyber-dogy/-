@@ -49,6 +49,19 @@
 !/交付版本/诡镇氛围伴侣-PWA-v0.1/app/剧情推进图谱/*.css
 !/交付版本/诡镇氛围伴侣-PWA-v0.1/app/剧情推进图谱/*.html
 
+# Current mutable core source; published snapshots and all heavy media remain local.
+!/核心源码/
+/核心源码/*
+!/核心源码/播放器/
+/核心源码/播放器/**
+!/核心源码/播放器/**/
+!/核心源码/播放器/**/*.js
+!/核心源码/播放器/**/*.css
+!/核心源码/播放器/**/*.html
+!/核心源码/播放器/**/*.svg
+!/核心源码/播放器/README.md
+/核心源码/播放器/本地主预览/
+
 # Narrative/media catalogues are local content, even when stored as JavaScript.
 **/*-data.js
 **/companion-data.js

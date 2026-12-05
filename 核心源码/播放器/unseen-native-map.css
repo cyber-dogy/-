@@ -1,0 +1,14 @@
+/* Image-relative map; never change card facts or the reviewed graph. */
+.screen.core-navigation-active.map-proportional #sceneMap.scene-map:has(.unseen-source-map){width:min(calc(var(--scene-picture-width,100vw) * .43),calc(var(--scene-picture-height,100vh) * .85))!important;max-height:calc(var(--scene-picture-height,100vh) * .70)!important;background:transparent!important;color:#eee3c8;opacity:1}
+#sceneMap.scene-map:has(.unseen-source-map) .scene-map-body{background:transparent!important;overflow:visible!important}
+.unseen-source-map{position:relative;width:100%;aspect-ratio:10/7;min-width:0;overflow:hidden;isolation:isolate;color:#eee3c8}
+.unseen-map-underlay{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;border-radius:4%;filter:brightness(.68);mask-image:linear-gradient(0deg,transparent 0%,#000 7%,#000 94%,transparent 100%)}
+.unseen-source-map .scene-map-direction-layer{z-index:1}
+.screen.core-navigation-active.map-proportional #sceneMap .unseen-source-map .unseen-place{position:absolute;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);width:30%;height:auto!important;min-height:calc(var(--map-u) * 44)!important;border:0!important;border-radius:35%;padding:calc(var(--map-u) * 4)!important;background:transparent!important;box-shadow:none;z-index:2;line-height:1.15!important;touch-action:manipulation}
+.screen.core-navigation-active.map-proportional #sceneMap .unseen-source-map .unseen-place .scene-map-label{font-size:var(--map-font)!important;line-height:1.15!important;white-space:normal;overflow-wrap:normal;word-break:normal;max-width:100%;color:#ede4ce;text-shadow:0 1px 3px #000,0 0 7px #000,0 -1px 2px #000;opacity:.96}
+.screen.core-navigation-active.map-proportional #sceneMap .unseen-source-map .unseen-place.is-current .scene-map-label{color:#fff0c9;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.screen.core-navigation-active.map-proportional #sceneMap .unseen-source-map .unseen-place.is-unrevealed::after{inset:-28% -2%;background:radial-gradient(ellipse,#a1a79c80,#a1a79c22 52%,transparent 76%);filter:blur(calc(var(--map-u) * 6));opacity:.82;z-index:-1}
+.screen.core-navigation-active.map-proportional #sceneMap .unseen-source-map .unseen-place::before{inset:-12% 0%;background:radial-gradient(ellipse,#c9bd8b55,transparent 72%)}
+#sceneMap:has(.unseen-source-map) .scene-map-choice{color:#ece3ce;background:#141a16f2;border:1px solid #c7b88d70;backdrop-filter:blur(7px)}
+#sceneMap:has(.unseen-source-map) .scene-map-choice-option{color:#ece3ce}
+

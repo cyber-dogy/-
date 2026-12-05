@@ -1,0 +1,56 @@
+.screen{position:relative}.screen:fullscreen{width:100vw;height:100vh;aspect-ratio:auto;border:0;border-radius:0;background:#020506}.screen:fullscreen canvas{width:100%;height:100%;object-fit:contain}.immersive-dock{position:absolute;bottom:5px;left:2%;right:2%;z-index:6;opacity:.22;transition:opacity .25s;background:transparent;display:grid;gap:2px}.immersive-dock:hover,.immersive-dock:focus-within{opacity:.85}.dock-row{display:flex;gap:13px;justify-content:center;align-items:center;overflow:auto;scrollbar-width:none;min-height:20px;white-space:nowrap}.dock-row::-webkit-scrollbar{display:none}.dock-row small{color:#879493;font-size:9px;opacity:.7}.dock-row button{font:11px/1.4 'Microsoft YaHei';border:0;border-radius:0;background:transparent;color:#d0d0bd;padding:2px 0;box-shadow:none}.dock-row button:hover{color:#f1d9a7;text-shadow:0 0 8px #b7974c80}.immersive-transport{position:absolute;bottom:5px;right:10px;display:flex;gap:4px;z-index:8;opacity:0;transition:opacity .3s}.screen:hover .immersive-transport,.immersive-transport:focus-within{opacity:.45}.immersive-transport button{padding:3px 5px;border:0;background:#07101250;color:#bbc2bc;font-size:11px}.card-effect-hint{position:absolute;z-index:5;top:10px;left:14px;max-width:calc(100% - 245px);font-size:11px;color:#d2d3c5;opacity:.25;transition:opacity .25s;text-shadow:0 1px 3px #000}.card-effect-hint:hover,.card-effect-hint[open]{opacity:.8}.card-effect-hint summary{list-style:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card-effect-hint summary::after{content:' · 提示';font-size:9px;opacity:.6}.card-effect-hint div{white-space:pre-wrap;max-height:200px;overflow:auto;background:#081013a8;border-radius:5px;padding:10px;margin-top:6px;font-size:11px;line-height:1.8}.narration-running .card-effect-hint:not(:hover){opacity:.13}@media(max-width:800px){.dock-row{gap:8px;min-height:16px;justify-content:flex-start}.dock-row button{font-size:9px}.dock-row small{font-size:8px}.immersive-dock{bottom:2px;left:3%;right:3%}.card-effect-hint{font-size:9px;max-width:55%;top:5px;left:7px}.immersive-transport{right:4px;bottom:2px}}
+
+/* Parchment controls: readable without competing with the scene. */
+.immersive-dock{bottom:8px;left:3%;right:3%;gap:0;opacity:.66;padding:3px 12px;background:linear-gradient(90deg,#b5a07600,#d5c59fdc 8%,#d6c6a2e8 50%,#d5c59fdc 92%,#b5a07600);color:#302819;border-block:1px solid #a38b5d33;filter:drop-shadow(0 2px 5px #0007)}
+.immersive-dock:hover,.immersive-dock:focus-within{opacity:.98}
+.dock-row{min-height:42px;gap:18px}.dock-row small{color:#63543c;font-size:12px;opacity:.85}
+.dock-row button{min-height:44px;padding:7px 5px;color:#3e3020;font-size:14px;flex-shrink:0;touch-action:manipulation}
+.dock-row button:hover{color:#23160b;text-shadow:none;text-decoration:underline;text-underline-offset:4px}
+.card-effect-hint{top:12px;left:12px;width:calc(100% - var(--scene-map-width,290px) - 44px);max-width:none;box-sizing:border-box;opacity:.65;color:#33291d;text-shadow:none;background:linear-gradient(90deg,#b5a07600,#d9c9a8da 4%,#d5c19bdd 95%,#b5a07600);padding:0 15px;border-block:1px solid #a38b5d44}
+.card-effect-hint summary{min-height:44px;display:flex;align-items:center;font-size:14px;cursor:pointer;gap:8px}
+.card-effect-hint summary::after{font-size:11px;flex-shrink:0;color:#65543c}
+.card-effect-hint div{margin:0 0 9px;background:#e4d5b7ed;border-radius:0;color:#322b21;font-size:13px;line-height:1.85;max-height:180px}
+.narration-running .card-effect-hint:not(:hover){opacity:.3}
+.card-effect-hint:hover,.card-effect-hint[open]{opacity:.97}
+.immersive-transport{bottom:100px}.immersive-transport button{min-width:44px;min-height:44px;font-size:16px}
+@media(max-width:800px){.dock-row{gap:8px;justify-content:flex-start;min-height:40px}.dock-row button{font-size:13px;min-height:44px}.dock-row small{font-size:11px}.immersive-dock{bottom:4px;padding:1px 7px}.card-effect-hint{top:5px;left:5px;width:calc(100% - var(--scene-map-width) - 22px);padding:0 8px}.card-effect-hint summary{font-size:12px;min-height:40px}.card-effect-hint summary::after{display:none}}
+@media(max-width:520px){.card-effect-hint summary{font-size:10px}.card-effect-hint div{font-size:11px}.immersive-dock{left:1%;right:1%}.dock-row button{font-size:12px}.immersive-transport{bottom:90px}}
+
+/* User revision: use only the space below subtitles, no permanent paper panel. */
+.immersive-dock{top:88%;bottom:1%;left:3%;right:3%;padding:0;display:flex;flex-direction:column;gap:0;overflow-y:auto;scrollbar-width:none;background:transparent;border:0;filter:none;opacity:.77}
+.immersive-dock::-webkit-scrollbar{display:none}.immersive-dock:hover,.immersive-dock:focus-within{opacity:1}
+.dock-row{flex:0 0 auto;min-height:44px;gap:1em;justify-content:center}.dock-row button,.dock-row small{font-size:var(--immersive-label-size);line-height:1.25;color:#d8d4c7;text-shadow:0 1px 4px #000,0 0 8px #0008}
+.dock-row small{opacity:.8}.dock-row button{padding:6px 9px;min-height:44px;border-radius:4px;background:transparent}
+.dock-row button:hover,.dock-row button:focus-visible,.dock-row button[aria-current=true]{color:#f5e7c6;background:#c5b38726;text-shadow:0 1px 3px #000;text-decoration:none;outline-offset:-2px}
+.card-effect-hint summary,.card-effect-hint div,.card-effect-hint summary::after{font-size:var(--immersive-label-size)}
+.immersive-transport{bottom:15%;right:1%}
+@media(max-width:800px){.dock-row{justify-content:flex-start;gap:.5em}.dock-row button,.dock-row small{font-size:var(--immersive-label-size)}.immersive-dock{top:88%;bottom:1%;left:2%;right:2%;padding:0}.card-effect-hint summary,.card-effect-hint div{font-size:var(--immersive-label-size)}}
+
+/* Transparent single-line card hint and controls below the subtitle baseline. */
+.card-effect-hint{top:calc(var(--scene-picture-top,0px) + 8px);left:calc(var(--scene-picture-right,0px) + 12px);width:calc(var(--scene-picture-width,100%) - var(--scene-map-width) - 40px);max-width:none;background:transparent;border:0;padding:0;color:#d8d4c7;text-shadow:0 1px 4px #000,0 0 8px #0008}
+.card-effect-hint summary{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:40px;line-height:1.5;padding:4px 0;box-sizing:border-box}
+.card-effect-hint summary::after{display:none}.card-effect-hint div{background:transparent;border:0;box-shadow:none;color:#e0dacb;margin:0;padding:5px 0;text-shadow:0 1px 4px #000;max-height:calc(var(--scene-picture-height,400px) * .35)}
+.immersive-dock{top:auto;height:calc(var(--scene-picture-height,100%) * .115);bottom:calc(var(--scene-picture-bottom,0px) + var(--scene-picture-height,100%) * .01)}
+.immersive-transport{bottom:calc(var(--scene-picture-bottom,0px) + var(--scene-picture-height,100%) * .15)}
+
+/* Fit two complete rows inside the picture below the final subtitle. */
+.immersive-dock{height:calc(var(--scene-picture-height,100%) * .115)}
+.dock-row{min-height:calc(var(--scene-picture-height,720px) * .0575);box-sizing:border-box}
+.dock-row button{min-height:calc(var(--scene-picture-height,720px) * .0575);padding:2px 7px;box-sizing:border-box;line-height:1.15}
+
+/* Bound all overlay text to its own safe area; no duplicate clickable hint. */
+.card-effect-hint{max-height:calc(var(--scene-picture-height,400px) * .30);overflow-y:auto;overflow-x:hidden;box-sizing:border-box;pointer-events:none}
+.card-effect-line{display:block;white-space:normal;overflow-wrap:anywhere;word-break:normal;font-size:var(--immersive-label-size);line-height:1.45;color:inherit;max-width:100%;box-sizing:border-box}
+.dock-row{flex-wrap:wrap;white-space:normal;overflow:visible;column-gap:.5em;row-gap:0;max-width:100%;align-items:center}
+.dock-row button{max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal;text-align:center;flex-shrink:1}
+.dock-row small{white-space:normal}.immersive-dock{overflow-x:hidden;overflow-y:auto;box-sizing:border-box}
+.scene-map{max-height:calc(var(--scene-picture-height,100%) * .65)}
+
+
+
+
+/* Inline illustrated advancement conditions. */
+.dock-row button{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;column-gap:.65em;row-gap:.1em}
+.advance-condition{display:inline-flex;align-items:center;justify-content:center;gap:.18em;flex-wrap:wrap;max-width:100%;font:inherit;color:#c0c7b3}
+.condition-icon{width:1em;height:1em;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px #000)}
+.condition-clue{color:#a6cda6}.condition-doom{color:#d2a09a}.condition-enemy{color:#d2b590}.condition-clock{color:#c9bca5}
