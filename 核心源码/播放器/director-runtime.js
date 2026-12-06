@@ -34,6 +34,14 @@
   return{status:'preparation-required',campaign:'dwl',chapter:s.chapter,openingId,gateKey:gates[s.chapter]};
  }
  function stageAndPlay(s){
+  if(s?.campaign==='dwl'&&s.chapter==='undimensioned_and_unseen'&&s.id==='web:scenario:undimensioned_and_unseen:step:prologue:text'){
+   const ch=s.chapter,owner=window.dwlExtraProgression,bridge=window.UnseenNativeInitialBridge,C=window.UnseenNativeSourceContract,c=owner?.getContinuationContext?.(ch),e=owner?.getFollowingEntryState?.(ch),saved=e?.nativeSourceState,n=bridge?.runtime?.state||saved,facade=window.CAMPAIGN_PROGRESSION_PROVIDERS?.['dwl:'+ch],same=(a,b)=>a&&b&&['runId','epoch','entryToken','chapterId','parentPaperToken'].every(k=>a[k]===b[k]);
+   if((n?.initialized===true||saved?.initialized===true)&&n?.terminal!==true&&saved?.terminal!==true){
+    if(!C||C.sceneAliases?.['uu:prologue']!==s.id||!c||c.chapterId!==ch||!same(c,e)||!same(c,e.initialSetupReceipt)||e.mapFacts?.confirmed!==true||e.mapFacts.sourceChainId!==C.sourceChainId||bridge?.sourceChainId!==C.sourceChainId||bridge.completeInitialBridge!==true||typeof bridge.request!=='function'||facade!==window.dwlUnseenChapterDebug||facade?.runtime!==bridge.runtime||n?.initialized!==true||n.terminal!==false||saved?.initialized!==true||saved.terminal!==false||n.sourceChainId!==C.sourceChainId||saved.sourceChainId!==C.sourceChainId||n.runId!==c.runId||saved.runId!==c.runId||n.teamId!==c.entryToken+':execution-scope'||saved.teamId!==n.teamId)return Promise.resolve({status:'blocked',reason:'same-current-initialized-Unseen-sidebar-owner-required'});
+    if(Q.busy||Q.ids.length||['loading','starting','buffering','playing','paused','gap'].includes(S.voice))return Promise.resolve({status:'blocked',reason:'current-presentation-still-running'});
+    return bridge.request();
+   }
+  }
   const paper=getPaperSidebarEntry(s);
   if(!paper)return playBranch(s.id);
   if(paper.status!=='preparation-required'){notify('本幕布置尚未就绪，请稍后重试。');return Promise.resolve(paper);}
