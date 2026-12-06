@@ -176,15 +176,131 @@ def verify_update_markers(app,pwa):
     return {'ok':not issues,'method':'nonexecuting JSON assignment parse; complete typed canonical payload equality within and across endpoints; actual PWA marker size/SHA256 binding','endpoints':endpoints,'crossEndpointPayloadEqual':cross_equal,'runtimeManifest':manifest,'concurrentChangeObserved':unstable,'writesToAPPOrPWA':False,'issues':issues}
 
 
-def verify(dev,pwa,reference=None):
+# Closed, read-only representation bridge for one formerly standalone shared JSON step.
+TYPED_SOUND_SLOT='dwl-prologue-sound-data.js'
+TYPED_SOUND_GLOBAL='DWLPrologueSoundBootstrapData'
+TYPED_SOUND_PROFILE='dwl-native-h82display-f05c4b5074e2/1'
+# Fail closed if the real loader protocol changes; review its semantics before updating these pins.
+TYPED_SOUND_PROTOCOL={
+ 'native-entry-response.js':'cd30b7bd981042de9377cd5e3a584e459555da2bfbdfbe19183728515f05489f',
+ 'native-pack-data-policy.js':'d2e84d975df248e3d3465f1d015d5e8b487f0350492b1c93e96b82a84e556c8a',
+ 'dwl-native-data-apply.js':'e7dbb978efb8505a5cfd0cf73b3a4dca356075e47e829868b0eb7ddfa12e16f7',
+ 'dwl-prologue-sound-bootstrap.js':'c9588fa10bdd2d4541521df83c651b7f5722b8228e47fdcc5b1d13b1617f7161'}
+_TYPED_BANK_CACHE={}
+_TYPED_BANK_READS=0
+
+def _typed_json(data):
+    def pairs(items):
+        out={}
+        for key,value in items:
+            if key in out:raise ValueError('Duplicate JSON key: '+key)
+            if key in ('__proto__','prototype','constructor'):raise ValueError('Reserved native-data key: '+key)
+            out[key]=value
+        return out
+    def constant(value):raise ValueError('Non-JSON number: '+value)
+    return json.loads(data.decode('utf-8-sig'),object_pairs_hook=pairs,parse_constant=constant)
+
+def _typed_canonical(value):
+    return json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False)
+
+def _typed_relative(value):
+    if not isinstance(value,str)or not value or '\\'in value or ':'in value:raise ValueError('Unsafe typed-bank path')
+    p=PurePosixPath(value)
+    if p.is_absolute()or'..'in p.parts or p.as_posix()!=value:raise ValueError('Unsafe typed-bank path')
+    return value
+
+def _typed_bank(path):
+    """Read/hash/parse each stable physical file once per process; retain only this step and owner metadata."""
+    global _TYPED_BANK_READS
+    path=Path(path).resolve();stat=path.stat();key=(stat.st_dev,stat.st_ino,stat.st_size,stat.st_mtime_ns)
+    if key in _TYPED_BANK_CACHE:
+        return _TYPED_BANK_CACHE[key]
+    info,data=snapshot(path);_TYPED_BANK_READS+=1
+    if not info['exists']or not info['stableRead']:raise ValueError('Typed bank missing/unstable')
+    after=path.stat()
+    if key!=(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns):raise ValueError('Typed bank changed before cache commit')
+    value=_typed_json(data)
+    if not isinstance(value,dict)or type(value.get('schemaVersion'))is not int or value['schemaVersion']!=1 or value.get('packId')!='dwl' or not isinstance(value.get('steps'),dict):raise ValueError('Typed bank schema/pack/steps mismatch')
+    owners={}
+    for alias,step in value['steps'].items():
+        if not isinstance(step,dict)or not isinstance(step.get('globals'),dict):raise ValueError('Typed bank step/global shape mismatch')
+        owners[alias]={'mode':step.get('mode'),'globals':sorted(step['globals'])}
+    step=value['steps'].get(TYPED_SOUND_SLOT)
+    if not isinstance(step,dict)or step.get('mode')!='assign-exact' or set(step.get('globals',{}))!={TYPED_SOUND_GLOBAL}:raise ValueError('Typed bank sound slot mode/global mismatch')
+    definition=step['globals'][TYPED_SOUND_GLOBAL]
+    if not isinstance(definition,dict)or not isinstance(definition.get('catalog'),dict)or not isinstance(definition.get('aliases'),list)or any(not isinstance(definition.get(k),str)or not definition[k]for k in ['openingSourceFieldSHA256','openingTrackSetFingerprint']):raise ValueError('Typed sound definition consumer shape mismatch')
+    canonical=_typed_canonical(definition)
+    result={'file':info,'bankSchemaVersion':value['schemaVersion'],'packId':value['packId'],'buildId':value.get('buildId'),'owners':owners,'definitionCanonical':canonical,'definitionSHA256':hashlib.sha256(canonical.encode()).hexdigest(),'definitionKeys':sorted(definition)}
+    _TYPED_BANK_CACHE[key]=result
+    return result
+
+def verify_typed_sound_step(dev,pwa,dev_bank=None,pwa_bank=None):
+    """Both legacy files must be absent. Bind real registration, loader, manifest and actual JSON definition."""
+    endpoints={};issues=[];unstable=False;reads_before=_TYPED_BANK_READS
+    for label,root,bank_path in [('dev',Path(dev),dev_bank),('installed',Path(pwa),pwa_bank)]:
+        row={};endpoints[label]=row
+        try:
+            if (root/TYPED_SOUND_SLOT).exists():raise ValueError('Typed fallback requires both legacy JS files absent')
+            runtime_info,runtime_raw=snapshot(root/'runtime-manifest.json')
+            if not runtime_info['exists']or not runtime_info['stableRead']:raise ValueError('Typed runtime manifest missing/unstable')
+            runtime=_typed_json(runtime_raw)
+            if not isinstance(runtime,dict)or not isinstance(runtime.get('files'),list):raise ValueError('Typed runtime manifest shape mismatch')
+            def bound(name):
+                nonlocal unstable
+                info,data=snapshot(root/_typed_relative(name));unstable|=not info['stableRead']
+                entries=[f for f in runtime['files']if isinstance(f,dict)and f.get('path')==name]
+                if len(entries)!=1 or not info['exists']or not info['stableRead']or type(entries[0].get('size'))is not int or entries[0]['size']!=info['size']or entries[0].get('sha256')!=info['sha256']:raise ValueError('Typed runtime binding missing/duplicate/hash-size: '+name)
+                return info,data
+            protocol={}
+            for name,expected in TYPED_SOUND_PROTOCOL.items():
+                info,_=bound(name)
+                if info['sha256']!=expected:raise ValueError('Typed loader protocol requires source review: '+name)
+                protocol[name]=info['sha256']
+            _,profile_raw=bound('dwl-native-profile.js');profile=parse_update_marker(profile_raw,'DWL_NATIVE_DATA_PROFILE')
+            if type(profile.get('schemaVersion'))is not int or profile['schemaVersion']!=1 or profile.get('id')!=TYPED_SOUND_PROFILE or profile.get('campaignId')!='dwl' or not isinstance(profile.get('steps'),dict):raise ValueError('Typed profile schema/id/campaign mismatch')
+            expected=profile['steps'].get(TYPED_SOUND_SLOT)
+            if expected!={'mode':'assign-exact','globals':[TYPED_SOUND_GLOBAL]}:raise ValueError('Typed profile sound slot mode/global mismatch')
+            _,plan_raw=bound('native-framework-load-plan.json');plan=_typed_json(plan_raw)
+            _,template_raw=bound('native-player-template.html');refs=References();refs.feed(template_raw.decode('utf-8-sig'))
+            if type(plan.get('schemaVersion'))is not int or plan['schemaVersion']!=1 or plan.get('packId')!='dwl' or not isinstance(plan.get('scriptOrder'),list)or refs.scripts!=plan['scriptOrder']or refs.scripts.count(TYPED_SOUND_SLOT)!=1 or refs.scripts.count('dwl-prologue-sound-bootstrap.js')!=1 or refs.scripts.index(TYPED_SOUND_SLOT)>=refs.scripts.index('dwl-prologue-sound-bootstrap.js'):raise ValueError('Typed original loader/plan slot order mismatch')
+            _,catalog_raw=bound('packs/catalog.json');catalog=_typed_json(catalog_raw);packs=[x for x in catalog.get('packs',[])if isinstance(x,dict)and x.get('id')=='dwl']
+            if len(packs)!=1 or packs[0].get('status')!='ready':raise ValueError('Typed selected DWL catalog entry mismatch')
+            manifest_name=_typed_relative(packs[0].get('manifest'));manifest_info,manifest_raw=bound(manifest_name);manifest=_typed_json(manifest_raw);descriptor=manifest.get('nativeData')
+            if (manifest.get('id')or manifest.get('packId'))!='dwl' or manifest.get('status')!='ready'or not isinstance(descriptor,dict)or type(descriptor.get('schemaVersion'))is not int or descriptor['schemaVersion']!=1 or descriptor.get('profileId')!=profile['id']or not isinstance(descriptor.get('buildId'),str)or not descriptor['buildId']:raise ValueError('Typed selected manifest descriptor/profile mismatch')
+            relative=_typed_relative(descriptor.get('path'))
+            if not relative.endswith('.json')or type(descriptor.get('size'))is not int or descriptor['size']<=0 or not re.fullmatch('[0-9a-f]{64}',str(descriptor.get('sha256',''))):raise ValueError('Typed bank descriptor path/size/SHA mismatch')
+            matches=[x for x in manifest.get('files',[])if isinstance(x,dict)and x.get('path')==relative]
+            if len(matches)!=1 or matches[0].get('size')!=descriptor['size']or matches[0].get('sha256')!=descriptor['sha256']:raise ValueError('Typed selected manifest bank file binding mismatch')
+            if plan.get('nativeData',{}).get('path')!=relative:raise ValueError('Typed plan source-lineage bank path mismatch')
+            bank=_typed_bank(bank_path if bank_path is not None else root/relative)
+            if bank['file']['size']!=descriptor['size']or bank['file']['sha256']!=descriptor['sha256']or bank['buildId']!=descriptor['buildId']:raise ValueError('Actual typed bank byte identity/build mismatch')
+            expected_owners={}
+            for alias,item in profile['steps'].items():
+                if not isinstance(item,dict)or not isinstance(item.get('globals'),list):raise ValueError('Typed profile owner shape mismatch')
+                expected_owners[alias]={'mode':item.get('mode'),'globals':sorted(item['globals'])}
+            if bank['owners']!=expected_owners:raise ValueError('Typed bank/profile owner registry mismatch')
+            row.update(ok=True,profileId=profile['id'],bankIdentity={k:descriptor[k]for k in ['schemaVersion','profileId','path','size','sha256','buildId']},actualBankFile=bank['file'],definitionSHA256=bank['definitionSHA256'],definitionKeys=bank['definitionKeys'],slotMode='assign-exact',globalName=TYPED_SOUND_GLOBAL,originalSlotCount=refs.scripts.count(TYPED_SOUND_SLOT),protocol=protocol,selectedManifest={'path':manifest_name,**manifest_info},planNativeDataUsedForPathOnlySourceLineage=True)
+        except (OSError,ValueError,TypeError,KeyError,UnicodeError)as error:
+            row.update(ok=False,error=str(error));issues.append(label+' typed sound step: '+str(error))
+    if all(row.get('ok')for row in endpoints.values()):
+        a,b=endpoints.values()
+        if a['bankIdentity']!=b['bankIdentity']:issues.append('Typed selected bank identities differ across endpoints')
+        if a['definitionSHA256']!=b['definitionSHA256']:issues.append('Typed sound definitions differ across endpoints')
+    return {'ok':not issues,'slot':TYPED_SOUND_SLOT,'representation':'verified-assign-exact-typed-bank','endpoints':endpoints,'issues':issues,'concurrentChangeObserved':unstable,'actualBankReadsThisCall':_TYPED_BANK_READS-reads_before,'writesToAPPOrPWA':False,'wholeContentPackParityClaimed':False}
+
+
+def verify(dev,pwa,reference=None,dev_native_bank=None,pwa_native_bank=None):
     dev=Path(dev).resolve();pwa=Path(pwa).resolve();files=set(BASE_FILES);issues=[]
     for root in [dev,pwa]:
         extra,errors=font_dependencies(root);files.update(extra);issues.extend(errors)
         font_root=root/'title-assets/fonts'
         files.update(p.relative_to(root).as_posix()for p in font_root.rglob('*')if p.is_file())
-    rows=[];unstable=False
+    rows=[];unstable=False;typed_sound=None
     for name in sorted(files):
-        a,_=snapshot(dev/name);b,_=snapshot(pwa/name);ok=a['exists']and b['exists']and a['sha256']==b['sha256']and a['size']==b['size']and a['stableRead']and b['stableRead'];unstable|=not(a['stableRead']and b['stableRead']);rows.append({'path':name,'equal':ok,'dev':a,'installed':b})
+        a,_=snapshot(dev/name);b,_=snapshot(pwa/name);ok=a['exists']and b['exists']and a['sha256']==b['sha256']and a['size']==b['size']and a['stableRead']and b['stableRead'];unstable|=not(a['stableRead']and b['stableRead'])
+        if name==TYPED_SOUND_SLOT and not a['exists']and not b['exists']:
+            typed_sound=verify_typed_sound_step(dev,pwa,dev_native_bank,pwa_native_bank);ok=typed_sound['ok'];issues.extend(typed_sound['issues']);unstable|=typed_sound['concurrentChangeObserved']
+        rows.append({'path':name,'equal':ok,'dev':a,'installed':b,**({'typedBankComparison':typed_sound}if name==TYPED_SOUND_SLOT and typed_sound is not None else {})})
         if not ok:issues.append('Shared file missing/different/unstable: '+name)
     functions={}
     for label,root in [('dev',dev),('installed',pwa)]:
@@ -225,10 +341,10 @@ def verify(dev,pwa,reference=None):
         try:
             data=json.loads(Path(reference).read_text('utf-8-sig'));listed={r['path']for r in data.get('sharedFiles',[])};ref_info={'path':str(reference),'usedAsHistoricalNameReferenceOnly':True,'referenceBuildId':data.get('buildId'),'referenceHashesNotUsedAsCurrentTruth':True,'fixedRequiredPathsNotInReference':sorted(files-listed),'referencePathsOutsideCurrentScope':sorted(listed-files)}
         except (OSError,ValueError,TypeError,KeyError)as error:ref_info={'error':str(error)}
-    return {'ok':not issues,'checkedAt':datetime.datetime.now().astimezone().isoformat(),'mode':'read-only shared UI parity','devApp':str(dev),'installedPWA':str(pwa),'scope':'Only explicitly listed shared opening framework/runtime code plus shared UI scripts/styles/all actual title-assets/fonts files, the two explicitly listed core pronunciation hotfix files, 48 original page images, four rule PDFs, graph-return scripts/styles/refs, guide() and signature/reader HTML refs, plus parsed update-marker payload closure and PWA manifest bindings for both marker files. This is NOT all assets/content-pack/campaign parity.','excluded':['whole title-screen.js campaign/start logic','content packs/audio/images/models','pack compatibility and game saves','browser cache/device installed build','actual visual/native browser QA'],'wholeContentPackParityClaimed':False,'writesToAPPOrPWA':False,'comparisonFiles':len(files),'files':rows,'guideFunction':{'equal':guide_equal,**functions},'entryReferences':refs,'readerInventory':readers,'updateMarkerClosure':update_markers,'concurrentChangeObserved':unstable,'reference':ref_info,'issues':issues}
+    return {'ok':not issues,'checkedAt':datetime.datetime.now().astimezone().isoformat(),'mode':'read-only shared UI parity','devApp':str(dev),'installedPWA':str(pwa),'scope':'Only explicitly listed shared opening framework/runtime code plus shared UI scripts/styles/all actual title-assets/fonts files, the two explicitly listed core pronunciation hotfix files, 48 original page images, four rule PDFs, graph-return scripts/styles/refs, guide() and signature/reader HTML refs, plus parsed update-marker payload closure and PWA manifest bindings for both marker files. This is NOT all assets/content-pack/campaign parity.','excluded':['whole title-screen.js campaign/start logic','content packs/audio/images/models','pack compatibility and game saves','browser cache/device installed build','actual visual/native browser QA'],'wholeContentPackParityClaimed':False,'writesToAPPOrPWA':False,'comparisonFiles':len(files),'files':rows,'typedSoundStep':typed_sound,'guideFunction':{'equal':guide_equal,**functions},'entryReferences':refs,'readerInventory':readers,'updateMarkerClosure':update_markers,'concurrentChangeObserved':unstable,'reference':ref_info,'issues':issues}
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--dev-app',type=Path,default=ROOT/'氛围伴侣');parser.add_argument('--pwa-app',type=Path,default=ROOT/'交付版本/诡镇氛围伴侣-PWA-v0.1/app');parser.add_argument('--reference',type=Path,default=ROOT/'开发工作区/开始界面重整/PWA运行时集成-v6-署名与同步/本地与安装版共同文件核验.json');parser.add_argument('--report',type=Path,help='Optional explicit JSON report; default stdout only');args=parser.parse_args();report=verify(args.dev_app,args.pwa_app,args.reference);raw=json.dumps(report,ensure_ascii=False,indent=2)+'\n'
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--dev-app',type=Path,default=ROOT/'氛围伴侣');parser.add_argument('--pwa-app',type=Path,default=ROOT/'交付版本/诡镇氛围伴侣-PWA-v0.1/app');parser.add_argument('--dev-native-bank',type=Path,help='Explicit local selected DWL bank; exact manifest size/SHA/build required');parser.add_argument('--pwa-native-bank',type=Path,help='Explicit local selected DWL bank; exact manifest size/SHA/build required');parser.add_argument('--reference',type=Path,default=ROOT/'开发工作区/开始界面重整/PWA运行时集成-v6-署名与同步/本地与安装版共同文件核验.json');parser.add_argument('--report',type=Path,help='Optional explicit JSON report; default stdout only');args=parser.parse_args();report=verify(args.dev_app,args.pwa_app,args.reference,args.dev_native_bank,args.pwa_native_bank);raw=json.dumps(report,ensure_ascii=False,indent=2)+'\n'
     if args.report:
         report_path=args.report.resolve()
         if report_path.is_relative_to(args.dev_app.resolve())or report_path.is_relative_to(args.pwa_app.resolve()):parser.error('Report must be outside compared APP/PWA trees')
