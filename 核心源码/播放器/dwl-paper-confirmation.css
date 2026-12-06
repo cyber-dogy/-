@@ -15,3 +15,13 @@
 #dwlProgressionChoiceDialog p[role=status]:empty{display:none}
 #dwlProgressionChoiceDialog p[role=status]{color:#e2c899;text-align:center}
 @media(max-width:700px){#dwlProgressionChoiceDialog{width:96vw;max-width:calc(100vw - 12px);padding:12px}#dwlProgressionChoiceDialog .progression-choice-buttons{gap:.3em}#dwlProgressionChoiceDialog .dwl-choice-button{flex:1 1 42%}}
+
+/* Existing paper nodes only; ordinary screens keep actions visible, short screens keep all controls reachable. */
+#dwlProgressionChoiceDialog[open]{display:flex;flex-direction:column;overflow:hidden}
+#dwlProgressionChoiceDialog>h2{flex:0 0 auto}
+#dwlProgressionChoiceDialog>.dwl-paper-scroll-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:.2em}
+#dwlProgressionChoiceDialog>.dwl-paper-fixed-actions{flex:0 0 auto;min-height:0}
+@media(max-height:540px){
+ #dwlProgressionChoiceDialog[open]{top:max(6px,env(safe-area-inset-top,0px));bottom:max(6px,env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 12px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:block;overflow:auto}
+ #dwlProgressionChoiceDialog>.dwl-paper-scroll-body{overflow:visible;min-height:auto;padding-right:0}
+}

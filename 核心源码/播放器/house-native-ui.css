@@ -21,3 +21,13 @@
 .dwl-house-generic-card-icon{box-sizing:border-box;display:block;width:.8em;height:1.1em;margin:.15em auto 0;border:1px solid currentColor;border-radius:.12em;opacity:.65}
 .dwl-house-fixed-card .chapter-preparation-card-content{min-width:0;overflow-wrap:anywhere;line-height:1.45}
 .dwl-house-setup-section{margin:.35em 0 .7em}
+
+/* Existing paper nodes only; ordinary screens keep actions visible, short screens keep all controls reachable. */
+#houseSourceBranchDialog[open]{display:flex;flex-direction:column;overflow:hidden}
+#houseSourceBranchDialog>h2{flex:0 0 auto}
+#houseSourceBranchDialog>.dwl-paper-scroll-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:.2em}
+#houseSourceBranchDialog>.dwl-paper-fixed-actions{flex:0 0 auto;min-height:0}
+@media(max-height:540px){
+ #houseSourceBranchDialog[open]{top:max(6px,env(safe-area-inset-top,0px));bottom:max(6px,env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 12px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:block;overflow:auto}
+ #houseSourceBranchDialog>.dwl-paper-scroll-body{overflow:visible;min-height:auto;padding-right:0}
+}

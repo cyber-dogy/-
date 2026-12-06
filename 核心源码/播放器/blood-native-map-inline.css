@@ -58,3 +58,8 @@
 .screen.dwl-blood-map-readable #sceneMap.scene-map .dwl-map-art .dwl-map-hotspot:is(:hover,:focus-visible,.is-selected)::before {
   opacity:1;
 }
+
+/* Blood landscape map width and shared hint avoidance use the same footprint. */
+@media (min-width:641px) and (orientation:landscape){
+ .screen.core-navigation-active.map-proportional.dwl-blood-map-readable{--map-transport-preferred-width:min(calc(var(--scene-picture-width,100cqw) * .43),calc(var(--scene-picture-height,100cqh) * .85))}
+}
