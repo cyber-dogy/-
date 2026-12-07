@@ -42,6 +42,14 @@
     return bridge.request();
    }
   }
+  if(s?.campaign==='dwl'&&s.chapter==='undimensioned_and_unseen'&&s.id==='web:scenario:undimensioned_and_unseen:step:prologue:text'){
+   const ch=s.chapter,owner=window.dwlExtraProgression,bridge=window.UnseenNativeInitialBridge,C=window.UnseenNativeSourceContract,c=owner?.getContinuationContext?.(ch),e=owner?.getFollowingEntryState?.(ch),saved=e?.nativeSourceState,n=bridge?.runtime?.state||saved,p=e?.actualResolutionPaper,facade=window.CAMPAIGN_PROGRESSION_PROVIDERS?.['dwl:'+ch],same=(a,b)=>a&&b&&['runId','epoch','entryToken','chapterId','parentPaperToken'].every(k=>a[k]===b[k]);
+   if(n?.terminal===true||saved?.terminal===true){
+    if(!C||C.sceneAliases?.['uu:prologue']!==s.id||!c||c.chapterId!==ch||!same(c,e)||!same(c,e.initialSetupReceipt)||e.phase!=='completed'||e.mapFacts?.confirmed!==true||e.mapFacts.sourceChainId!==C.sourceChainId||bridge?.sourceChainId!==C.sourceChainId||bridge.completeInitialBridge!==true||typeof bridge.request!=='function'||facade!==window.dwlUnseenChapterDebug||facade?.runtime!==bridge.runtime||n?.initialized!==true||saved?.initialized!==true||n.terminal!==true||saved.terminal!==true||n.pending||saved.pending||n.sourceChainId!==C.sourceChainId||saved.sourceChainId!==C.sourceChainId||n.runId!==c.runId||saved.runId!==c.runId||n.teamId!==c.entryToken+':execution-scope'||saved.teamId!==n.teamId||p?.sourceChapterId!==ch||p.sourceRunId!==c.runId||p.sourceChainId!==C.sourceChainId||p.resolution!==n.resolution||p.resolution!==saved.resolution||!['R1','R2'].includes(p.resolution)||p.upgradeDecksReviewed!==true||p.requiresActualDoomPreparation!==true)return Promise.resolve({status:'blocked',reason:'same-accepted-terminal-Unseen-sidebar-owner-required'});
+    if(Q.busy||Q.ids.length||['loading','starting','buffering','playing','paused','gap'].includes(S.voice))return Promise.resolve({status:'blocked',reason:'current-presentation-still-running'});
+    return bridge.request();
+   }
+  }
   const paper=getPaperSidebarEntry(s);
   if(!paper)return playBranch(s.id);
   if(paper.status!=='preparation-required'){notify('本幕布置尚未就绪，请稍后重试。');return Promise.resolve(paper);}

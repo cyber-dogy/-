@@ -6,7 +6,7 @@ const actual=()=>R()?.state,visible=()=>!!actual()?.initialized&&!dir.state.ids.
 let signature='';
 function decorate(board){const layer=board?.querySelector((window.AHNativeLiteralValue(window.DWL_NATIVE_LITERAL_ded993d36082f6c4[3])));if(!layer)return;layer.setAttribute('viewBox','0 0 1000 700');layer.style.opacity='.92';layer.style.filter=(window.AHNativeLiteralValue(window.DWL_NATIVE_LITERAL_ded993d36082f6c4[4]));for(const line of layer.querySelectorAll((window.AHNativeLiteralValue(window.DWL_NATIVE_LITERAL_ded993d36082f6c4[5])))){line.setAttribute('stroke','#e5d3a5');line.style.setProperty('stroke-width','1.8px','important');}for(const h of layer.querySelectorAll((window.AHNativeLiteralValue(window.DWL_NATIVE_LITERAL_ded993d36082f6c4[6])))){h.setAttribute('points','4,0 -4,-3.5 -4,3.5');h.setAttribute('fill','#eee0b9');h.setAttribute('stroke','#514536');h.setAttribute('stroke-width','.7');}}
 function measureMap(screen){const board=(screen||document).querySelector('.unseen-source-map');if(!board?.isConnected)return;window.mapDirectionHints.measure(board);decorate(board);}
-function focusLocation(key){const r=R(),s=r?.state;if(!s?.initialized||s.pending||s.terminal||r.busy)return{status:'blocked'};const out=r.focusNode(key);if(out?.status!=='ready')return out;const request=window.UnseenRoomArrivalNarration?.request;return typeof request==='function'?request(key):out;}
+function focusLocation(key){const r=R(),s=r?.state;if(!s?.initialized||s.pending||r.busy)return{status:'blocked'};if(s.terminal){const revision=r.getMapSnapshot()?.revision;return r.canPreviewCompletedBackground?.(key,revision)===true?r.previewCompletedBackground(key,revision):{status:'blocked'}}const out=r.focusNode(key);if(out?.status!=='ready')return out;const request=window.UnseenRoomArrivalNarration?.request;return typeof request==='function'?request(key):out;}
 const p={id:'dwl-unseen',title:(window.AHNativeLiteralValue(window.DWL_NATIVE_LITERAL_ded993d36082f6c4[7])),manualCardState:true,
  matches:c=>c.campaign==='dwl'&&c.chapter===CH,
  ownsCard:id=>!!actual()?.initialized&&C.slots.some(n=>n.candidateCardIds.includes(id)),
@@ -27,7 +27,7 @@ const p={id:'dwl-unseen',title:(window.AHNativeLiteralValue(window.DWL_NATIVE_LI
   }
   board.append(svg);
   for(const n of C.slots){
-   const v=m.slots[n.key],held=(actual().hold?.slotKey||actual().hold?.nodeKey)===n.key;
+   const v=m.slots[n.key],held=(actual().terminal?R().getCompletedBackgroundKey?.()||actual().hold?.slotKey||actual().hold?.nodeKey:actual().hold?.slotKey||actual().hold?.nodeKey)===n.key;
    const button=api.make('button',(window.AHNativeLiteralValue(window.DWL_NATIVE_LITERAL_ded993d36082f6c4[10]))+(v.revealed?' is-revealed':' is-unrevealed')+(held?' is-current':''));
    button.type='button';button.dataset.slotKey=n.key;button.dataset.nodeKey=n.key;button.style.left=(n.x*100)+'%';button.style.top=(n.y*100)+'%';
    button.setAttribute('aria-label',n.name+(v.revealed?'':(window.AHNativeLiteralValue(window.DWL_NATIVE_LITERAL_ded993d36082f6c4[11]))));button.setAttribute('aria-pressed',String(held));button.title=n.name+(v.revealed?(window.AHNativeLiteralValue(window.DWL_NATIVE_LITERAL_ded993d36082f6c4[12])):(window.AHNativeLiteralValue(window.DWL_NATIVE_LITERAL_ded993d36082f6c4[13])));
