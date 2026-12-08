@@ -8,3 +8,6 @@
 
 /* Keep menu feedback above the authorship/version footer. */
 .ah-title-notice{bottom:calc(70px + env(safe-area-inset-bottom,0px));max-height:3.2em}@media(max-height:450px){.ah-title-notice{bottom:calc(45px + env(safe-area-inset-bottom,0px));font-size:11px;max-height:3.2em}}
+
+/* Home resource dialogs: readable text and a complete 44px close target. */
+.home-settings>.ah-close{min-width:44px;min-height:44px;box-sizing:border-box}.home-settings .actions button,.home-settings .actions .button,.home-settings p{font-size:clamp(14px,1.15vw,18px)}.home-settings .pack button{font-size:clamp(14px,1.15vw,18px)}
