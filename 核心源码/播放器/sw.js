@@ -1,10 +1,10 @@
 /* Offline transport for the immutable runtime and explicitly committed content packs. */
 'use strict';importScripts('pack-storage.js');self.window=self;importScripts('dwl-native-profile.js','native-pack-data-policy.js','release-payload-policy.js','native-entry-response.js');
-const RELEASE_BUILD="9d2eb709a9eaf2c4695a";let runtimeName='ah-runtime-'+RELEASE_BUILD;
+const RELEASE_BUILD="c22f2b24fc4405d7a5ca";let runtimeName='ah-runtime-'+RELEASE_BUILD;
 const BASE=new URL('./',self.location),clean=url=>{const u=new URL(url);u.search='';u.hash='';return u.href};
 async function runtime(){if(!runtimeName){const names=(await caches.keys()).filter(x=>x.startsWith('ah-runtime-'));runtimeName=names.sort().at(-1)}return runtimeName}
 self.addEventListener('install',event=>event.waitUntil((async()=>{const response=await fetch(new URL('runtime-manifest.json',BASE),{cache:'no-store'});if(!response.ok)throw Error('Runtime manifest unavailable');const m=await response.json();const name='ah-runtime-'+m.buildId;const cache=await caches.open(name);for(const f of m.files){const u=new URL(f.path,BASE);if(u.origin!==BASE.origin||!u.pathname.startsWith(BASE.pathname))throw Error('Runtime path escaped');const a=await fetch(u,{cache:'no-store'});if(!a.ok||a.status!==200)throw Error('Runtime file unavailable: '+f.path);const b=await a.arrayBuffer();if(b.byteLength!==f.size||await AHStore.hash(b)!==f.sha256)throw Error('Runtime integrity mismatch: '+f.path);await cache.put(u,new Response(b,{headers:{'Content-Type':f.mime||'application/octet-stream'}}))}await cache.put(new URL('runtime-manifest.json',BASE),new Response(JSON.stringify(m),{headers:{'Content-Type':'application/json'}}));runtimeName=name;if(!self.registration.active)await self.skipWaiting()})()));
-const RUNTIME_PREVIOUS_BUILD_ID="6bbc7ff67f64a5e9b727",RUNTIME_PREVIOUS_COMMIT_SHA256="0ecd7cb6539765f1f3523cb6684c907f2cf43ee8e0f527a40166291efa1751e7";
+const RUNTIME_PREVIOUS_BUILD_ID="507f068d6e257da32cd7",RUNTIME_PREVIOUS_COMMIT_SHA256="84345d457a2b5c0be348241a1137403da7b2fa249dedd79737cdbb3fa217319c";
 /* Existing SW activation owner; no content/stage deletion, timers, save writes or skipWaiting. */
 let lastRuntimeCleanup=null;
 async function runtimeCleanupSafetyReason(){
