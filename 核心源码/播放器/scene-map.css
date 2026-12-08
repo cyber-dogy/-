@@ -92,3 +92,8 @@
 .scene-map-label{white-space:normal;text-align:center;line-height:1.15;max-width:100%;overflow-wrap:anywhere}
 .scene-map .scene-map-toggle,.scene-map .scene-map-face,.scene-map .scene-map-setup-toggle{min-height:40px}.scene-map-header{min-height:40px}
 @media(max-width:520px){.screen{--scene-map-width:max(150px,calc(var(--scene-picture-width,100cqw) * .24))}.scene-map{max-height:calc(var(--scene-picture-height,100%) * .77)}}
+
+/* Stroke only; preserve original map area, label ports, physical graph and collapse state. */
+.scene-map-direction-layer{opacity:.88!important;filter:drop-shadow(0 0 1.25px rgba(247,229,177,.28))!important}
+.scene-map-direction-layer .scene-map-visible-connector{stroke-width:3px!important;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.scene-map-direction-layer .scene-map-direction-head polygon{stroke-width:1px;paint-order:stroke fill}

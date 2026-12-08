@@ -5,18 +5,18 @@
  let enabled=localStorage.getItem('arkham-arrival-voices')!=='off',queue=[],current=null,epoch=0,sceneId='',lastPresent='',lastHotload=0;
  const save=()=>{try{sessionStorage.setItem(key,JSON.stringify([...heard]))}catch{}};
  const state=()=>window.sessionCastDebug?.getRenderCast(live());
- function levels(){if(current)current.audio.volume=Math.max(0,Math.min(1,S.voiceVolume));}
- function cancel(){epoch++;queue=[];if(current){current.audio.pause();current.audio.onended=null;current.audio.onerror=null;current=null}S.arrivalSpeaking=false;refreshAudio()}
+ function levels(){if(current)window.AHMediaVolume.set(current.audio,Math.max(0,Math.min(1,S.voiceVolume)));}
+ function cancel(){epoch++;queue=[];if(current){current.audio.pause();window.AHMediaVolume.release(current.audio);current.audio.onended=null;current.audio.onerror=null;current=null}S.arrivalSpeaking=false;refreshAudio()}
  function add(id,force=false){const line=window.ARRIVAL_LINES?.[id];if(!line||!force&&heard.has(id)||queue.some(x=>x.id===id)||current?.id===id)return;queue.push({id,line,force});visual.appearanceAt[id]=Date.now();}
  function sync(){const s=live();if(s?.id!==sceneId){cancel();sceneId=s?.id||'';lastPresent=''}const present=state();const presentIds=present?.characterAssetIds||[];queue=queue.filter(item=>item.force||presentIds.includes(item.id));if(!present?.locationKey){if(!current&&queue.some(x=>x.force)&&S.voice==='idle'&&!directorDebug.state.ids.length)start();return;}
   const signature=present.characterAssetIds.join('|');if(signature!==lastPresent){lastPresent=signature;if(enabled)for(const id of present.characterAssetIds)add(id)}
-  if(current&&!current.force&&!present.characterAssetIds.includes(current.id)){current.audio.pause();current=null;S.arrivalSpeaking=false;refreshAudio()}
+  if(current&&!current.force&&!present.characterAssetIds.includes(current.id)){current.audio.pause();window.AHMediaVolume.release(current.audio);current=null;S.arrivalSpeaking=false;refreshAudio()}
   if(!current&&queue.length&&S.voice==='idle'&&!directorDebug.state.ids.length)start();
  }
- async function start(){if(current||S.voice!=='idle'||directorDebug.state.ids.length)return;const item=queue.shift();if(!item||!enabled&&!item.force)return;if(!item.force&&!(state()?.characterAssetIds||[]).includes(item.id))return sync();const token=epoch,audio=new Audio(item.line.src);current={...item,audio,token};audio.volume=S.voiceVolume;
-  audio.onended=()=>{if(current?.audio!==audio)return;current=null;S.arrivalSpeaking=false;refreshAudio();sync()};
-  audio.onerror=()=>{if(current?.audio!==audio)return;current=null;S.arrivalSpeaking=false;refreshAudio();notify('登场短句暂未能读取，可在人物抽屉重试。')};
-  try{await audio.play();if(token!==epoch||current?.audio!==audio){audio.pause();return}if(!item.force){heard.add(item.id);save();}visual.appearanceAt[item.id]=Date.now();S.arrivalSpeaking=true;refreshAudio()}catch{if(current?.audio===audio){current=null;S.arrivalSpeaking=false;refreshAudio()}}
+ async function start(){if(current||S.voice!=='idle'||directorDebug.state.ids.length)return;const item=queue.shift();if(!item||!enabled&&!item.force)return;if(!item.force&&!(state()?.characterAssetIds||[]).includes(item.id))return sync();const token=epoch,audio=window.AHMediaVolume.create(item.line.src,0);current={...item,audio,token};window.AHMediaVolume.set(audio,S.voiceVolume);
+  audio.onended=()=>{if(current?.audio!==audio)return;window.AHMediaVolume.release(audio);current=null;S.arrivalSpeaking=false;refreshAudio();sync()};
+  audio.onerror=()=>{if(current?.audio!==audio)return;window.AHMediaVolume.release(audio);current=null;S.arrivalSpeaking=false;refreshAudio();notify('登场短句暂未能读取，可在人物抽屉重试。')};
+  try{await audio.play();if(token!==epoch||current?.audio!==audio){audio.pause();window.AHMediaVolume.release(audio);return}if(!item.force){heard.add(item.id);save();}visual.appearanceAt[item.id]=Date.now();S.arrivalSpeaking=true;refreshAudio()}catch{window.AHMediaVolume.release(audio);if(current?.audio===audio){current=null;S.arrivalSpeaking=false;refreshAudio()}}
  }
  const originalStop=voiceStop;voiceStop=function(clear=true){cancel();return originalStop(clear)};
  const originalPause=pauseVoice;pauseVoice=function(){if(current&&S.voice==='idle'){if(current.audio.paused){const own=current;own.audio.play().then(()=>{if(current===own){S.arrivalSpeaking=true;refreshAudio()}}).catch(()=>{if(current===own){S.arrivalSpeaking=false;refreshAudio()}})}else{current.audio.pause();S.arrivalSpeaking=false}refreshAudio();return}return originalPause()};$('pauseVoice').onclick=()=>pauseVoice();

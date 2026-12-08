@@ -9,11 +9,11 @@
  const epoch=()=>[S.live,S.liveStart,S.voiceToken].join('|');
  const manualOverride=()=>S.overrides?.[P.sceneId]?.ambient!=null&&S.overrides[P.sceneId].ambient!==MASTER;
  const gate=()=>window.storyboardDebug?.state?.autoFx!==false&&armed&&S.ambientPlaying&&S.ambientVolume>0&&S.fxVolume>0&&!manualOverride();
- function release(n){if(!nodes.has(n))return;n.audio.onended=null;n.audio.onerror=null;n.audio.pause();n.audio.removeAttribute('src');n.audio.load();nodes.delete(n);if(current===n)current=null;log('released',{nodeId:n.id,windowId:n.window.id,reason:n.reason})}
+ function release(n){if(!nodes.has(n))return;n.audio.onended=null;n.audio.onerror=null;n.audio.pause();window.AHMediaVolume.release(n.audio);n.audio.removeAttribute('src');n.audio.load();nodes.delete(n);if(current===n)current=null;log('released',{nodeId:n.id,windowId:n.window.id,reason:n.reason})}
  function retire(n,reason,seconds=P.exitFadeSeconds){if(!n||n.retiring)return;n.reason=reason;n.retiring=true;n.retireFrom=n.phaseGain;n.retireAt=performance.now();n.retireSeconds=Math.max(.04,seconds);if(current===n)current=null;if(n.pending||n.audio.paused)release(n);else log('fade-out',{nodeId:n.id,windowId:n.window.id,reason,seconds})}
  function cancel(reason,seconds=P.exitFadeSeconds){if(current){blocked.add(current.window.id);retire(current,reason,seconds)}for(const n of nodes)if(!n.retiring)retire(n,reason,seconds)}
  async function start(w,ctx,startAt,endAt){
-  const profile=window.resolveAmbientPreset(w.presetId),audio=new Audio(profile.src),n={id:++serial,window:w,profile,audio,runKey,phaseGain:0,pending:true,retiring:false,pausedByVoice:false,startAt,endAt};audio.loop=true;audio.preload='auto';audio.volume=0;nodes.add(n);current=n;
+  const profile=window.resolveAmbientPreset(w.presetId),audio=window.AHMediaVolume.create(profile.src,0),n={id:++serial,window:w,profile,audio,runKey,phaseGain:0,pending:true,retiring:false,pausedByVoice:false,startAt,endAt};audio.loop=true;audio.preload='auto';window.AHMediaVolume.set(audio,0);nodes.add(n);current=n;
   audio.onerror=()=>{blocked.add(w.id);log('media-error',{nodeId:n.id,windowId:w.id,src:profile.src});release(n)};
   log('load',{nodeId:n.id,windowId:w.id,sourceOffset:ctx.offset,sourceStart:startAt,sourceEnd:endAt});
   try{await audio.play();n.pending=false;if(!nodes.has(n)||n.runKey!==epoch()||!owned()||!gate()||S.voice!=='playing'||blocked.has(w.id)||current!==n){release(n);return}log('playing',{nodeId:n.id,windowId:w.id,sourceOffset:lastContext?.offset,voiceIndex:S.voiceIndex,voiceTime:voiceAudio?.currentTime,src:profile.src});}catch(error){blocked.add(w.id);log('play-failed',{nodeId:n.id,windowId:w.id,error:String(error)});release(n)}
@@ -62,7 +62,7 @@
    let phase=n.phaseGain;
    if(n.retiring){const p=Math.min(1,(performance.now()-n.retireAt)/(n.retireSeconds*1000));phase=n.retireFrom*Math.cos(p*Math.PI/2);if(p>=1){release(n);continue}}
    // The existing environmental master and narration duck are respected. FX0 also mutes this semantic layer.
-   n.audio.volume=Math.max(0,Math.min(1,S.ambientVolume*(S.fxVolume/.55)*P.voiceDuck*n.window.level*(n.profile.gain||1)*phase));
+   window.AHMediaVolume.set(n.audio,Math.max(0,Math.min(1,S.ambientVolume*(S.fxVolume/.55)*P.voiceDuck*n.window.level*(n.profile.gain||1)*phase)));
   }
  },20);
  window.corePrologueSoundWindows={version:P.version,get enabled(){return enabled},setEnabled(value){enabled=!!value;if(!enabled){cancel('feature-disabled');if(armed)stopAmbient();}},debug(){return{enabled,ambientMasterArmed:armed,masterPresetId:MASTER,gates:{autoFx:window.storyboardDebug?.state?.autoFx,ambientPlaying:S.ambientPlaying,ambientVolume:S.ambientVolume,fxVolume:S.fxVolume,manualOverride:manualOverride(),ambience:document.getElementById("ambience")?.value,override:S.overrides?.[P.sceneId]},sourceValid:sourceValid(),voiceValid:voiceValid(),replacementOwns:!!owned(),runKey,blockedWindows:[...blocked],lastContext,nodes:[...nodes].map(n=>({id:n.id,windowId:n.window.id,pending:n.pending,retiring:n.retiring,paused:n.audio.paused,pausedByVoice:n.pausedByVoice,currentTime:n.audio.currentTime,volume:n.audio.volume,phaseGain:n.phaseGain,src:n.audio.currentSrc||n.audio.src,rate:n.audio.playbackRate})),history:[...history],mechanicalChanges:false,subjectiveListeningApproved:false}}};

@@ -104,3 +104,20 @@
 .chapter-preparation-view .chapter-preparation-encounter-groups>span>span{white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important}
 .chapter-preparation-view .chapter-preparation-encounter-groups>span:first-child{font-size:.9em!important;opacity:.8}
 .chapter-preparation-view .chapter-preparation-encounter-groups img{display:inline-block;width:1.15em;height:1.15em;flex:0 0 auto;object-fit:contain;vertical-align:middle}
+
+/* Current table: one physical presence choice per named card; reveal stays on the map. */
+.chapter-preparation-table-row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(8em,1fr);align-items:center;gap:.4em;padding:.4em 0;border-bottom:1px solid #73685055}
+.chapter-preparation-table-row small{display:block;opacity:.75}
+.chapter-preparation-table-form{margin:0}
+@media(max-width:700px){.chapter-preparation-table-row{grid-template-columns:1fr}}
+
+/* Actual SVGs, not empty card-outline placeholders; named fallback remains readable. */
+.chapter-preparation-view .chapter-preparation-encounter-icon{filter:invert(.88) sepia(.2);border:0!important;background:none!important}
+.chapter-preparation-icon-name{font:inherit;opacity:.85;overflow-wrap:anywhere}
+.chapter-preparation-icon-name[hidden]{display:none!important}
+
+/* Visible target and cancellation belong to the active pane, including fullscreen. */
+.chapter-preparation-heading{position:sticky;top:-.7em;z-index:4;display:flex;align-items:flex-start;justify-content:space-between;gap:.5em;background:rgba(22,24,23,.96);padding:.2em 0 .35em}
+.chapter-preparation-heading .chapter-preparation-title{flex:1;min-width:0}
+.chapter-preparation-heading .chapter-preparation-dismiss{flex:0 0 auto;min-width:4em!important;max-width:8em;margin:0!important}
+.chapter-preparation-target-note{font-size:.85em!important;opacity:.8}

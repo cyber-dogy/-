@@ -25,7 +25,7 @@
  function label(s){return s.title.replace(/ · (聚集于此|午夜假面|地底噬魔)$/,'')}
  // Read-only sidebar readiness; source setup, random cards and axes remain their original owners.
  function getPaperSidebarEntry(s){
-  const gates={the_miskatonic_museum:'dwl-museum-initial-table',essex_county_express:'dwl-essex-initial-table',blood_on_the_altar:'dwl-blood-initial-table',undimensioned_and_unseen:'dwl-unseen-initial-table',where_doom_awaits:'dwl-doom-initial-table',lost_in_time_and_space:'dwl-lost-initial-table'};
+  const gates={extracurricular_activity:'dwl-extra-initial-table',the_miskatonic_museum:'dwl-museum-initial-table',essex_county_express:'dwl-essex-initial-table',blood_on_the_altar:'dwl-blood-initial-table',undimensioned_and_unseen:'dwl-unseen-initial-table',where_doom_awaits:'dwl-doom-initial-table',lost_in_time_and_space:'dwl-lost-initial-table'};
   if(s?.campaign!=='dwl'||!gates[s.chapter])return null;
   const owner=window.dwlExtraProgression,facade=window.CAMPAIGN_PROGRESSION_PROVIDERS?.['dwl:'+s.chapter],saved=owner?.getFollowingEntryState?.(s.chapter)?.nativeSourceState;
   if(facade?.runtime?.state?.initialized===true||saved?.initialized===true)return null;
@@ -34,6 +34,7 @@
   return{status:'preparation-required',campaign:'dwl',chapter:s.chapter,openingId,gateKey:gates[s.chapter]};
  }
  function stageAndPlay(s){
+  if(s?.campaign==='dwl'&&s.chapter==='the_house_always_wins'&&s.id===window.DWLFollowingEntryData?.house?.entry&&typeof window.DWLFollowingEntry?.requestHouseOpening==='function')return window.DWLFollowingEntry.requestHouseOpening();
   if(s?.campaign==='dwl'&&s.chapter==='the_miskatonic_museum'&&s.id===window.DWLFollowingEntryData?.museum?.entry){
    const ch=s.chapter,owner=window.dwlExtraProgression,host=window.MuseumNativeHandoff,rt=host?.runtime,map=window.dwlMuseumMapDebug,N=window.MuseumNativeSourceData,C=N?.sourceContract,c=owner?.getContinuationContext?.(ch),e=owner?.getFollowingEntryState?.(ch),saved=e?.nativeSourceState,n=rt?.state,p=e?.actualResolutionPaper,same=(a,b)=>a&&b&&['runId','epoch','entryToken','chapterId','parentPaperToken'].every(k=>a[k]===b[k]);
    if(saved?.terminal===true||n?.terminal===true){
