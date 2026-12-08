@@ -9,8 +9,23 @@ function coldHoldPlan({id,options={}}){
  if(id!==C.sceneAliases['essex:intro']||options.forceNarration===true||options.intent&&options.intent!=='chapterStart')return;
  const e=getEntry();if(!e?.entry.nativeSourceState?.initialized)return;
  const empty={ids:[]};if(runtime.busy||dir.state.ids.length||typeof S!=='undefined'&&['playing','paused'].includes(S.voice)||runtime.ensure().status!=='ready')return empty;
- const n=runtime.state,c=e.context;if(!n?.initialized||n.terminal||n.pending||n.sourceChainId!==C.sourceChainId||n.runId!==c.runId||n.teamId!==c.entryToken+':execution-scope'||!n.hold)return empty;
+ const n=runtime.state,c=e.context;if(!n?.initialized||n.sourceChainId!==C.sourceChainId||n.runId!==c.runId||n.teamId!==c.entryToken+':execution-scope')return empty;
  const m=n.mapFacts;if(!m?.confirmed||m.context?.sourceChainId!==C.sourceChainId||m.context.runId!==c.runId||m.context.teamId!==n.teamId||JSON.stringify(m)!==JSON.stringify(e.entry.mapFacts))return empty;
+ // Completed playback restores the existing final illustration only. The original owner validates the paper and offers the next chapter; no terminal callback or durable write runs here.
+ if(n.terminal&&!n.pending){
+  const p=e.entry.actualResolutionPaper,offer=extra.getNextChapterOffer?.(),sid=C.sceneAliases['essex:resolution:'+n.resolution],s=scene(sid),receipt=n.receipts?.findLast(x=>x.sceneId===sid&&x.preview!==true&&['native-ended','explicit-shown-skip'].includes(x.disposition));
+  if(e.entry.phase!=='completed'||p?.explicitUserConfirmation!==true||p.sourceRunId!==c.runId||p.sourceChainId!==n.sourceChainId||p.resolution!==n.resolution||offer?.sourceChapterId!==CH||offer.resolution!==n.resolution||offer.chapterId!=='blood_on_the_altar'||!receipt||!n.history?.some(x=>x.type==='paper-source-confirmed-no-game-costs-executed'&&x.gateId==='resolution:'+n.resolution)||!s||s.campaign!=='dwl'||s.chapter!==CH||!runtime.ready(sid)||receipt.sourceTextSHA256!==C.scenes[sid]?.textSHA256)return empty;
+  return{ids:[sid],forceNarration:false,intent:'essex-completed-cold-visual',environmentOnlyIds:[sid]};
+ }
+ // A pending source plan remains owned by its original resume button. Only its last valid room is restored; never pump or confirm from a cold entry.
+ if(n.pending){const p=n.pending,step=p.steps?.[p.index];if(e.entry.phase!=='hold'||!Array.isArray(p.steps)||!Number.isSafeInteger(p.index)||p.index<0||p.index>=p.steps.length||!step||!['paper-gate','narrate','axis-set','hold-current','hold-final-source','offer-next'].includes(step.type)||p.steps.some(x=>x.type==='narrate'&&C.scenes[x.sceneId]?.textSHA256!==x.sourceTextSHA256))return empty;}
+ // An already presented resolution awaiting its original paper stays on its own last illustration, so the existing attributed Next renderer remains valid after confirmation.
+ if(n.pending?.steps?.[n.pending.index]?.kind==='resolution'){
+  const p=n.pending,step=p.steps[p.index],prior=p.steps[p.index-1],sid=C.sceneAliases['essex:resolution:'+step.resolution],s=scene(sid),receipt=n.receipts?.findLast(x=>x.sceneId===sid&&x.preview!==true&&['native-ended','explicit-shown-skip'].includes(x.disposition));
+  if(step.type!=='paper-gate'||step.gateId!=='resolution:'+step.resolution||prior?.type!=='narrate'||prior.sceneId!==sid||prior.sourceTextSHA256!==C.scenes[sid]?.textSHA256||!receipt||receipt.runId!==c.runId||receipt.teamId!==n.teamId||receipt.sourceChainId!==C.sourceChainId||receipt.sourceTextSHA256!==prior.sourceTextSHA256||!s||s.campaign!=='dwl'||s.chapter!==CH||!runtime.ready(sid))return empty;
+  return{ids:[sid],forceNarration:false,intent:'essex-pending-resolution-cold-visual',environmentOnlyIds:[sid]};
+ }
+ if(!n.hold)return empty;
  const h=window.EssexMapPolicy.create({contract:C}).hold(m,n.hold.slotKey||n.hold.nodeKey);if(h.status!=='ready'||['slotKey','nodeKey','face','publicCardId','revealed','sourceTextExact','sourceTextSHA256','ruleSourcePointer'].some(k=>h[k]!==n.hold[k]))return empty;
  const slot=C.slots.find(x=>x.key===h.slotKey),sid=h.sceneId||(h.publicCardId?'room:dwl:'+h.publicCardId+':flavor':'essex:hold-common:'+slot?.kind),s=scene(sid);
  if(!slot||!s||s.campaign!=='dwl'||s.chapter!==CH||s.kind!=='room'||(s.cardId||null)!==(h.publicCardId||null)||C.scenes[sid]&&!runtime.ready(sid)||!C.scenes[sid]&&!(s.ambientOnly===true&&!String(s.text||'').trim()&&!s.units?.length))return empty;
