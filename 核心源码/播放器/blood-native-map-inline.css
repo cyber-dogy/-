@@ -63,3 +63,10 @@
 @media (min-width:641px) and (orientation:landscape){
  .screen.core-navigation-active.map-proportional.dwl-blood-map-readable{--map-transport-preferred-width:min(calc(var(--scene-picture-width,100cqw) * .43),calc(var(--scene-picture-height,100cqh) * .85))}
 }
+
+/* Review-only: Blood church four-glyph label must stay within the same board.
+   No map/font enlargement; no card/source graph/scene changes.
+   Existing mapDirectionHints reads the actual label bounds for arrow endpoints. */
+.screen.dwl-blood-map-readable #sceneMap.scene-map .dwl-map-art .dwl-map-hotspot[data-node-key="church"] {
+  left: max(8.333333333333%, calc(var(--map-font, 26px) + var(--map-font, 26px) + 8px)) !important;
+}
