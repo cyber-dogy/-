@@ -3,7 +3,7 @@
  const screen=document.querySelector('.screen'),R=window.DIRECTOR_DATA||{},flow={},revealed=new Set();let lastLive='',lastDock='';
  window.immersiveControlsEnabled=true;
  const oldStorage=safeStorage;safeStorage=function(){oldStorage();try{const p=JSON.parse(localStorage.getItem('arkham-companion-prefs')||'{}');p.rainProfileVersion=3;localStorage.setItem('arkham-companion-prefs',JSON.stringify(p))}catch{}};
- try{const p=JSON.parse(localStorage.getItem('arkham-companion-prefs')||'{}');if(p.rainProfileVersion!==3){S.ambientVolume=Math.min(S.ambientVolume,.10);$('ambientVolume').value=S.ambientVolume;safeStorage();refreshAudio()}}catch{}
+ try{const p=JSON.parse(localStorage.getItem('arkham-companion-prefs')||'{}');if(p.rainProfileVersion!==3){S.ambientVolume=Math.min(S.ambientVolume,.10);window.AHVolumeControls.sync();safeStorage();refreshAudio()}}catch{}
  const originalAmbient=startAmbient,originalStopAmbient=stopAmbient;let ambientKind=null;
  startAmbient=async function(){const kind=$('ambience').value;if(S.ambientPlaying&&kind===ambientKind){refreshAudio();return}await originalAmbient();ambientKind=S.ambientPlaying?kind:null};
  stopAmbient=function(invalidate=true){ambientKind=null;return originalStopAmbient(invalidate)};
