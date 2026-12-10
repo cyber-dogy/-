@@ -1,1 +1,259 @@
-{"schemaVersion":1,"version":1,"runtimeVersion":"0.2.52","defaultCampaign":"core","bundledPackIds":["shared","core"],"catalogURL":"packs/catalog.json","packs":[{"id":"shared","title":"共用氛围资源","campaignId":"*","campaignIds":["*"],"manifest":"packs/shared/manifest.json","status":"ready","bytes":107944504,"dependencies":[],"version":"0.1.1"},{"id":"core","title":"狂热之夜","campaignId":"core","campaignIds":["core"],"manifest":"packs/core/manifest.json","status":"ready","bytes":488898777,"dependencies":["shared"]},{"id":"dwl","title":"敦威治遗产","campaignId":"dwl","campaignIds":["dwl"],"status":"ready","manifest":"packs/dwl/manifest.json","dependencies":["shared"],"version":"0.1.18","bytes":1469477647},{"id":"ptc","title":"卡尔克萨之路","campaignId":"ptc","campaignIds":["ptc"],"status":"pending","manifest":null,"dependencies":["shared"]},{"id":"tfa","title":"失落的时代","campaignId":"tfa","campaignIds":["tfa"],"status":"pending","manifest":null,"dependencies":["shared"]},{"id":"tcu","title":"万象无终","campaignId":"tcu","campaignIds":["tcu"],"status":"pending","manifest":null,"dependencies":["shared"]},{"id":"tdea","title":"食梦者-梦寻秘境","campaignId":"tdea","campaignIds":["tdea"],"status":"pending","manifest":null,"dependencies":["shared"]},{"id":"tdeb","title":"食梦者-睡梦之网","campaignId":"tdeb","campaignIds":["tdeb"],"status":"pending","manifest":null,"dependencies":["shared"]},{"id":"tic","title":"印斯茅斯阴谋","campaignId":"tic","campaignIds":["tic"],"status":"pending","manifest":null,"dependencies":["shared"]},{"id":"eoe","title":"地球边缘","campaignId":"eoe","campaignIds":["eoe"],"status":"pending","manifest":null,"dependencies":["shared"]},{"id":"tskc","title":"绯红密钥","campaignId":"tskc","campaignIds":["tskc"],"status":"pending","manifest":null,"dependencies":["shared"]},{"id":"fhv","title":"铁杉谷盛宴","campaignId":"fhv","campaignIds":["fhv"],"status":"pending","manifest":null,"dependencies":["shared"]},{"id":"tdc","title":"沉没之城","campaignId":"tdc","campaignIds":["tdc"],"status":"pending","manifest":null,"dependencies":["shared"]},{"id":"boa","title":"灰烬同袍会","campaignId":"boa","campaignIds":["boa"],"status":"pending","manifest":null,"dependencies":["shared"]},{"id":"cob","title":"血之子","campaignId":"cob","campaignIds":["cob"],"status":"pending","manifest":null,"dependencies":["shared"]},{"id":"side","title":"独立剧本","campaignId":"side","campaignIds":["side"],"status":"pending","manifest":null,"dependencies":["shared"]},{"id":"gob","title":"深渊守卫","campaignId":"gob","campaignIds":["gob"],"status":"pending","manifest":null,"dependencies":["shared"]},{"id":"fof","title":"命运与财富","campaignId":"fof","campaignIds":["fof"],"status":"pending","manifest":null,"dependencies":["shared"]}],"snapshotSource":{"coreContentVersion":"2026-11-30","activeCoreScenes":92,"allCampaignsComplete":false},"minimumRecommendedIPadOS":"18.4","offlineInstallRequiresHTTPSOrLocalhost":true,"enabledNativeOnlinePacks":[]}
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "runtimeVersion": "0.2.52",
+  "defaultCampaign": "core",
+  "bundledPackIds": [
+    "shared",
+    "core"
+  ],
+  "catalogURL": "packs/catalog.json",
+  "packs": [
+    {
+      "id": "shared",
+      "title": "共用氛围资源",
+      "campaignId": "*",
+      "campaignIds": [
+        "*"
+      ],
+      "manifest": "packs/shared/manifest.json",
+      "status": "ready",
+      "bytes": 107944504,
+      "dependencies": [],
+      "version": "0.1.1"
+    },
+    {
+      "id": "core",
+      "title": "狂热之夜",
+      "campaignId": "core",
+      "campaignIds": [
+        "core"
+      ],
+      "manifest": "packs/core/manifest.json",
+      "status": "ready",
+      "bytes": 493453283,
+      "dependencies": [
+        "shared"
+      ],
+      "version": "0.1.13"
+    },
+    {
+      "id": "dwl",
+      "title": "敦威治遗产",
+      "campaignId": "dwl",
+      "campaignIds": [
+        "dwl"
+      ],
+      "status": "ready",
+      "manifest": "packs/dwl/manifest.json",
+      "dependencies": [
+        "shared"
+      ],
+      "version": "0.1.18",
+      "bytes": 1469477647
+    },
+    {
+      "id": "ptc",
+      "title": "卡尔克萨之路",
+      "campaignId": "ptc",
+      "campaignIds": [
+        "ptc"
+      ],
+      "status": "pending",
+      "manifest": null,
+      "dependencies": [
+        "shared"
+      ]
+    },
+    {
+      "id": "tfa",
+      "title": "失落的时代",
+      "campaignId": "tfa",
+      "campaignIds": [
+        "tfa"
+      ],
+      "status": "pending",
+      "manifest": null,
+      "dependencies": [
+        "shared"
+      ]
+    },
+    {
+      "id": "tcu",
+      "title": "万象无终",
+      "campaignId": "tcu",
+      "campaignIds": [
+        "tcu"
+      ],
+      "status": "pending",
+      "manifest": null,
+      "dependencies": [
+        "shared"
+      ]
+    },
+    {
+      "id": "tdea",
+      "title": "食梦者-梦寻秘境",
+      "campaignId": "tdea",
+      "campaignIds": [
+        "tdea"
+      ],
+      "status": "pending",
+      "manifest": null,
+      "dependencies": [
+        "shared"
+      ]
+    },
+    {
+      "id": "tdeb",
+      "title": "食梦者-睡梦之网",
+      "campaignId": "tdeb",
+      "campaignIds": [
+        "tdeb"
+      ],
+      "status": "pending",
+      "manifest": null,
+      "dependencies": [
+        "shared"
+      ]
+    },
+    {
+      "id": "tic",
+      "title": "印斯茅斯阴谋",
+      "campaignId": "tic",
+      "campaignIds": [
+        "tic"
+      ],
+      "status": "pending",
+      "manifest": null,
+      "dependencies": [
+        "shared"
+      ]
+    },
+    {
+      "id": "eoe",
+      "title": "地球边缘",
+      "campaignId": "eoe",
+      "campaignIds": [
+        "eoe"
+      ],
+      "status": "pending",
+      "manifest": null,
+      "dependencies": [
+        "shared"
+      ]
+    },
+    {
+      "id": "tskc",
+      "title": "绯红密钥",
+      "campaignId": "tskc",
+      "campaignIds": [
+        "tskc"
+      ],
+      "status": "pending",
+      "manifest": null,
+      "dependencies": [
+        "shared"
+      ]
+    },
+    {
+      "id": "fhv",
+      "title": "铁杉谷盛宴",
+      "campaignId": "fhv",
+      "campaignIds": [
+        "fhv"
+      ],
+      "status": "pending",
+      "manifest": null,
+      "dependencies": [
+        "shared"
+      ]
+    },
+    {
+      "id": "tdc",
+      "title": "沉没之城",
+      "campaignId": "tdc",
+      "campaignIds": [
+        "tdc"
+      ],
+      "status": "pending",
+      "manifest": null,
+      "dependencies": [
+        "shared"
+      ]
+    },
+    {
+      "id": "boa",
+      "title": "灰烬同袍会",
+      "campaignId": "boa",
+      "campaignIds": [
+        "boa"
+      ],
+      "status": "pending",
+      "manifest": null,
+      "dependencies": [
+        "shared"
+      ]
+    },
+    {
+      "id": "cob",
+      "title": "血之子",
+      "campaignId": "cob",
+      "campaignIds": [
+        "cob"
+      ],
+      "status": "pending",
+      "manifest": null,
+      "dependencies": [
+        "shared"
+      ]
+    },
+    {
+      "id": "side",
+      "title": "独立剧本",
+      "campaignId": "side",
+      "campaignIds": [
+        "side"
+      ],
+      "status": "pending",
+      "manifest": null,
+      "dependencies": [
+        "shared"
+      ]
+    },
+    {
+      "id": "gob",
+      "title": "深渊守卫",
+      "campaignId": "gob",
+      "campaignIds": [
+        "gob"
+      ],
+      "status": "pending",
+      "manifest": null,
+      "dependencies": [
+        "shared"
+      ]
+    },
+    {
+      "id": "fof",
+      "title": "命运与财富",
+      "campaignId": "fof",
+      "campaignIds": [
+        "fof"
+      ],
+      "status": "pending",
+      "manifest": null,
+      "dependencies": [
+        "shared"
+      ]
+    }
+  ],
+  "snapshotSource": {
+    "coreContentVersion": "2026-11-30",
+    "activeCoreScenes": 92,
+    "allCampaignsComplete": false
+  },
+  "minimumRecommendedIPadOS": "18.4",
+  "offlineInstallRequiresHTTPSOrLocalhost": true,
+  "enabledNativeOnlinePacks": []
+}

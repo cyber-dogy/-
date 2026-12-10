@@ -36,7 +36,7 @@
  function update(s){const b=board(s);if(!b){$('shotStatus').textContent='环境运镜';return null}
   const sceneKey=s.id+'|'+S.liveStart;if(sceneKey!==T.sceneKey){T.scenePrevious=T.visual;T.scenePreviousTime=T.cameraTime;T.sceneKey=sceneKey;T.manual=null;T.fired.clear();T.pendingFx=[];T.shotKey='';T.visual=null;T.previous=null;T.unitIndex=0;T.shotIndex=0;T.cameraTime=0;T.roomTime=0;T.roomTick=performance.now();for(const beat of b.beats)imageFor(beat.backgroundAssetId)}
   const active=!!voiceAudio&&(S.voice==='playing'||S.voice==='paused');if(active)T.manual=null;
-  const opening=window.SourceOpeningCursor?.forScene(s.id),head=active&&opening?opening.resolve({scene:s,tracks:voiceTracks(s),roleUnitIndex:S.voiceIndex,audio:voiceAudio}):null;
+  const registeredOpening=window.SourceOpeningCursor?.forScene(s.id),opening=registeredOpening?.contract?.activeRoleUnits&&!registeredOpening.contract.activeRoleUnits.includes(S.voiceIndex)?null:registeredOpening,head=active&&opening?opening.resolve({scene:s,tracks:voiceTracks(s),roleUnitIndex:S.voiceIndex,audio:voiceAudio}):null;
   window.DWLPrologueOpening?.publishCurrentFrame?.();
   window.sourceOpeningRenderStatus=head;
   const index=head?.sourceUnitIndex??(active?sourceIndex():(T.manual?.unitIndex??T.unitIndex)),beat=b.beats.find(x=>x.unitIndex===index)||b.beats[0];
@@ -59,7 +59,7 @@
   };
   const atFor=item=>{
    if(!head)return legacyAtFor(item);
-   const boundary=opening.boundary(S.voiceIndex,item.charStart);
+   const boundary=opening.boundary(S.voiceIndex,item.charStart)??window.CoreLitaFixedA?.cueBoundary({scene:s,tracks,roleUnitIndex:S.voiceIndex,audio:voiceAudio,item,opening})??null;
    if(Number.isFinite(boundary)||!literalFoley||item.literalFoleyTimingPolicy!=='exact-active-source-audio-v1')return boundary;
    const C=opening.contract,c=C.clips[S.voiceIndex],permission=c?.identityEvidence?.ROOTPermission?.sha256;
    if(!['ee31fc95eed38eb3a7b16c44ecf5dbd715eebf031c166395ebc54117caeda259','1f4705417dbd7bf4181fcb121699ecdf2e64b58f977fc05219bc415f82f0fa18'].includes(permission)||item.roleUnitIndex!==S.voiceIndex||item.actualAudioKey!==c.audioKey||item.actualWAVSHA256!==c.sha256||item.sourceTextSHA256!==C.sourceFieldSHA256||C.units[item.sourceUnitIndex]?.slice(item.charStart,item.charEnd)!==item.textAnchor)return boundary;
