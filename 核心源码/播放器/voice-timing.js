@@ -11,7 +11,7 @@
  function schedule(){if(!gap)return;const own=gap;own.startedAt=performance.now();own.timer=setTimeout(()=>{if(gap!==own||own.token!==S.voiceToken)return;gap=null;nextVoice(own.token)},Math.max(0,own.remaining)*1000)}
  nextVoice=async function(token){await priorNext(token);if(token!==S.voiceToken||!voiceAudio)return;const audio=voiceAudio,oldEnded=audio.onended;
   audio.onended=()=>{if(token!==S.voiceToken||audio!==voiceAudio)return;const tracks=voiceTracks(live()),index=S.voiceIndex;if(index+1>=tracks.length){oldEnded?.();return}
-   const seconds=delayFor(tracks[index],tracks[index+1]);voiceAudio=null;S.voiceIndex=index+1;S.voiceOffset=0;S.voice='playing';gap={token,remaining:seconds,startedAt:0,timer:null};refreshAudio();schedule();
+   const seconds=delayFor(tracks[index],tracks[index+1]);window.AHMediaVolume.release(audio);voiceAudio=null;S.voiceIndex=index+1;S.voiceOffset=0;S.voice='playing';gap={token,remaining:seconds,startedAt:0,timer:null};refreshAudio();schedule();
   };
  };
  voiceStop=function(clear=true){cancelGap();return priorStop(clear)};

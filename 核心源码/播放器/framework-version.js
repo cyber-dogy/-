@@ -1,1 +1,1 @@
-window.AH_FRAMEWORK_VERSION={"label":"V.20261209.122","date":"2026-12-09","revision":122};
+window.AH_FRAMEWORK_VERSION={"label":"V.20261210.126","date":"2026-12-10","revision":126};

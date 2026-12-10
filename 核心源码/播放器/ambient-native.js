@@ -16,7 +16,7 @@
   async start(id,{volume=this.master,duck=this.duck,fadeSeconds=1.2}={}){
    const profile=window.resolveAmbientPreset?.(id);if(!profile){this.silence(fadeSeconds);return null}
    const generation=++this.generation;this.setLevels(volume,duck);this.paused=false;
-   if(this.current&&this.current.profile.src===profile.src){const own=this.current;own.profile=profile;if(own.audio.paused){try{await own.audio.play()}catch(error){if(generation===this.generation)this.onError?.(error,profile);return null}}if(generation!==this.generation)return null;this.transition(own,1,.2);return own.audio}
+   if(this.current&&this.current.profile.src===profile.src){const own=this.current;own.profile=profile;if(own.audio.paused){try{await own.audio.play()}catch(error){if(generation===this.generation)this.onError?.(error,profile);return null}}if(generation!==this.generation){if(this.paused||!this.nodes.has(own))own.audio.pause();return null}this.transition(own,1,.2);return own.audio}
    // Cancel only obsolete pending loads; keep the current sound until the new file actually plays.
    for(const node of [...this.nodes])if(node.pending)this.release(node);
    const audio=window.AHMediaVolume.create(profile.src,0),node={audio,profile,gain:0,from:0,to:0,fading:false,pending:true,retiring:false};
@@ -30,7 +30,7 @@
   silence(seconds=1.2){if(this.paused){this.stop();return}this.generation++;this.current=null;for(const node of [...this.nodes]){if(node.pending)this.release(node);else this.transition(node,0,seconds)}}
   stop({immediate=true,seconds=.2}={}){if(!immediate){this.silence(seconds);return}this.generation++;this.paused=false;for(const node of [...this.nodes])this.release(node);this.current=null;if(this.timer){clearInterval(this.timer);this.timer=null}}
   pause(){this.generation++;this.paused=true;this.pausedAt=performance.now();for(const node of [...this.nodes]){if(node.pending)this.release(node);else node.audio.pause()}if(this.timer){clearInterval(this.timer);this.timer=null}}
-  async resume(){if(!this.paused)return;const generation=++this.generation,elapsed=performance.now()-this.pausedAt;this.paused=false;const current=[...this.nodes];for(const node of current)if(node.fading)node.began+=elapsed;await Promise.all(current.map(async node=>{try{await node.audio.play();if(generation!==this.generation&&!this.nodes.has(node))node.audio.pause()}catch(error){this.release(node);if(generation===this.generation)this.onError?.(error,node.profile)}}));if(generation===this.generation)this.schedule()}
+  async resume(){if(!this.paused)return;const generation=++this.generation,elapsed=performance.now()-this.pausedAt;this.paused=false;const current=[...this.nodes];for(const node of current)if(node.fading)node.began+=elapsed;await Promise.all(current.map(async node=>{try{await node.audio.play();if(generation!==this.generation&&(this.paused||!this.nodes.has(node)))node.audio.pause()}catch(error){if(generation===this.generation){this.release(node);this.onError?.(error,node.profile)}}}));if(generation===this.generation)this.schedule()}
   debug(){return{generation:this.generation,paused:this.paused,currentId:this.current?.profile.id||null,level:this.level,nodeCount:this.nodes.size,nodes:[...this.nodes].map(node=>({id:node.profile.id,currentTime:node.audio.currentTime,volume:node.audio.volume,paused:node.audio.paused,gain:node.gain,pending:node.pending,retiring:node.retiring,src:decodeURI(node.audio.currentSrc||node.audio.src)}))}}
  }
  window.ambientNative=new NativeAmbientEngine();
