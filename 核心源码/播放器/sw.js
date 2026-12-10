@@ -2,7 +2,7 @@
 'use strict';
 importScripts('rules-offline-cache.js');
 importScripts('pack-storage.js');self.window=self;importScripts('dwl-native-profile.js','native-pack-data-policy.js','release-payload-policy.js','native-entry-response.js');
-const RELEASE_BUILD="f76afd48e356c7a07a20";let runtimeName='ah-runtime-'+RELEASE_BUILD;
+const RELEASE_BUILD="367b29daeddd9e72630b";let runtimeName='ah-runtime-'+RELEASE_BUILD;
 const BASE=new URL('./',self.location),clean=url=>{const u=new URL(url);u.search='';u.hash='';return u.href};
 async function runtime(){if(!runtimeName){const names=(await caches.keys()).filter(x=>x.startsWith('ah-runtime-'));runtimeName=names.sort().at(-1)}return runtimeName}
 async function verifiedRuntimeBytes(cache,file){
@@ -35,7 +35,7 @@ async function installRuntime(){
  if(!self.registration.active)await self.skipWaiting();return counts;
 }
 self.addEventListener('install',event=>event.waitUntil(installRuntime()));
-const RUNTIME_PREVIOUS_BUILD_ID="d9cd472f95c00af82ae4",RUNTIME_PREVIOUS_COMMIT_SHA256="093931917450c63e54c25c92ca22890540d6133d89d815a6a495da581cc6d188";
+const RUNTIME_PREVIOUS_BUILD_ID="62e7ec228f9f6b68d496",RUNTIME_PREVIOUS_COMMIT_SHA256="8bdd25717af47e84b46279608fdd0aca1eb39e9ea0e5a525d373d62120507dee";
 /* Cleanup runs in the owning worker. Unknown/foreign caches remain untouched. */
 const runtimeStageKey=new URL('__ah-runtime-install-state__.json',BASE);
 let lastRuntimeCleanup=null,runtimeCleanupRunning=null;

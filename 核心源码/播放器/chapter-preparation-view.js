@@ -45,8 +45,6 @@ function guardPreparationIcon(img,fallbackName){
  if(img.dataset.iconFallbackBound==='true')return;img.dataset.iconFallbackBound='true';const text=el('span','chapter-preparation-icon-name');text.hidden=true;img.parentNode?.append(text);
  const fail=()=>{img.hidden=true;img.style.display='none';text.textContent=fallbackName||String(img.alt||'遭遇组').replace(/图标$/,'');text.hidden=false;};
  img.addEventListener('error',fail);img.addEventListener('load',()=>{text.hidden=true;img.hidden=false;img.style.display='block';});
- // This original URL is not declared by formal119/runtime/shared. Keep its actual group name.
- if(/(?:\/|^)striking_fear\.svg(?:[?#]|$)/.test(img.src||''))fail();
 }
 
 function normalizeExternal(content){
