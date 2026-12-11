@@ -1,1 +1,1 @@
-window.PLAYER_AVAILABLE_BUILD={"id":"a3fa07f2719cde60","builtAt":"2026-12-10","note":"V.20261210.131 · 019三图、Core单播继续与全丽塔已选A实际局部钟"};
+window.PLAYER_AVAILABLE_BUILD={"id":"dbf2b69903d03960","builtAt":"2026-12-11","note":"V.20261211.132 · 博物馆角色分轨与血色结局补镜候选"};
