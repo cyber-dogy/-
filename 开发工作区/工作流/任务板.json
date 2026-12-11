@@ -9,7 +9,8 @@
     "version": "V.20261211.132",
     "runtimeBuildId": "c0f7cb7e14caef235f4e",
     "transportPath": "G:\\诡镇奇谈\\自建过场\\开发工作区\\工作流\\集成\\candidate-V.20261211.132\\transport-reference.candidate.json",
-    "transportSHA256": "b6df95cbca4b6cb51a8b87db550463a60e4a0d6a0adf0e8b68ac75e1d2c7a950"
+    "transportSHA256": "b6df95cbca4b6cb51a8b87db550463a60e4a0d6a0adf0e8b68ac75e1d2c7a950",
+    "code_commit": "3493781"
   },
   "public_release": {
     "version": "V.20261211.132",
@@ -283,5 +284,10 @@
     "entry": "http://127.0.0.1:18868/",
     "state": "released-local-and-public",
     "CURRENTChanged": true
+  },
+  "git_push": {
+    "remote": "origin/main",
+    "commit": "3493781",
+    "status": "actual-success"
   }
 }
