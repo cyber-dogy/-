@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-11T17:27:10.0479546+08:00",
+  "updated_at": "2026-12-11T18:06:18.3212344+08:00",
   "browser": "Codex 内置浏览器 iab / CUA",
   "campaign_focus": "敦威治遗产",
   "concurrency_limit": 4,
   "foreground_policy": "normal-development",
   "local_release": {
-    "version": "V.20261211.134",
-    "runtimeBuildId": "f3262c92afd603d6a23d",
-    "transportPath": "G:\\诡镇奇谈\\自建过场\\开发工作区\\工作流\\配音\\134终版集成准备\\candidate-V.20261211.134\\transport-reference.candidate.json",
-    "transportSHA256": "799afcf8fdd5b562093e6d5f6b24e728093a330514dc483f09a5467915036f8f"
+    "version": "V.20261211.135",
+    "runtimeBuildId": "cb6da3375a826bc0459d",
+    "transportPath": "G:\\诡镇奇谈\\自建过场\\开发工作区\\工作流\\配音\\135精确编译准备\\candidate-V.20261211.135\\transport-reference.candidate.json",
+    "transportSHA256": "e0d5badbdcec2059e2f09e47210149e5c732c3658384dfb8c72e3152c8a08f51"
   },
   "public_release": {
-    "version": "V.20261211.134",
-    "runtimeBuildId": "2eddc5838676eb902b20",
-    "production": "e28442d9-7276-4504-9b4a-53e99450a509",
+    "version": "V.20261211.135",
+    "runtimeBuildId": "7a502a289747fcc46f35",
+    "production": "1e36ee06-21fc-4ebe-9a0c-1910abadd021",
     "url": "https://arkham-tabletop-cyberdogy.pages.dev/",
-    "evidence": "开发工作区/工作流/配音/交付134-final/小正文批1/receipts/20261211T090351.182668Z-a3139d82.json",
-    "gui_update": "原public133更新→重开134→871完整提交→检查播放器响应→启用→开始游戏进入，内置浏览器；非iOS真机"
+    "evidence": "开发工作区/工作流/配音/交付135/小正文/receipts/20261211T095950.938494Z-d2484079.json",
+    "gui_update": "原公网134检查更新→关闭重开135→不重保存871直接Start进入DWL，内置浏览器，非iOS真机"
   },
   "tasks": [
     {
@@ -153,13 +153,13 @@
       "write_scope": [
         "开发工作区/工作流/导演"
       ],
-      "next_action": "134已发布；135私有Morgan粉末中镜与Zeb词钟门声已过独核，准备编译；PTC typed接入继续私有推进",
+      "next_action": "135已正式交付；136冷纸门背景r2待独核/集成，PTC真实director/map有限链已通继续135重基与共同序章",
       "acceptance": "分镜/人物融合/持续运镜/固定声线/音乐循环，接入后可实际播放",
       "artifacts": [
         "开发工作区/工作流/导演/ORDERED-132/source-layer.spec.json"
       ],
       "blocker": null,
-      "baseline": "799afcf8fdd5b562093e6d5f6b24e728093a330514dc483f09a5467915036f8f"
+      "baseline": "e0d5badbdcec2059e2f09e47210149e5c732c3658384dfb8c72e3152c8a08f51"
     },
     {
       "id": "UI-131",
@@ -309,7 +309,7 @@
       "id": "CYCLE-135",
       "title": "摩尔根细镜与西布伦词钟关门音效",
       "owner": "root",
-      "status": "doing",
+      "status": "done",
       "baseline": "799afcf8fdd5b562093e6d5f6b24e728093a330514dc483f09a5467915036f8f",
       "depends_on": [
         "CYCLE-134"
@@ -318,42 +318,63 @@
         "开发工作区/工作流/配音/135最小集成输入",
         "开发工作区/工作流/集成"
       ],
-      "next_action": "源级5edit/2add与QA已过；准备统一编译binding后Root实编/单银行gate/原页播放，未发",
+      "next_action": "实际GUI中镜/Pause/全屏/Skip末镜/Zeb自然结束均核，公网原134→135复用871进入，本地已426同步；继续136冷纸门背景",
       "acceptance": "Morgan中镜粉末与Skip原末镜，Zeb/R3音效各一次，实际Pause/Stop/原纸门及旧资源保持",
       "artifacts": [
-        "开发工作区/工作流/配音/135最小集成输入/README.md"
+        "开发工作区/工作流/配音/135最小集成输入/README.md",
+        "开发工作区/工作流/集成/135原完整gate实际/native-gate.receipt.json",
+        "开发工作区/工作流/集成/135实际界面验收.md"
+      ],
+      "blocker": null
+    },
+    {
+      "id": "CYCLE-136",
+      "title": "幸存者冷纸门恢复原末镜",
+      "owner": "root",
+      "status": "queued",
+      "baseline": "e0d5badbdcec2059e2f09e47210149e5c732c3658384dfb8c72e3152c8a08f51",
+      "depends_on": [
+        "CYCLE-135"
+      ],
+      "write_scope": [
+        "开发工作区/工作流/配音/136冷纸门独立审查",
+        "开发工作区/工作流/集成"
+      ],
+      "next_action": "r2六hunk含迟到live/plan守卫已QA准入，voice准备136精确编译绑定；下一Root原UI导入fcc5冷章纸门末镜/取消/继续Zeb",
+      "acceptance": "冷纸门开时原人物末镜，0重旁白/0进度写，取消重开幂等，另切/Stop/stale不抢场景",
+      "artifacts": [
+        "开发工作区/工作流/配音/136冷纸门独立审查/README.md"
       ],
       "blocker": null
     }
   ],
   "agent_roles_note": "2026-12-11已实际启动director/voice/qa；重启必须重查，不当作常驻进程",
   "next_candidate": {
-    "label": "135-Morgan中镜与Zeb门声",
-    "baseline": "799afcf8fdd5b562093e6d5f6b24e728093a330514dc483f09a5467915036f8f",
+    "label": "136-幸存者冷纸门背景",
     "owner": "root",
+    "baseline": "e0d5badbdcec2059e2f09e47210149e5c732c3658384dfb8c72e3152c8a08f51",
     "inputs": [
-      "MORGAN006实际134重基",
-      "FOLEY003多场景proof"
+      "配音/136冷纸门独立审查/r2"
     ],
-    "state": "source-inputs-QA-passed-not-compiled",
+    "state": "r2-QA-passed-compile-binding-prepare-not-compiled",
     "excluded": [
-      "未实测性能实验",
       "3D棋子",
-      "未完成PTC接入"
+      "未测性能实验",
+      "未完成PTC分包"
     ]
   },
   "pending_resource_mode_question": "用户已明确现在全力推进，解除游戏限制",
   "private_candidate": {
-    "version": "V.20261211.134",
-    "transportSHA256": "799afcf8fdd5b562093e6d5f6b24e728093a330514dc483f09a5467915036f8f",
-    "runtimeBuildId": "f3262c92afd603d6a23d",
-    "transportPath": "G:\\诡镇奇谈\\自建过场\\开发工作区\\工作流\\配音\\134终版集成准备\\candidate-V.20261211.134\\transport-reference.candidate.json",
+    "version": "V.20261211.135",
+    "transportSHA256": "e0d5badbdcec2059e2f09e47210149e5c732c3658384dfb8c72e3152c8a08f51",
+    "runtimeBuildId": "cb6da3375a826bc0459d",
+    "transportPath": "G:\\诡镇奇谈\\自建过场\\开发工作区\\工作流\\配音\\135精确编译准备\\candidate-V.20261211.135\\transport-reference.candidate.json",
     "state": "released-local-and-public-real-update-passed",
     "CURRENTChanged": true
   },
   "git_push": {
     "remote": "origin/main",
-    "commit": "1e0c3f6",
-    "status": "actual-success"
+    "commit": "202eeea",
+    "status": "committed-push-in-progress"
   }
 }

@@ -1,6 +1,6 @@
 # 原页验收：单一参数入口
 
-当前 `release_validate.py` 集中同源服务与完整原页 gate；后继只传 actual T、父身份和增量检查表，不再复制逐版本服务／gate 主体。正式133输入及原脚本保持不动。134五输入提案已获QA，尚未实编，不能把这里的默认检查当134原页已通过。
+`release_validate.py` 集中同源服务与完整原页 gate；后继只传 actual T、父身份和增量检查表，不再复制逐版本服务／gate 主体。正式133输入及原脚本保持不动。本文133/早期134数字是方法建立时的例子；当前发行看CURRENT与集成验收末尾。134终版已实际单银行16门及原UI通过并发布，135另用自身T/pins/checks，不以本文旧数字替代核验。
 
 ## 默认只读
 
@@ -38,6 +38,6 @@ $binding = @('--transport', $actualT, '--sha', '7a0754ff7ad56cda9c4214db9633a9be
 
 `test_default_guard.py`：九项默认/错误身份/缺新alias检查，实际133在preflight/serve/gate三模式都1856T/439runtime，六二进制正文延期；禁止bank/媒体body/写入/socket/子进程端口0尝试，CURRENT保持。
 
-`test_coverage_small.cjs`：仅抽取纯摘要函数的小元数据验证，区分2章节、缺board、缺语音、静音环境、beat回退cue，不执行gate。`node --check native_gate.cjs`通过。本工具尚未执行真实银行／服务；Root未来一次完整gate后才有actual134结果。
+`test_coverage_small.cjs`：仅抽取纯摘要函数的小元数据验证，区分2章节、缺board、缺语音、静音环境、beat回退cue，不执行gate。`node --check native_gate.cjs`通过。工具已用于134实际银行／服务，真实回执位于`集成/134终版原完整gate实际`；测试用例本身不代表这些实际执行结果。
 
 方法溯源见 `provenance.json`。未来135只更新外部T/pins/checks，不再复制脚本；若native数据布局或原准入策略改变，需单独审方法，不能放宽旧门。
