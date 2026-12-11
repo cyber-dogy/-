@@ -17,7 +17,7 @@ function createNativePort({catalog:C,library,sceneFoley,effectFn,getNodes,resolv
  return{play,get legacySuppressed(){return live;},dispose(){if(!live)return;live=false;if(sceneFoley.update===wrapper)sceneFoley.update=priorUpdate;if(sceneFoley[ownerKey]===owner)delete sceneFoley[ownerKey];for(const p of installed)if(library[p.id]===p)delete library[p.id];}};
 }
 function create({catalog:C,fxPort:port,onStatus=()=>{}}){
- if(C?.schemaVersion!=='dwl-prologue-source-soundscape/1'||C.cues.length!==3||!port?.legacySuppressed||typeof port.play!=='function')throw Error('exact source catalog and legacy-suppressing existing FX port required');
+ if(C?.schemaVersion!=='dwl-prologue-source-soundscape/1'||!(C.cues.length===3||(C.cues.length===4&&C.literalDoorExtension==='dwl-prologue-door-entry-literal-v1'&&C.cues[3].cueId==='dwl-prologue-literal:fx_dwl_prologue_door_entry_literal_v1'&&C.cues[3].assetId==='fx_dwl_prologue_door_entry_literal_v1'&&C.cues[3].atSecondsClip===15.16&&C.cues[3].triggerSourceCharUTF16===66))||!port?.legacySuppressed||typeof port.play!=='function')throw Error('exact source catalog and legacy-suppressing existing FX port required');
  let enabled=false,disposed=false,epoch=0,playbackId=null,paused=false,currentRole=null;const fired=new Set(),active=new Map(),history=[];
  const note=(kind,extra={})=>{const e={kind,...extra,noPaperFactsChanged:true};history.push(e);if(history.length>40)history.shift();onStatus(copy(e));};
  const clear=why=>{epoch++;for(const h of active.values())h.stop();active.clear();note('fx-cancelled',{reason:why});};

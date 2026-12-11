@@ -12,8 +12,8 @@
   const records=(await W.AHStore.all('packs')).filter(p=>p.id==='dwl');
   if(!records.length)return null;if(records.length!==1)throw Error('unique committed DWL record required');
   const version=records[0].manifest?.version,legacy=/^0\.1\.(\d+)$/.exec(version||'');
-  if(legacy&&Number(legacy[1])<20)return null;if(version!=='0.1.20')throw Error('unsupported DWL partition version');
-  const p=records[0],m=p.manifest;if(m.id!=='dwl'||!p.cacheName?.startsWith('ah-content-dwl-0.1.20-'))throw Error('exact committed DWL020 required');
+  if(legacy&&Number(legacy[1])<20)return null;if(!['0.1.20','0.1.21'].includes(version))throw Error('unsupported DWL partition version');
+  const p=records[0],m=p.manifest;if(m.id!=='dwl'||!p.cacheName?.startsWith('ah-content-dwl-'+version+'-'))throw Error('exact committed DWL020/021 required');
   if(!W.caches?.open)throw Error('committed cache unavailable');const c=await W.caches.open(p.cacheName),assets=X.entries.flatMap(e=>e.assetTuples);
   for(const a of assets){const rows=(m.files||[]).filter(f=>f.path===a.path);if(rows.length!==1||rows[0].sha256!==a.sha256||rows[0].size!==a.size)throw Error('Museum partition manifest tuple mismatch');
    const r=await c.match(new URL(a.path,document.baseURI).href);if(!r?.ok||r.headers.get('X-AH-SHA256')!==a.sha256||r.headers.get('Content-Length')!==String(a.size))throw Error('Museum partition cache proof missing');}
