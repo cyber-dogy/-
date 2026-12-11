@@ -1,0 +1,70 @@
+{
+  "schema": "release-readonly-profiles/1",
+  "projectRoot": "G:\\诡镇奇谈\\自建过场",
+  "profiles": {
+    "132": {
+      "candidate": "开发工作区\\工作流\\集成\\candidate-V.20261211.132\\transport-reference.candidate.json",
+      "candidateSHA256": "b6df95cbca4b6cb51a8b87db550463a60e4a0d6a0adf0e8b68ac75e1d2c7a950",
+      "publicParent": "开发工作区\\任务运行\\Root131正式129重放130与全丽塔统一编译-v1\\131完整公网离线staging",
+      "publicStage": "开发工作区\\工作流\\配音\\交付132\\132完整公网离线staging",
+      "deliveryRoot": "开发工作区\\工作流\\配音\\交付132",
+      "smallPlan": "开发工作区\\工作流\\配音\\交付132\\小正文132\\public132-small.plan.json",
+      "paths": {
+        "routePrepZIP": "开发工作区\\工作流\\配音\\交付132\\actual131-仅14路由预备\\framework-actual131-ONLY14route-preparation.zip",
+        "assetsDir": "开发工作区\\工作流\\配音\\交付132\\待Root原R2选择-仅14对象-v2"
+      },
+      "pins": {
+        "开发工作区\\任务运行\\Root131正式129重放130与全丽塔统一编译-v1\\131完整公网离线staging\\plan\\publication-plan.json": "b9404e45328d7ab09d38bfe8e610d4ef069907e06fe75c5506c8c1af688601d2",
+        "开发工作区\\任务运行\\Root131正式129重放130与全丽塔统一编译-v1\\131完整公网离线staging\\pages\\runtime-manifest.json": "43699266bad46b3dc8f4db3a311dfd6bb3d75cc6e2c99ff864831cbd12dc215f",
+        "开发工作区\\任务运行\\Root131正式129重放130与全丽塔统一编译-v1\\131完整公网离线staging\\plan\\gateway-file-index.json": "469c4025fff2c28c36741f274b309d0fd7ffa381c337e61fd4dcf010bdaabf48",
+        "开发工作区\\工作流\\配音\\交付132\\132完整公网离线staging\\plan\\publication-plan.json": "d0dc25a37c9b79975ee88f63cdda339fd7e934e5b881ef71fd4c0d622c8ee4c6",
+        "开发工作区\\工作流\\配音\\交付132\\132完整公网离线staging\\pages\\runtime-manifest.json": "e9113c704efea1ac7216943bf5632c1d453e42ed376d5de3ba92b6bad473774c",
+        "开发工作区\\工作流\\配音\\交付132\\小正文132\\public132-small.plan.json": "4250182d51cb3e6bd2f6717296eabe48621cfaef8c60515ce7b5573b90b3f903"
+      },
+      "expected": {
+        "privateRuntime": "c0f7cb7e14caef235f4e",
+        "publicParentRuntime": "ce2595da83df84c990bd",
+        "publicRuntime": "8d331837a48e6231b9c6",
+        "newObjects": 14,
+        "newObjectBytes": 11551136,
+        "retainedDWL": 854,
+        "DWLFiles": 868,
+        "smallTargets": 25,
+        "smallGETs": 28,
+        "smallBytes": 1749183
+      }
+    },
+    "133": {
+      "candidate": "开发工作区\\工作流\\配音\\133集成准备\\candidate-V.20261211.133\\transport-reference.candidate.json",
+      "candidateSHA256": "7a0754ff7ad56cda9c4214db9633a9bec4e22daf7b3a77e51f624d3d80e029bd",
+      "publicParent": "开发工作区\\工作流\\配音\\交付132\\132完整公网离线staging",
+      "publicStage": "开发工作区\\工作流\\配音\\交付133\\133完整公网离线staging",
+      "deliveryRoot": "开发工作区\\工作流\\配音\\交付133",
+      "smallPlan": "开发工作区\\工作流\\配音\\交付133\\小正文133\\public133-small.plan.json",
+      "paths": {
+        "routePrepZIP": "开发工作区\\工作流\\配音\\交付133\\actual132-仅2路由预备\\framework-actual132-ONLY2route-preparation.zip",
+        "assetsDir": "开发工作区\\工作流\\配音\\交付133\\待Root原R2选择-仅2对象"
+      },
+      "pins": {
+        "开发工作区\\工作流\\配音\\交付132\\132完整公网离线staging\\plan\\publication-plan.json": "d0dc25a37c9b79975ee88f63cdda339fd7e934e5b881ef71fd4c0d622c8ee4c6",
+        "开发工作区\\工作流\\配音\\交付132\\132完整公网离线staging\\pages\\runtime-manifest.json": "e9113c704efea1ac7216943bf5632c1d453e42ed376d5de3ba92b6bad473774c",
+        "开发工作区\\工作流\\配音\\交付132\\132完整公网离线staging\\plan\\gateway-file-index.json": "e02692ec718f994b1e00a26bb6915b2ff9f12f411ac8b29e665e2d1ea2d69804",
+        "开发工作区\\工作流\\配音\\交付133\\133完整公网离线staging\\plan\\publication-plan.json": "3d76a855beb55512f092d196848238632a053f5bc8fd38bbf0f8100c7ece1a64",
+        "开发工作区\\工作流\\配音\\交付133\\133完整公网离线staging\\pages\\runtime-manifest.json": "8b43d0549838d94e3835ad48f0b030053ecccd86025a07c3b12aefa14fadbeb2",
+        "开发工作区\\工作流\\配音\\交付133\\小正文133\\public133-small.plan.json": "a937e1d26d8def95a2ffcdf9c557d167f428ff0a65a6f7cb50e49b7fc8b91448"
+      },
+      "expected": {
+        "privateRuntime": "30f5b8248f7e29192873",
+        "publicParentRuntime": "8d331837a48e6231b9c6",
+        "publicRuntime": "0aa068f8cafd07029d34",
+        "newObjects": 2,
+        "newObjectBytes": 4184502,
+        "retainedDWL": 868,
+        "DWLFiles": 870,
+        "smallTargets": 27,
+        "smallGETs": 30,
+        "smallBytes": 712245
+      }
+    }
+  }
+}

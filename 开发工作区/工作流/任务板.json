@@ -1,24 +1,23 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-11T13:10:28.789955+08:00",
+  "updated_at": "2026-12-11T14:37:02.865274+08:00",
   "browser": "Codex 内置浏览器 iab / CUA",
   "campaign_focus": "敦威治遗产",
   "concurrency_limit": 4,
   "foreground_policy": "normal-development",
   "local_release": {
-    "version": "V.20261211.132",
-    "runtimeBuildId": "c0f7cb7e14caef235f4e",
-    "transportPath": "G:\\诡镇奇谈\\自建过场\\开发工作区\\工作流\\集成\\candidate-V.20261211.132\\transport-reference.candidate.json",
-    "transportSHA256": "b6df95cbca4b6cb51a8b87db550463a60e4a0d6a0adf0e8b68ac75e1d2c7a950",
-    "code_commit": "3493781"
+    "version": "V.20261211.133",
+    "runtimeBuildId": "30f5b8248f7e29192873",
+    "transportPath": "G:\\诡镇奇谈\\自建过场\\开发工作区\\工作流\\配音\\133集成准备\\candidate-V.20261211.133\\transport-reference.candidate.json",
+    "transportSHA256": "7a0754ff7ad56cda9c4214db9633a9bec4e22daf7b3a77e51f624d3d80e029bd"
   },
   "public_release": {
-    "version": "V.20261211.132",
-    "runtimeBuildId": "8d331837a48e6231b9c6",
-    "production": "640ff5f3-d93d-4b93-8e29-64860de20c0d",
+    "version": "V.20261211.133",
+    "runtimeBuildId": "0aa068f8cafd07029d34",
+    "production": "8328fcb7-6737-4469-a9fa-7642d1000812",
     "url": "https://arkham-tabletop-cyberdogy.pages.dev/",
-    "evidence": "开发工作区/工作流/配音/交付132/小正文132/receipts/20261211T045423.722504Z-ab396efe.json",
-    "gui_update": "原131更新就绪→关页132→868完整提交→检查仍响应→启用进入→Museum实牌布置/Skip/part2暂停停止实核；未称iOS耳听或全八章"
+    "evidence": "开发工作区/工作流/配音/交付133/小正文133/receipts/20261211T060931.891085Z-975fd3f7.json",
+    "gui_update": "原public132更新→重开133→870完整提交→检查播放器仍响应→启用→开始游戏实际进入，内置浏览器，非iOS真机"
   },
   "tasks": [
     {
@@ -154,13 +153,13 @@
       "write_scope": [
         "开发工作区/工作流/导演"
       ],
-      "next_action": "ORDERED-132四小样已按actual132统一重基，待独核和下批集成；导演继续最近剧情段，不扩本批范围",
+      "next_action": "133 ORDERED已正式发布，134接SURVpost133；导演继续后续完整剧情段，不重复制作合格原件",
       "acceptance": "分镜/人物融合/持续运镜/固定声线/音乐循环，接入后可实际播放",
       "artifacts": [
         "开发工作区/工作流/导演/ORDERED-132/source-layer.spec.json"
       ],
       "blocker": null,
-      "baseline": "b6df95cbca4b6cb51a8b87db550463a60e4a0d6a0adf0e8b68ac75e1d2c7a950"
+      "baseline": "7a0754ff7ad56cda9c4214db9633a9bec4e22daf7b3a77e51f624d3d80e029bd"
     },
     {
       "id": "UI-131",
@@ -246,32 +245,56 @@
       "id": "CYCLE-133",
       "title": "下一有序音画与提示修复循环",
       "owner": "root",
-      "status": "doing",
+      "status": "done",
       "depends_on": [
         "PACK-NEXT"
       ],
       "write_scope": [
         "开发工作区/工作流/集成"
       ],
-      "next_action": "133实际编译1856T/439runtime/870资源；新2PNG完整SHA4,184,502B通过；默认guard与组件独审过，待原gate及内置原UI",
+      "next_action": "本地/公网同批发布、原132升级和870提交启用完成；纯代码Git收尾",
       "acceptance": "不倒盖132固定角色声线/新三图；实际演出/Skip/准备门及增量更新通过",
       "artifacts": [
-        "开发工作区/工作流/配音/133集成准备/candidate-V.20261211.133/编译回执.json"
+        "开发工作区/工作流/配音/133集成准备/candidate-V.20261211.133/编译回执.json",
+        "开发工作区/工作流/集成/133实际界面验收.md"
       ],
       "blocker": null,
-      "baseline": "b6df95cbca4b6cb51a8b87db550463a60e4a0d6a0adf0e8b68ac75e1d2c7a950"
+      "baseline": "7a0754ff7ad56cda9c4214db9633a9bec4e22daf7b3a77e51f624d3d80e029bd"
+    },
+    {
+      "id": "CYCLE-134",
+      "title": "幸存者分镜、衣料音效及待播地图修复联合循环",
+      "owner": "root",
+      "status": "doing",
+      "depends_on": [
+        "CYCLE-133"
+      ],
+      "write_scope": [
+        "开发工作区/工作流/配音/134集成准备",
+        "核心源码/播放器",
+        "发行版本"
+      ],
+      "next_action": "voice统一4输入，QA独核；Root编译同候选实际原UI，继续Museum→Train真实主链",
+      "acceptance": "C与角色音轨保持；871增量合法；地图/同节重播/Skip纸面/章节推进实际通过后发布",
+      "artifacts": [
+        "开发工作区/工作流/导演/SURV-005/post133/source-layer.spec.json",
+        "开发工作区/工作流/配音/FOLEY-002/source-layer.spec.json"
+      ],
+      "blocker": null,
+      "baseline": "7a0754ff7ad56cda9c4214db9633a9bec4e22daf7b3a77e51f624d3d80e029bd"
     }
   ],
   "agent_roles_note": "2026-12-11已实际启动director/voice/qa；重启必须重查，不当作常驻进程",
   "next_candidate": {
-    "label": "133-已编译待同候选实际原页",
-    "baseline": "b6df95cbca4b6cb51a8b87db550463a60e4a0d6a0adf0e8b68ac75e1d2c7a950",
-    "DWL_resource": "0.1.21-提案",
+    "label": "134-四输入联合准备",
+    "baseline": "7a0754ff7ad56cda9c4214db9633a9bec4e22daf7b3a77e51f624d3d80e029bd",
+    "DWL_resource": "0.1.22-提案",
     "owner": "root",
     "inputs": [
-      "ORDERED-132：7cue演出改进、2新图",
-      "FOLEY-001：序章真实门声",
-      "133Core开场条件提示"
+      "SURV-005/post133",
+      "133地图演出收起修复私有候选",
+      "134待播同节重播修复私有候选",
+      "FOLEY-002显式proof最终修订"
     ],
     "excluded": [
       "未实测性能实验",
@@ -284,8 +307,8 @@
     "transportSHA256": "7a0754ff7ad56cda9c4214db9633a9bec4e22daf7b3a77e51f624d3d80e029bd",
     "runtimeBuildId": "30f5b8248f7e29192873",
     "transportPath": "G:\\诡镇奇谈\\自建过场\\开发工作区\\工作流\\配音\\133集成准备\\candidate-V.20261211.133\\transport-reference.candidate.json",
-    "state": "compiled-not-GUI-tested-not-installed-not-published",
-    "CURRENTChanged": false
+    "state": "same-candidate-GUI-passed-formally-published-upgrade-complete",
+    "CURRENTChanged": true
   },
   "git_push": {
     "remote": "origin/main",
