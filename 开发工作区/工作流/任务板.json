@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-11T17:23:01.6518955+08:00",
+  "updated_at": "2026-12-11T17:27:10.0479546+08:00",
   "browser": "Codex 内置浏览器 iab / CUA",
   "campaign_focus": "敦威治遗产",
   "concurrency_limit": 4,
@@ -159,7 +159,7 @@
         "开发工作区/工作流/导演/ORDERED-132/source-layer.spec.json"
       ],
       "blocker": null,
-      "baseline": "7a0754ff7ad56cda9c4214db9633a9bec4e22daf7b3a77e51f624d3d80e029bd"
+      "baseline": "799afcf8fdd5b562093e6d5f6b24e728093a330514dc483f09a5467915036f8f"
     },
     {
       "id": "UI-131",
@@ -304,6 +304,26 @@
       ],
       "blocker": null,
       "baseline": "7a0754ff7ad56cda9c4214db9633a9bec4e22daf7b3a77e51f624d3d80e029bd"
+    },
+    {
+      "id": "CYCLE-135",
+      "title": "摩尔根细镜与西布伦词钟关门音效",
+      "owner": "root",
+      "status": "doing",
+      "baseline": "799afcf8fdd5b562093e6d5f6b24e728093a330514dc483f09a5467915036f8f",
+      "depends_on": [
+        "CYCLE-134"
+      ],
+      "write_scope": [
+        "开发工作区/工作流/配音/135最小集成输入",
+        "开发工作区/工作流/集成"
+      ],
+      "next_action": "源级5edit/2add与QA已过；准备统一编译binding后Root实编/单银行gate/原页播放，未发",
+      "acceptance": "Morgan中镜粉末与Skip原末镜，Zeb/R3音效各一次，实际Pause/Stop/原纸门及旧资源保持",
+      "artifacts": [
+        "开发工作区/工作流/配音/135最小集成输入/README.md"
+      ],
+      "blocker": null
     }
   ],
   "agent_roles_note": "2026-12-11已实际启动director/voice/qa；重启必须重查，不当作常驻进程",
@@ -333,7 +353,7 @@
   },
   "git_push": {
     "remote": "origin/main",
-    "commit": "8f37e71",
+    "commit": "1e0c3f6",
     "status": "actual-success"
   }
 }
