@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-11T12:55:11.788263+08:00",
+  "updated_at": "2026-12-11T13:10:28.789955+08:00",
   "browser": "Codex 内置浏览器 iab / CUA",
   "campaign_focus": "敦威治遗产",
   "concurrency_limit": 4,
@@ -253,16 +253,18 @@
       "write_scope": [
         "开发工作区/工作流/集成"
       ],
-      "next_action": "独核ORDERED-132及FOLEY001，与Core单提示窄补丁统一编译，实际原UI核对后发布",
+      "next_action": "133实际编译1856T/439runtime/870资源；新2PNG完整SHA4,184,502B通过；默认guard与组件独审过，待原gate及内置原UI",
       "acceptance": "不倒盖132固定角色声线/新三图；实际演出/Skip/准备门及增量更新通过",
-      "artifacts": [],
+      "artifacts": [
+        "开发工作区/工作流/配音/133集成准备/candidate-V.20261211.133/编译回执.json"
+      ],
       "blocker": null,
       "baseline": "b6df95cbca4b6cb51a8b87db550463a60e4a0d6a0adf0e8b68ac75e1d2c7a950"
     }
   ],
   "agent_roles_note": "2026-12-11已实际启动director/voice/qa；重启必须重查，不当作常驻进程",
   "next_candidate": {
-    "label": "133-尚未编译",
+    "label": "133-已编译待同候选实际原页",
     "baseline": "b6df95cbca4b6cb51a8b87db550463a60e4a0d6a0adf0e8b68ac75e1d2c7a950",
     "DWL_resource": "0.1.21-提案",
     "owner": "root",
@@ -278,12 +280,12 @@
   },
   "pending_resource_mode_question": "用户已明确现在全力推进，解除游戏限制",
   "private_candidate": {
-    "version": "V.20261211.132",
-    "transportSHA256": "b6df95cbca4b6cb51a8b87db550463a60e4a0d6a0adf0e8b68ac75e1d2c7a950",
-    "runtimeBuildId": "c0f7cb7e14caef235f4e",
-    "entry": "http://127.0.0.1:18868/",
-    "state": "released-local-and-public",
-    "CURRENTChanged": true
+    "version": "V.20261211.133",
+    "transportSHA256": "7a0754ff7ad56cda9c4214db9633a9bec4e22daf7b3a77e51f624d3d80e029bd",
+    "runtimeBuildId": "30f5b8248f7e29192873",
+    "transportPath": "G:\\诡镇奇谈\\自建过场\\开发工作区\\工作流\\配音\\133集成准备\\candidate-V.20261211.133\\transport-reference.candidate.json",
+    "state": "compiled-not-GUI-tested-not-installed-not-published",
+    "CURRENTChanged": false
   },
   "git_push": {
     "remote": "origin/main",
