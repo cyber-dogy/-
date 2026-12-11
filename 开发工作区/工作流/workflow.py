@@ -12,7 +12,10 @@ def read(p):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('command', choices=['status', 'check', 'refresh'])
+    ap.add_argument('--history', action='store_true', help='status同时列出历史已完成任务')
     args = ap.parse_args()
+    if args.history and args.command != 'status':
+        ap.error('--history仅适用于status')
     board = read(BOARD)
     current = read(ROOT / '发行版本/CURRENT.json')
     if args.command == 'refresh':
@@ -48,7 +51,11 @@ def main():
         raise SystemExit(bool(failures))
     print('本地正式:', current['version'], current['runtimeBuildId'])
     print('公网记录:', board['public_release']['version'], '（上次已证实记录，非此次联网检查）')
+    done_count = sum(t['status'] == 'done' for t in board['tasks'])
+    print('当前任务:', len(board['tasks']) - done_count, '；历史已完成:', done_count, '（status --history查看）')
     for t in board['tasks']:
+        if t['status'] == 'done' and not args.history:
+            continue
         print(f"{t['id']} [{t['status']}] {t['owner']} | {t['title']}\n  下一步: {t['next_action']}")
     result = subprocess.run(['git', '--no-optional-locks', '-C', str(ROOT), 'log', '-1', '--format=%h %s'], capture_output=True, text=True, encoding='utf-8')
     print('实际Git:', result.stdout.strip() if result.returncode == 0 else '未读取')

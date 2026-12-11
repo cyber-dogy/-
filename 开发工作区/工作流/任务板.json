@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-11T14:37:02.865274+08:00",
+  "updated_at": "2026-12-11T14:44:13.521018+08:00",
   "browser": "Codex 内置浏览器 iab / CUA",
   "campaign_focus": "敦威治遗产",
   "concurrency_limit": 4,
@@ -252,7 +252,7 @@
       "write_scope": [
         "开发工作区/工作流/集成"
       ],
-      "next_action": "本地/公网同批发布、原132升级和870提交启用完成；纯代码Git收尾",
+      "next_action": "133本地/公网发布、原132升级、870提交启用与Git f11aadf实际推送均完成，继续134",
       "acceptance": "不倒盖132固定角色声线/新三图；实际演出/Skip/准备门及增量更新通过",
       "artifacts": [
         "开发工作区/工作流/配音/133集成准备/candidate-V.20261211.133/编译回执.json",
@@ -274,11 +274,30 @@
         "核心源码/播放器",
         "发行版本"
       ],
-      "next_action": "voice统一4输入，QA独核；Root编译同候选实际原UI，继续Museum→Train真实主链",
+      "next_action": "4输入统一预检通过，等待Museum原UI新阻断私有修复闭合后统一编译；不将House同节重播修复冒当Museum通过",
       "acceptance": "C与角色音轨保持；871增量合法；地图/同节重播/Skip纸面/章节推进实际通过后发布",
       "artifacts": [
         "开发工作区/工作流/导演/SURV-005/post133/source-layer.spec.json",
         "开发工作区/工作流/配音/FOLEY-002/source-layer.spec.json"
+      ],
+      "blocker": null,
+      "baseline": "7a0754ff7ad56cda9c4214db9633a9bec4e22daf7b3a77e51f624d3d80e029bd"
+    },
+    {
+      "id": "UI-MUSEUM-133",
+      "title": "博物馆行动二Skip后继续结算无反应",
+      "owner": "qa",
+      "status": "doing",
+      "depends_on": [
+        "CYCLE-133"
+      ],
+      "write_scope": [
+        "开发工作区/工作流/校对"
+      ],
+      "next_action": "核原133 Museum pending/Skip/同plan owner，交定点反例与最小私有修复，Root真实原页复验",
+      "acceptance": "固定2入馆→保安协助→Act2 Skip→稳定大厅及双轴可继续，实牌门不绕过",
+      "artifacts": [
+        "开发工作区/工作流/集成/133实际界面验收.md"
       ],
       "blocker": null,
       "baseline": "7a0754ff7ad56cda9c4214db9633a9bec4e22daf7b3a77e51f624d3d80e029bd"
@@ -312,7 +331,7 @@
   },
   "git_push": {
     "remote": "origin/main",
-    "commit": "3493781",
+    "commit": "f11aadf",
     "status": "actual-success"
   }
 }
