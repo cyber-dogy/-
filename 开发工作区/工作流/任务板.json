@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "updated_at": "2026-12-11T11:43:54.032295+08:00",
+  "browser": "Codex 内置浏览器 iab / CUA",
+  "campaign_focus": "敦威治遗产",
+  "concurrency_limit": 4,
+  "foreground_policy": "gaming-low-load-until-explicit-end",
+  "local_release": {
+    "version": "V.20261210.131",
+    "runtimeBuildId": "9623f09ec6ce63f723ec",
+    "transportPath": "G:\\诡镇奇谈\\自建过场\\开发工作区\\任务运行\\Root131正式129重放130与全丽塔统一编译-v1\\candidate-V.20261210.131\\transport-reference.candidate.json",
+    "transportSHA256": "f260397e8421ddba4ab6e6c561140b8e45b59a0ddb3b087b0ee1fc74a72abe23",
+    "code_commit": "2220edc"
+  },
+  "public_release": {
+    "version": "V.20261210.131",
+    "runtimeBuildId": "ce2595da83df84c990bd",
+    "production": "2c30123c-06a1-4172-a1ad-e9fec752f7d2",
+    "url": "https://arkham-tabletop-cyberdogy.pages.dev/",
+    "evidence": "开发工作区/任务运行/Root131公网小正文HTTPS核对准备-v1/receipts/20261210T133152.608546Z-e1e468f1.json",
+    "gui_update": "旧129检查更新就绪、关闭重开见131；资源升级收尾未核"
+  },
+  "tasks": [
+    {
+      "id": "FLOW-01",
+      "title": "统一工作流与重启恢复入口",
+      "owner": "root",
+      "status": "done",
+      "depends_on": [],
+      "write_scope": [
+        "开发工作区/工作流/工作流.md",
+        "开发工作区/工作流/workflow.py",
+        "开发工作区/工作流/任务板.json",
+        "AGENTS.md",
+        "当前交接速览.md",
+        "交接入口.md"
+      ],
+      "next_action": "按此工作流执行；每轮交付后刷新任务板，重启先check/status",
+      "acceptance": "入口无版本矛盾，check通过，子代理职责与产物可查",
+      "artifacts": [
+        "开发工作区/工作流/工作流.md",
+        "开发工作区/工作流/workflow.py",
+        "当前交接速览.md",
+        "AGENTS.md"
+      ],
+      "blocker": null,
+      "baseline": "f260397e8421ddba4ab6e6c561140b8e45b59a0ddb3b087b0ee1fc74a72abe23"
+    },
+    {
+      "id": "REL-131",
+      "title": "补齐131发布记录与纯代码Git",
+      "owner": "root",
+      "status": "done",
+      "depends_on": [],
+      "write_scope": [
+        "核心源码/播放器",
+        "README.md"
+      ],
+      "next_action": "131代码本地commit2220edc，公网和本地发布事实已有记录；远端Git推送待网络作业恢复",
+      "acceptance": "不包含媒体或剧情data；实际HEAD可追至已发131",
+      "artifacts": [
+        "发行版本/CURRENT.json",
+        "开发工作区/任务运行/Root131本地激活与413白名单准备-v1/131canonical同步实际回执.json",
+        "开发工作区/工作流/校对/131当前事实只读核对.json"
+      ],
+      "blocker": null,
+      "baseline": "f260397e8421ddba4ab6e6c561140b8e45b59a0ddb3b087b0ee1fc74a72abe23"
+    },
+    {
+      "id": "DIR-DWL",
+      "title": "敦威治逐章缺口与依赖矩阵",
+      "owner": "director",
+      "status": "done",
+      "depends_on": [],
+      "write_scope": [
+        "开发工作区/工作流/导演"
+      ],
+      "next_action": "已交矩阵，导演继续ART-BLOOD实际候选",
+      "acceptance": "12章节、五种制作/验收维度均有证据或明确未核",
+      "artifacts": [
+        "开发工作区/工作流/导演/敦威治逐章制作验收矩阵.md",
+        "开发工作区/工作流/导演/敦威治逐章制作验收矩阵.json"
+      ],
+      "blocker": null,
+      "baseline": "f260397e8421ddba4ab6e6c561140b8e45b59a0ddb3b087b0ee1fc74a72abe23"
+    },
+    {
+      "id": "VO-MUSEUM",
+      "title": "博物馆原11片段分角色复用与间隔控制",
+      "owner": "voice",
+      "status": "doing",
+      "depends_on": [],
+      "write_scope": [
+        "开发工作区/工作流/配音",
+        "开发工作区/任务运行/Museum131原混合体逐角色片段复用候选-v1"
+      ],
+      "next_action": "局部10项已过；voice继续真实entry/cache与GEN重水合，后继资源计划020，由root唯一集成",
+      "acceptance": "角色身份固定，保原旁白/镜头；滑块控制内部换人；暂停/继续/停止正常",
+      "artifacts": [
+        "开发工作区/工作流/配音/handoff.md",
+        "开发工作区/任务运行/Museum131原混合体逐角色片段复用候选-v1/museum-original-actor-partitions.adapter.cjs"
+      ],
+      "blocker": null,
+      "baseline": "f260397e8421ddba4ab6e6c561140b8e45b59a0ddb3b087b0ee1fc74a72abe23"
+    },
+    {
+      "id": "QA-PLAN",
+      "title": "131事实校对及真实游玩测试矩阵",
+      "owner": "qa",
+      "status": "done",
+      "depends_on": [],
+      "write_scope": [
+        "开发工作区/工作流/校对"
+      ],
+      "next_action": "矩阵已交；审新配音/美术候选，游戏结束后主代理实际游玩",
+      "acceptance": "自然/Skip/确认/恢复/地图/声音/小屏/离线分列，未核不冒通过",
+      "artifacts": [
+        "开发工作区/工作流/校对/handoff.md",
+        "开发工作区/工作流/校对/验收矩阵.csv"
+      ],
+      "blocker": null,
+      "baseline": "f260397e8421ddba4ab6e6c561140b8e45b59a0ddb3b087b0ee1fc74a72abe23"
+    },
+    {
+      "id": "ART-BLOOD",
+      "title": "已生成血色三结局镜头接入",
+      "owner": "director",
+      "status": "doing",
+      "depends_on": [
+        "DIR-DWL"
+      ],
+      "write_scope": [
+        "开发工作区/工作流/导演/血色三结局候选"
+      ],
+      "next_action": "导演已领取：基于131把三幅已接受结局图接到原cue，保持原声音/运镜",
+      "acceptance": "三图语义匹配、解剖/运镜与原cue合法，不重新生成已有合格图",
+      "artifacts": [],
+      "blocker": null,
+      "baseline": "f260397e8421ddba4ab6e6c561140b8e45b59a0ddb3b087b0ee1fc74a72abe23"
+    },
+    {
+      "id": "AV-DWL",
+      "title": "顺序完善各章完整音画演出",
+      "owner": "director",
+      "status": "queued",
+      "depends_on": [
+        "DIR-DWL"
+      ],
+      "write_scope": [
+        "开发工作区/工作流/导演/后续演出"
+      ],
+      "next_action": "从矩阵最早缺口按章领取，每批交一段完整演出",
+      "acceptance": "分镜/人物融合/持续运镜/固定声线/音乐循环，接入后可实际播放",
+      "artifacts": [],
+      "blocker": null,
+      "baseline": "f260397e8421ddba4ab6e6c561140b8e45b59a0ddb3b087b0ee1fc74a72abe23"
+    },
+    {
+      "id": "UI-131",
+      "title": "正式131两端升级与游戏流程收尾",
+      "owner": "root",
+      "status": "blocked",
+      "depends_on": [
+        "QA-PLAN"
+      ],
+      "write_scope": [],
+      "next_action": "游戏结束后恢复实际内置浏览器，先核131资源更新/进入，再走校对矩阵",
+      "acceptance": "实际正式版本、原UI、无真实存档破坏；退出全屏/停止测试声",
+      "artifacts": [],
+      "blocker": "最近用户明确开始游戏，未明确结束；保留低负载模式，不占前台。",
+      "baseline": "f260397e8421ddba4ab6e6c561140b8e45b59a0ddb3b087b0ee1fc74a72abe23"
+    },
+    {
+      "id": "PERF-DWL",
+      "title": "独立按章加载性能候选",
+      "owner": "root",
+      "status": "queued",
+      "depends_on": [
+        "REL-131"
+      ],
+      "write_scope": [
+        "开发工作区/工作流/性能"
+      ],
+      "next_action": "复用v5按actual131重基，仅先验证序章/课外实测收益",
+      "acceptance": "不加载其它章，不复制全库，原完整入口无回归；实测有收益才接生产",
+      "artifacts": [],
+      "blocker": null,
+      "baseline": "f260397e8421ddba4ab6e6c561140b8e45b59a0ddb3b087b0ee1fc74a72abe23"
+    },
+    {
+      "id": "PACK-NEXT",
+      "title": "下一发布循环",
+      "owner": "root",
+      "status": "queued",
+      "depends_on": [
+        "VO-MUSEUM",
+        "ART-BLOOD",
+        "UI-131"
+      ],
+      "write_scope": [
+        "发行版本",
+        "核心源码/播放器"
+      ],
+      "next_action": "按验收结果选择已完成内容编译一次，不捆绑未验收性能实验",
+      "acceptance": "同候选实际游玩、资源增量/回退、两端同步与Git及入口记录同时完成",
+      "artifacts": [],
+      "blocker": null,
+      "baseline": "f260397e8421ddba4ab6e6c561140b8e45b59a0ddb3b087b0ee1fc74a72abe23"
+    }
+  ],
+  "agent_roles_note": "2026-12-11已实际启动director/voice/qa；重启必须重查，不当作常驻进程",
+  "next_candidate": {
+    "label": "132-尚未编译",
+    "DWL_resource": "0.1.20-规划",
+    "owner": "root",
+    "inputs": [
+      "Museum11原轨接入",
+      "血色三结局图接入"
+    ],
+    "excluded": [
+      "未实测性能实验"
+    ]
+  }
+}
