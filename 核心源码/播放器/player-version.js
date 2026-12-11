@@ -1,1 +1,1 @@
-window.PLAYER_AVAILABLE_BUILD={"id":"c7a8c13e0e11cef9","builtAt":"2026-12-11","note":"V.20261211.133 · 四章有序七镜与序章门声及Core提示候选"};
+window.PLAYER_AVAILABLE_BUILD={"id":"211a83212e658af1","builtAt":"2026-12-11","note":"V.20261211.134 · 幸存者补镜与博物馆配音和列车热接续修复候选"};

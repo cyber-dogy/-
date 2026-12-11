@@ -30,7 +30,7 @@ function create({contract:C,planner:P,holdPolicy:H,ports={},saved=null,runId,tea
    if(step.type==='offer-next'){if(!S.terminal||!S.resolution)return{status:(window.AHNativeLiteralValue(window.DWL_NATIVE_LITERAL_4502e72e0678a9c9[15]))};S.nextOffer=S.mode==='campaign'?{chapter:step.chapter,source:clone(step.source),autoPlay:false,requiresUserAction:true}:null;p.index++;ports.offer?.(clone(S.nextOffer));record((window.AHNativeLiteralValue(window.DWL_NATIVE_LITERAL_4502e72e0678a9c9[16])));continue;}
    if(step.type!=='narrate')return{status:'blocked-unknown-step'};
    const t=ticket(step),op={ticket:t};active=op;p.currentTicket=clone(t);p.status='presenting';save();let r;try{r=await ports.present?.(C.scenes[step.sceneId],clone(t));}catch(e){r={status:'media-error',message:String(e.message||e)};}
-   if(active!==op||!alive(t))return{status:(window.AHNativeLiteralValue(window.DWL_NATIVE_LITERAL_4502e72e0678a9c9[17]))};active=null;
+   if(active!==op||!alive(t)){if(active===op)active=null;return{status:(window.AHNativeLiteralValue(window.DWL_NATIVE_LITERAL_4502e72e0678a9c9[17]))};}active=null;
    if(r?.receipt){const c=commit(r.receipt);if(c.status!=='committed')return c;continue;}
    p.status='media-pending';p.lastTicket=clone(t);save();return{status:r?.status||'media-pending',message:r?.message||null,step:clone(step),ticket:clone(t)};
   }

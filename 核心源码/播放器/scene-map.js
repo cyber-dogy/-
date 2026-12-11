@@ -291,7 +291,7 @@
     ui.forcedFace=face;ui.face=face;renderBody();document.dispatchEvent(new CustomEvent('scene-map:facechange',{detail:{side:face}}));
   }
   // Presentation-only state lives in this existing map owner, never in tabletop facts.
-  let presentationFold=null;
+  let presentationFold=null,narrationEntry=null;
   function mapReadyForHeader(c,provider){
     if(c.campaign==='core')return !!CORE[c.chapter];
     if(c.campaign!=='dwl'||!provider)return false;
@@ -302,14 +302,17 @@
   }
   function mapPresentationActive(c){
     const q=window.directorDebug?.state||{},ids=q.ids||[],isEnvironment=id=>{const s=sceneById(id);return q.environmentOnlyIds?.has?.(id)===true||s?.kind==='room'&&(s.ambientOnly===true||s.text===''&&!s.voice&&!s.units?.length);},environmentOnly=ids.length>0&&ids.every(isEnvironment),source=window.CAMPAIGN_PROGRESSION_PROVIDERS?.[c.campaign+':'+c.chapter],s=appState();
-    return ids.length>0&&!environmentOnly||q.busy===true&&!environmentOnly||['loading','starting','buffering','playing','paused','gap'].includes(c.voice)||source?.busy===true||source?.runtime?.busy===true||s.arrivalSpeaking===true||!!window.voiceTimingDebug?.gap||!!window.arrivalLineDebug?.current;
+    return ids.length>0&&!environmentOnly||q.busy===true&&!environmentOnly||['loading','starting','buffering','playing','paused','gap'].includes(c.voice)||source?.busy===true||source?.runtime?.busy===true||s.arrivalSpeaking===true||!!window.voiceTimingDebug?.gap||!!window.arrivalLineDebug?.current||!!narrationEntry&&narrationEntry.sceneId===c.currentId&&narrationEntry.voiceToken===s.voiceToken;
   }
   function syncPresentationFold(c,ready){
-    const busy=mapPresentationActive(c),key=c.campaign+'|'+c.chapter;let changed=false;
-    if(presentationFold&&(!busy||!ready||presentationFold.key!==key)){const prior=presentationFold;presentationFold=null;if(!prior.userTouched)setExpanded(prior.previousExpanded,{presentationAuto:true});changed=true;}
-    if(!presentationFold&&ready&&busy){presentationFold={key,sceneId:c.currentId,queueToken:window.directorDebug?.state?.token??null,previousExpanded:ui.expanded,userTouched:false};setExpanded(false,{presentationAuto:true});changed=true;}
+    const busy=mapPresentationActive(c),key=c.campaign+'|'+c.chapter,queueToken=window.directorDebug?.state?.token??null,voiceToken=appState().voiceToken??null,liveStart=appState().liveStart??null;let changed=false,previousExpanded=ui.expanded;
+    if(presentationFold&&(!busy||presentationFold.key!==key||presentationFold.sceneId!==c.currentId||presentationFold.queueToken!==queueToken||presentationFold.voiceToken!==voiceToken||presentationFold.liveStart!==liveStart)){const prior=presentationFold;presentationFold=null;previousExpanded=prior.userTouched?ui.expanded:prior.previousExpanded;if(!busy&&!prior.userTouched)setExpanded(prior.previousExpanded,{presentationAuto:true});changed=true;}
+    if(!presentationFold&&busy){presentationFold={key,sceneId:c.currentId,queueToken,voiceToken,liveStart,previousExpanded,userTouched:false};setExpanded(false,{presentationAuto:true});changed=true;}
     return {busy,changed};
   }
+  function onSceneEntered(e){if(e.detail?.sceneId===context().currentId)refresh(true);}
+  function onNarrationEntry(e){const d=e.detail,c=context();if(d?.sceneId!==c.currentId||d.voiceToken!==appState().voiceToken)return;narrationEntry={sceneId:d.sceneId,requestToken:d.requestToken,voiceToken:d.voiceToken};refresh(true);}
+  function onNarrationEntrySettled(e){const d=e.detail;if(!narrationEntry||d?.sceneId!==narrationEntry.sceneId||d.requestToken!==narrationEntry.requestToken||d.voiceToken!==narrationEntry.voiceToken)return;narrationEntry=null;refresh(true);}
   function setExpanded(value,options={}){
     if(options.explicitUser===true){userExpanded=!!value;if(presentationFold)presentationFold.userTouched=true;}else{if(presentationFold&&options.presentationAuto!==true)value=presentationFold.userTouched?ui.expanded:false;if(value&&userExpanded===false)value=false;}
     ui.expanded=!!value;if(!ui.host)return;
@@ -340,7 +343,7 @@
   function outside(e){if(ui.popup&&!ui.host.contains(e.target))closeChoice();}
   function visibility(){if(!document.hidden)refresh(true);}
   function destroy(){
-    ui.destroyed=true;clearInterval(ui.timer);document.removeEventListener('pointerdown',outside);document.removeEventListener('visibilitychange',visibility);ui.host?.remove();
+    ui.destroyed=true;clearInterval(ui.timer);document.removeEventListener('pointerdown',outside);document.removeEventListener('visibilitychange',visibility);document.removeEventListener('companion:scene-entered',onSceneEntered);document.removeEventListener('companion:narration-entry',onNarrationEntry);document.removeEventListener('companion:narration-entry-settled',onNarrationEntrySettled);ui.host?.remove();
   }
   function measurePicture(){
     const screen=document.querySelector('.screen'),canvas=screen?.querySelector('canvas');if(!canvas)return;
@@ -368,9 +371,9 @@
       if(e.code==='Space'||e.key==='Enter')e.stopPropagation();
       if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(ui.popup)closeChoice();else setExpanded(false,{explicitUser:true});toggle.focus();}
     });
-    document.addEventListener('pointerdown',outside);document.addEventListener('visibilitychange',visibility);
+    document.addEventListener('pointerdown',outside);document.addEventListener('visibilitychange',visibility);document.addEventListener('companion:scene-entered',onSceneEntered);document.addEventListener('companion:narration-entry',onNarrationEntry);document.addEventListener('companion:narration-entry-settled',onNarrationEntrySettled);
     document.addEventListener('companion:linkage-committed',e=>applyCardState(e.detail.locationStates,{token:e.detail.token,mode:e.detail.mode}));document.addEventListener('companion:linkage-modechange',syncRuleMode);document.addEventListener('companion:linkage-mode',syncRuleMode);document.addEventListener('companion:table-facts-updated',syncRuleMode);
-    document.addEventListener('companion:newgame',()=>{ui.displayedSides={};ui.explicitFaces={};ui.lastRoom=null;ui.face='back_flavor';ui.forcedFace=null;ui.ruleStates={};ui.ruleTokens.clear();ui.layout=freshLayout();try{sessionStorage.removeItem(MAP_SESSION)}catch{}closeChoice();queueMicrotask(()=>refresh(true))});
+    document.addEventListener('companion:newgame',()=>{narrationEntry=null;ui.displayedSides={};ui.explicitFaces={};ui.lastRoom=null;ui.face='back_flavor';ui.forcedFace=null;ui.ruleStates={};ui.ruleTokens.clear();ui.layout=freshLayout();try{sessionStorage.removeItem(MAP_SESSION)}catch{}closeChoice();queueMicrotask(()=>refresh(true))});
     restoreMapSession();syncRuleMode();
     measurePicture();new ResizeObserver(measurePicture).observe(screen);document.addEventListener('fullscreenchange',measurePicture);
     refresh(true);ui.timer=setInterval(()=>{if(!document.hidden)refresh();},350);

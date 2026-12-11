@@ -39,8 +39,13 @@ function prepare(entry, env, verifiedAssets) {
   return {scene:s,tracks:env.voiceTracks(s),ready:R.forScene(id).match(s,env.voiceTracks(s))};
  },rollback(){if(undo)undo();}};
 }
-if(typeof module==='object'&&module.exports)module.exports={prepare};
-else window.MuseumOriginalPartitionAdapter=Object.freeze({prepare});
+function nativeMediaBinding(entry){
+ const units=entry?.roleScene?.units,tuples=entry?.assetTuples;if(typeof entry?.sceneId!=='string'||!Array.isArray(units)||!units.length||!Array.isArray(tuples)||tuples.length!==units.length||entry.contract?.sceneId!==entry.sceneId)throw Error('exact partition native source required');
+ const clips=units.map(u=>{const path=entry.voicePaths?.[u.audioPath],rows=tuples.filter(a=>a.path===path);if(typeof u.audioPath!=='string'||!Number.isFinite(u.durationSeconds)||u.durationSeconds<=0||rows.length!==1||rows[0].sha256!==u.audioSHA256||rows[0].durationSeconds!==u.durationSeconds||rows[0].sceneId!==entry.sceneId||rows[0].mime!=='audio/wav'||rows[0].size<=0)throw Error('exact raw partition native tuple required');return Object.freeze({audioKey:u.audioPath,sha256:u.audioSHA256,durationSeconds:u.durationSeconds,path});});
+ return Object.freeze({id:'museum-original-actor-partitions-132:'+entry.sceneId,roleScene:entry.roleScene,clips:Object.freeze(clips)});
+}
+if(typeof module==='object'&&module.exports)module.exports={prepare,nativeMediaBinding};
+else window.MuseumOriginalPartitionAdapter=Object.freeze({prepare,nativeMediaBinding});
 
 
 })();
