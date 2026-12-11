@@ -1,7 +1,7 @@
 /* Core selected-A repair. Source/ROLE/local clock only; no Audio, timer, paper or route owner. */
 (function(W){'use strict';
  const X=W.CoreLitaFixedAData,clone=x=>JSON.parse(JSON.stringify(x)),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),ids=new Set(X.entries.map(e=>e.sceneId));
- const revision='six-existing-A-129-v1';let installed=false,pending=null,director=null,lastReason='core-0.1.13-not-verified';
+ const revision='all-selected-A-after130-v1';let installed=false,pending=null,director=null,lastReason='core-0.1.14-not-verified';
  const D=W.COMPANION_DATA,V=W.ROLE_NARRATION,B=W.STORYBOARD_DATA,R=W.SourceOpeningCursor;
  function find(id){return D.scenes.find(s=>s.id===id)}
  const by=new Map(X.entries.map(e=>[e.sceneId,e]));
@@ -11,7 +11,7 @@
  async function proof(){
   if(!W.AHStore?.all||!W.caches?.open)throw Error('committed-core-cache-required');
   const records=(await W.AHStore.all('packs')).filter(p=>p.id==='core');if(records.length!==1)throw Error('unique-committed-core-record-required');
-  const p=records[0],m=p.manifest;if(m?.id!=='core'||m.version!==X.requiredCoreVersion||typeof p.cacheName!=='string'||!p.cacheName.startsWith('ah-content-core-'+X.requiredCoreVersion+'-'))throw Error('core-0.1.13-required');
+  const p=records[0],m=p.manifest;if(m?.id!=='core'||m.version!==X.requiredCoreVersion||typeof p.cacheName!=='string'||!p.cacheName.startsWith('ah-content-core-'+X.requiredCoreVersion+'-'))throw Error('core-0.1.14-required');
   const c=await W.caches.open(p.cacheName);
   for(const a of X.assets){const rows=m.files?.filter(f=>f.path===a.path)||[];if(rows.length!==1||rows[0].sha256!==a.sha256||rows[0].size!==a.size)throw Error('core-selected-A-tuple-mismatch');
    const res=await c.match(new URL(a.path,document.baseURI).href);if(!res?.ok||res.headers.get('X-AH-SHA256')!==a.sha256||res.headers.get('Content-Length')!==String(a.size))throw Error('core-selected-A-cache-proof-missing');}
@@ -22,7 +22,7 @@
  function put(o,k,value){Object.defineProperty(o,k,{value,writable:true,enumerable:true,configurable:true});}
  function install(){
   if(installed){if(!valid())throw Error('installed-source-ROLE-clock-drift');return;}
-  if(X.schema!=='core-six-existing-selected-A-local-clock/1'||!D?.scenes||!V?.voices||!B?.scenes||!R?.create||X.entries.length!==2||X.assets.length!==6)throw Error('exact-core-source-consumer-required');
+  if(X.schema!=='core-all-selected-A-local-clock/1'||!D?.scenes||!V?.voices||!B?.scenes||!R?.create||X.entries.length!==9||X.assets.length!==20)throw Error('exact-core-source-consumer-required');
   const prepared=[];
   for(const e of X.entries){const s=find(e.sceneId),effective=typeof scene==='function'?scene(e.sceneId):s;if(!effective||effective.voice||effective.image||effective.text!==e.expectedParentText||!same(effective.units,e.expectedParentROLE.units))throw Error('effective-Core-override-or-custom-source-conflict');if(!s||s.voice||s.text!==e.expectedParentText||!same(s.units,e.expectedParentROLE.units)||!same(V.scenes[e.sceneId],e.expectedParentROLE)||!same(B.scenes[e.sceneId],e.expectedParentBoard)||R.has(e.sceneId))throw Error('parent-Core-source-ROLE-board-conflict');
    const v={...D.voices,...e.voicePaths},next={...s,...clone(e.roleScene)},tracks=next.units.map(u=>({...u,src:v[u.audioPath]})),cursor=R.create(e.contract);if(!cursor.match(next,tracks))throw Error('exact-new-cursor-does-not-match');
@@ -36,7 +36,7 @@
   if(!valid())throw Error('Core-fixed-A-postflight');
  }
  async function ensure(){if(pending)return pending;pending=(async()=>{try{await proof();install();lastReason='ready';return true;}catch(e){lastReason=String(e.message||e);return false;}finally{pending=null;}})();return pending;}
- function blocked(){notify('本段需要已安装的核心资源 0.1.13 与固定 A 声音，尚不能播放。');return {status:'blocked',reason:lastReason,noFallback:true};}
+ function blocked(){notify('本段需要已安装的核心资源 0.1.14 与固定 A 声音，尚不能播放。');return {status:'blocked',reason:lastReason,noFallback:true};}
  const originalNarrate=narrate;narrate=async function(...args){const id=selected()?.id;if(ids.has(id)){if(!await ensure()||!valid())return blocked();if(selected()?.id!==id)return {status:'stale-selected-scene',noFallback:true};}return originalNarrate.apply(this,args);};
  // Content-refresh intentionally applies GEN before ROLE. Reassert only these two exact source scenes.
  const hydrate=W.applyGeneratedNarration;W.applyGeneratedNarration=function(g){const out=hydrate.apply(this,arguments);if(installed)for(const e of X.entries){const s=find(e.sceneId);if(s&&!s.voice&&s.text===e.expectedParentText){Object.assign(V.voices,e.voicePaths);Object.assign(D.voices,e.voicePaths);V.scenes[e.sceneId]=clone(e.roleScene);Object.assign(s,clone(e.roleScene));}}return out;};
