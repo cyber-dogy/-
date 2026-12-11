@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-11T14:44:13.521018+08:00",
+  "updated_at": "2026-12-11T17:23:01.6518955+08:00",
   "browser": "Codex 内置浏览器 iab / CUA",
   "campaign_focus": "敦威治遗产",
   "concurrency_limit": 4,
   "foreground_policy": "normal-development",
   "local_release": {
-    "version": "V.20261211.133",
-    "runtimeBuildId": "30f5b8248f7e29192873",
-    "transportPath": "G:\\诡镇奇谈\\自建过场\\开发工作区\\工作流\\配音\\133集成准备\\candidate-V.20261211.133\\transport-reference.candidate.json",
-    "transportSHA256": "7a0754ff7ad56cda9c4214db9633a9bec4e22daf7b3a77e51f624d3d80e029bd"
+    "version": "V.20261211.134",
+    "runtimeBuildId": "f3262c92afd603d6a23d",
+    "transportPath": "G:\\诡镇奇谈\\自建过场\\开发工作区\\工作流\\配音\\134终版集成准备\\candidate-V.20261211.134\\transport-reference.candidate.json",
+    "transportSHA256": "799afcf8fdd5b562093e6d5f6b24e728093a330514dc483f09a5467915036f8f"
   },
   "public_release": {
-    "version": "V.20261211.133",
-    "runtimeBuildId": "0aa068f8cafd07029d34",
-    "production": "8328fcb7-6737-4469-a9fa-7642d1000812",
+    "version": "V.20261211.134",
+    "runtimeBuildId": "2eddc5838676eb902b20",
+    "production": "e28442d9-7276-4504-9b4a-53e99450a509",
     "url": "https://arkham-tabletop-cyberdogy.pages.dev/",
-    "evidence": "开发工作区/工作流/配音/交付133/小正文133/receipts/20261211T060931.891085Z-975fd3f7.json",
-    "gui_update": "原public132更新→重开133→870完整提交→检查播放器仍响应→启用→开始游戏实际进入，内置浏览器，非iOS真机"
+    "evidence": "开发工作区/工作流/配音/交付134-final/小正文批1/receipts/20261211T090351.182668Z-a3139d82.json",
+    "gui_update": "原public133更新→重开134→871完整提交→检查播放器响应→启用→开始游戏进入，内置浏览器；非iOS真机"
   },
   "tasks": [
     {
@@ -153,7 +153,7 @@
       "write_scope": [
         "开发工作区/工作流/导演"
       ],
-      "next_action": "133 ORDERED已正式发布，134接SURVpost133；导演继续后续完整剧情段，不重复制作合格原件",
+      "next_action": "134已发布；135私有Morgan粉末中镜与Zeb词钟门声已过独核，准备编译；PTC typed接入继续私有推进",
       "acceptance": "分镜/人物融合/持续运镜/固定声线/音乐循环，接入后可实际播放",
       "artifacts": [
         "开发工作区/工作流/导演/ORDERED-132/source-layer.spec.json"
@@ -189,7 +189,7 @@
       "write_scope": [
         "开发工作区/工作流/性能"
       ],
-      "next_action": "复用v5按actual131重基，仅先验证序章/课外实测收益",
+      "next_action": "仅在主线阻断闭合后从实际CURRENT重基旧按章候选，验证序章/课外真实收益；禁止直接沿旧131输入",
       "acceptance": "不加载其它章，不复制全库，原完整入口无回归；实测有收益才接生产",
       "artifacts": [],
       "blocker": null,
@@ -265,7 +265,7 @@
       "id": "CYCLE-134",
       "title": "幸存者分镜、衣料音效及待播地图修复联合循环",
       "owner": "root",
-      "status": "doing",
+      "status": "done",
       "depends_on": [
         "CYCLE-133"
       ],
@@ -274,11 +274,13 @@
         "核心源码/播放器",
         "发行版本"
       ],
-      "next_action": "4输入统一预检通过，等待Museum原UI新阻断私有修复闭合后统一编译；不将House同节重播修复冒当Museum通过",
+      "next_action": "134本地/公网正式发布；43正文全SHA、原133更新及871启用进入通过；继续135",
       "acceptance": "C与角色音轨保持；871增量合法；地图/同节重播/Skip纸面/章节推进实际通过后发布",
       "artifacts": [
         "开发工作区/工作流/导演/SURV-005/post133/source-layer.spec.json",
-        "开发工作区/工作流/配音/FOLEY-002/source-layer.spec.json"
+        "开发工作区/工作流/配音/FOLEY-002/source-layer.spec.json",
+        "开发工作区/工作流/集成/134原完整gate实际/native-gate.receipt.json",
+        "开发工作区/工作流/集成/134实际界面验收.md"
       ],
       "blocker": null,
       "baseline": "7a0754ff7ad56cda9c4214db9633a9bec4e22daf7b3a77e51f624d3d80e029bd"
@@ -287,17 +289,18 @@
       "id": "UI-MUSEUM-133",
       "title": "博物馆行动二Skip后继续结算无反应",
       "owner": "qa",
-      "status": "doing",
+      "status": "done",
       "depends_on": [
         "CYCLE-133"
       ],
       "write_scope": [
         "开发工作区/工作流/校对"
       ],
-      "next_action": "核原133 Museum pending/Skip/同plan owner，交定点反例与最小私有修复，Root真实原页复验",
+      "next_action": "134正式闭合；同原失败存档Act2 Skip→Act3→R2→NextTrain无reload双轴地图通过",
       "acceptance": "固定2入馆→保安协助→Act2 Skip→稳定大厅及双轴可继续，实牌门不绕过",
       "artifacts": [
-        "开发工作区/工作流/集成/133实际界面验收.md"
+        "开发工作区/工作流/集成/133实际界面验收.md",
+        "开发工作区/工作流/集成/134实际界面验收.md"
       ],
       "blocker": null,
       "baseline": "7a0754ff7ad56cda9c4214db9633a9bec4e22daf7b3a77e51f624d3d80e029bd"
@@ -305,33 +308,32 @@
   ],
   "agent_roles_note": "2026-12-11已实际启动director/voice/qa；重启必须重查，不当作常驻进程",
   "next_candidate": {
-    "label": "134-四输入联合准备",
-    "baseline": "7a0754ff7ad56cda9c4214db9633a9bec4e22daf7b3a77e51f624d3d80e029bd",
-    "DWL_resource": "0.1.22-提案",
+    "label": "135-Morgan中镜与Zeb门声",
+    "baseline": "799afcf8fdd5b562093e6d5f6b24e728093a330514dc483f09a5467915036f8f",
     "owner": "root",
     "inputs": [
-      "SURV-005/post133",
-      "133地图演出收起修复私有候选",
-      "134待播同节重播修复私有候选",
-      "FOLEY-002显式proof最终修订"
+      "MORGAN006实际134重基",
+      "FOLEY003多场景proof"
     ],
+    "state": "source-inputs-QA-passed-not-compiled",
     "excluded": [
       "未实测性能实验",
-      "3D棋子"
+      "3D棋子",
+      "未完成PTC接入"
     ]
   },
   "pending_resource_mode_question": "用户已明确现在全力推进，解除游戏限制",
   "private_candidate": {
-    "version": "V.20261211.133",
-    "transportSHA256": "7a0754ff7ad56cda9c4214db9633a9bec4e22daf7b3a77e51f624d3d80e029bd",
-    "runtimeBuildId": "30f5b8248f7e29192873",
-    "transportPath": "G:\\诡镇奇谈\\自建过场\\开发工作区\\工作流\\配音\\133集成准备\\candidate-V.20261211.133\\transport-reference.candidate.json",
-    "state": "same-candidate-GUI-passed-formally-published-upgrade-complete",
+    "version": "V.20261211.134",
+    "transportSHA256": "799afcf8fdd5b562093e6d5f6b24e728093a330514dc483f09a5467915036f8f",
+    "runtimeBuildId": "f3262c92afd603d6a23d",
+    "transportPath": "G:\\诡镇奇谈\\自建过场\\开发工作区\\工作流\\配音\\134终版集成准备\\candidate-V.20261211.134\\transport-reference.candidate.json",
+    "state": "released-local-and-public-real-update-passed",
     "CURRENTChanged": true
   },
   "git_push": {
     "remote": "origin/main",
-    "commit": "f11aadf",
+    "commit": "8f37e71",
     "status": "actual-success"
   }
 }
