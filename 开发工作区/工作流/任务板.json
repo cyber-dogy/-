@@ -88,17 +88,17 @@
       "id": "VO-MUSEUM",
       "title": "博物馆原11片段分角色复用与间隔控制",
       "owner": "voice",
-      "status": "doing",
+      "status": "review",
       "depends_on": [],
       "write_scope": [
         "开发工作区/工作流/配音",
         "开发工作区/任务运行/Museum131原混合体逐角色片段复用候选-v1"
       ],
-      "next_action": "局部10项已过；voice继续真实entry/cache与GEN重水合，后继资源计划020，由root唯一集成",
+      "next_action": "最新132提案5656已修entry/cache、GEN及Stop/ABA迟到，12+10局部过、QA源码增量过；待统一原页联合验证",
       "acceptance": "角色身份固定，保原旁白/镜头；滑块控制内部换人；暂停/继续/停止正常",
       "artifacts": [
         "开发工作区/工作流/配音/handoff.md",
-        "开发工作区/任务运行/Museum131原混合体逐角色片段复用候选-v1/museum-original-actor-partitions.adapter.cjs"
+        "开发工作区/任务运行/Museum131原混合体逐角色片段复用候选-v1/132-museum-integration.proposal.json"
       ],
       "blocker": null,
       "baseline": "f260397e8421ddba4ab6e6c561140b8e45b59a0ddb3b087b0ee1fc74a72abe23"
@@ -125,16 +125,19 @@
       "id": "ART-BLOOD",
       "title": "已生成血色三结局镜头接入",
       "owner": "director",
-      "status": "doing",
+      "status": "review",
       "depends_on": [
         "DIR-DWL"
       ],
       "write_scope": [
-        "开发工作区/工作流/导演/血色三结局候选"
+        "开发工作区/工作流/导演/ART-001"
       ],
-      "next_action": "导演已领取：基于131把三幅已接受结局图接到原cue，保持原声音/运镜",
+      "next_action": "已交3cue背景替换和18项有限测试，校对独核；Root后续与Museum合入同一候选",
       "acceptance": "三图语义匹配、解剖/运镜与原cue合法，不重新生成已有合格图",
-      "artifacts": [],
+      "artifacts": [
+        "开发工作区/工作流/导演/ART-001/source-layer.spec.json",
+        "开发工作区/工作流/导演/handoff.md"
+      ],
       "blocker": null,
       "baseline": "f260397e8421ddba4ab6e6c561140b8e45b59a0ddb3b087b0ee1fc74a72abe23"
     },
@@ -142,14 +145,14 @@
       "id": "AV-DWL",
       "title": "顺序完善各章完整音画演出",
       "owner": "director",
-      "status": "queued",
+      "status": "doing",
       "depends_on": [
         "DIR-DWL"
       ],
       "write_scope": [
         "开发工作区/工作流/导演/后续演出"
       ],
-      "next_action": "从矩阵最早缺口按章领取，每批交一段完整演出",
+      "next_action": "导演按矩阵查序章19镜→阿米蒂奇交接的最早重复/缺口，已有素材优先接入",
       "acceptance": "分镜/人物融合/持续运镜/固定声线/音乐循环，接入后可实际播放",
       "artifacts": [],
       "blocker": null,
@@ -201,9 +204,32 @@
         "发行版本",
         "核心源码/播放器"
       ],
-      "next_action": "按验收结果选择已完成内容编译一次，不捆绑未验收性能实验",
+      "next_action": "8旧别名+19新增统一源码提案已生成，1851T/436runtime尚未编译；待联合消费者/11WAV正文验证，游戏后GUI",
       "acceptance": "同候选实际游玩、资源增量/回退、两端同步与Git及入口记录同时完成",
-      "artifacts": [],
+      "artifacts": [
+        "开发工作区/工作流/集成/handoff.md",
+        "开发工作区/工作流/集成/132统一源码合并提案.json",
+        "开发工作区/工作流/集成/DWL020资源清单提案.json"
+      ],
+      "blocker": null,
+      "baseline": "f260397e8421ddba4ab6e6c561140b8e45b59a0ddb3b087b0ee1fc74a72abe23"
+    },
+    {
+      "id": "QA-CANDIDATES",
+      "title": "博物馆与血色候选增量校对",
+      "owner": "qa",
+      "status": "doing",
+      "depends_on": [
+        "QA-PLAN"
+      ],
+      "write_scope": [
+        "开发工作区/工作流/校对"
+      ],
+      "next_action": "ART+868清单和Museum迟到修订增量已过；继续统一提案原脚本顺序/共同entry/GEN联合有界验证",
+      "acceptance": "问题返制作代理修订；通过不等于整页/耳听通过",
+      "artifacts": [
+        "开发工作区/工作流/校对/handoff.md"
+      ],
       "blocker": null,
       "baseline": "f260397e8421ddba4ab6e6c561140b8e45b59a0ddb3b087b0ee1fc74a72abe23"
     }
